@@ -4,20 +4,197 @@ Generates updated index.html with 4 practice sets, set-selector UI,
 Section C support (Set 3), and updated branding.
 Run: python3 generate.py
 """
-import base64, re, json, sys
+import base64, os, random, re, json, sys
+from fractions import Fraction
 
-HTML_PATH = '/Users/wamique/Claude Code/ccat-mock-test/index.html'
+# Don't cache explanations.py as bytecode. Python validates its cache on
+# (mtime-in-seconds, size), so editing an explanation to a same-length string
+# and rerunning within the same second could otherwise load the stale copy.
+sys.dont_write_bytecode = True
+
+from explanations import EXPL, ANSWER_FIXES
+
+HTML_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'index.html')
 KEY = [0x4D, 0x77, 0x51, 0x7C, 0x63, 0x58, 0x4F, 0x52, 0x71, 0x39]
 
 def encode_ak(answers):
     raw = bytes([(a + 65) ^ KEY[i % len(KEY)] for i, a in enumerate(answers)])
     return base64.b64encode(raw).decode()
 
-def qs_to_js(questions):
+
+# ----------------------------------------------------------------
+#  ANSWER-KEY BALANCING
+#
+#  The hand-written data had the correct option sitting at position B
+#  in 40-70% of questions and at D in as few as 2%, which let a
+#  candidate beat the -1 negative marking by guessing B and ruling out
+#  D. balance_options() redistributes the correct answers so each set
+#  lands on A/B/C/D in equal proportion.
+#
+#  Three kinds of question are handled differently:
+#
+#    * Positional options ("None of the above", "Only I", "Both I and
+#      II") keep their written order, because reordering changes what
+#      they mean.
+#
+#    * Plain numeric options are sorted into ASCENDING order, the way a
+#      real question paper presents them. Their answer position is then
+#      whatever the arithmetic dictates and is not ours to choose.
+#
+#    * Everything else is permuted freely, and is used to absorb the
+#      imbalance left by the first two groups so that the set as a
+#      whole still comes out even.
+#
+#  Note that the numeric questions remain middle-heavy on their own
+#  (distractors are usually chosen to bracket the right answer, so it
+#  tends to land at B or C). That is a property of real papers too, so
+#  it is left in deliberately rather than engineered away.
+# ----------------------------------------------------------------
+PIN_RE = re.compile(r"""
+      \bof\s+(?:the\s+)?(?:above|these)\b
+    | ^\s*(?:only|both|neither|either)\b.*?\b(?:I|II|III|IV)\b
+""", re.I | re.X)
+
+def is_pinned(opts):
+    """True if the options are positional and must keep their written order."""
+    return any(PIN_RE.search(o) for o in opts)
+
+# A bare number, optionally prefixed with a currency marker and followed by a
+# unit: 36, 12.5 sec, Rs.1,200, 20%, 5 km/h, 7.5 deg, 180 sq cm, 60pi m2.
+# Digits are deliberately excluded from the unit, so option text that is really
+# a sequence ("3 14", "10 20 30") or a mixed quantity ("2\u221a3 cm", "6\u00be hours",
+# "3 1/3%") fails to parse and the set is left alone.
+_NUM_RE  = re.compile(
+    r'^\s*(?:Rs\.?\s*)?([0-9][0-9,]*(?:\.[0-9]+)?)'
+    r'\s*([A-Za-z\s/%\-\u00b0\u03c0\u00b2\u00b3]*)\s*$')
+# A simple fraction: 3/4, 17/52.
+_FRAC_RE = re.compile(r'^\s*([0-9]+)\s*/\s*([0-9]+)\s*$')
+
+def _as_number(opt):
+    """Parse one option as (value, unit), or None if it is not a plain number.
+
+    Deliberately strict: anything with a surd, a pi, a superscript exponent or
+    an embedded expression returns None, so such a set is never reordered by
+    magnitude.
+    """
+    m = _FRAC_RE.match(opt)
+    if m:
+        return Fraction(int(m.group(1)), int(m.group(2))), 'num'
+    m = _NUM_RE.match(opt)
+    if m:
+        unit = ' '.join(m.group(2).split()).lower()
+        return Fraction(m.group(1).replace(',', '')), (unit or 'num')
+    return None
+
+def numeric_values(opts):
+    """Values of a wholly numeric option set sharing one unit, else None."""
+    parsed = [_as_number(o) for o in opts]
+    if any(p is None for p in parsed):
+        return None
+    if len({unit for _, unit in parsed}) != 1:
+        return None
+    values = [value for value, _ in parsed]
+    return values if len(set(values)) == 4 else None
+
+def balance_options(data, seed):
+    """Reorder options so the set's correct answers spread evenly over A-D.
+
+    Returns (data, stats) where stats counts how many questions fell into each
+    of the three categories.
+    """
+    rng = random.Random(seed)
+    counts = {p: 0 for p in range(4)}   # answer positions already decided
+    free = []                           # questions we are still free to permute
+    stats = {'positional': 0, 'numeric': 0, 'free': 0}
+
+    for i, (sec, cat, q, opts, ans) in enumerate(data):
+        if is_pinned(opts):
+            # Positional options: leave exactly as written.
+            counts[ans] += 1
+            stats['positional'] += 1
+            continue
+        values = numeric_values(opts)
+        if values is not None:
+            # Numeric options: present in ascending order, as a real paper does.
+            order = sorted(range(4), key=lambda k: values[k])
+            new_opts = [opts[k] for k in order]
+            new_ans = order.index(ans)
+            assert new_opts[new_ans] == opts[ans]
+            assert sorted(new_opts) == sorted(opts)
+            data[i] = [sec, cat, q, new_opts, new_ans]
+            counts[new_ans] += 1
+            stats['numeric'] += 1
+            continue
+        free.append(i)
+    stats['free'] = len(free)
+
+    # Hand out target positions to the free questions, each time topping up
+    # whichever position is currently furthest behind. This drives the set's
+    # totals as close to even as the fixed questions allow.
+    targets = []
+    for _ in free:
+        p = min(range(4), key=lambda pos: (counts[pos], pos))
+        counts[p] += 1
+        targets.append(p)
+    rng.shuffle(targets)
+
+    for target, i in zip(targets, free):
+        sec, cat, q, opts, ans = data[i]
+        correct = opts[ans]
+        others = [o for k, o in enumerate(opts) if k != ans]
+        rng.shuffle(others)
+        new_opts = [None] * 4
+        new_opts[target] = correct
+        feed = iter(others)
+        for pos in range(4):
+            if new_opts[pos] is None:
+                new_opts[pos] = next(feed)
+        assert new_opts[target] == correct
+        assert sorted(new_opts) == sorted(opts)
+        data[i] = [sec, cat, q, new_opts, target]
+    return data, stats
+
+def apply_answer_fixes(set_no, data):
+    """Apply reviewed answer-key corrections from explanations.ANSWER_FIXES."""
+    for qno, correct in ANSWER_FIXES.get(set_no, {}).items():
+        assert 1 <= qno <= len(data), f"Set {set_no}: fix for missing Q{qno}"
+        old = data[qno - 1][4]
+        assert old != correct, (
+            f"Set {set_no} Q{qno}: answer fix is a no-op (already {correct}); "
+            "remove the stale entry from ANSWER_FIXES")
+        assert 0 <= correct < 4, f"Set {set_no} Q{qno}: bad fix index {correct}"
+        data[qno - 1][4] = correct
+    return data
+
+def prepare(set_no, data, questions_expected):
+    """Validate, apply key fixes, then balance one set's question data.
+
+    Returns (data, stats).
+    """
+    assert len(data) == questions_expected, \
+        f"Set {set_no} count wrong: {len(data)} (expected {questions_expected})"
+    for i, row in enumerate(data, 1):
+        assert len(row) == 5, f"Set {set_no} Q{i}: malformed row"
+        assert len(row[3]) == 4, f"Set {set_no} Q{i}: {len(row[3])} options, need 4"
+        assert len(set(row[3])) == 4, f"Set {set_no} Q{i}: duplicate options"
+        assert 0 <= row[4] < 4, f"Set {set_no} Q{i}: answer index {row[4]} out of range"
+    data = [list(r) for r in data]
+    apply_answer_fixes(set_no, data)
+    return balance_options(data, seed=set_no)
+
+def qs_to_js(set_no, questions):
+    """Serialise one set's questions, attaching its written explanations."""
+    expl = EXPL.get(set_no, {})
+    missing = [i for i in range(1, len(questions) + 1) if not expl.get(i, '').strip()]
+    assert not missing, f"Set {set_no}: no explanation written for Q{missing}"
+    extra = [i for i in expl if i > len(questions)]
+    assert not extra, f"Set {set_no}: explanation for nonexistent Q{extra}"
     items = []
     for idx, (sec, cat, q, opts, ans) in enumerate(questions, 1):
-        exp_text = f"Correct answer is {chr(65+ans)}: {opts[ans]}"
-        d = {"id": idx, "s": sec, "cat": cat, "q": q, "o": opts, "exp": exp_text}
+        text = expl[idx].strip()
+        assert not re.search(r'\boption\s+[ABCD]\b|\banswer\s+is\s+[ABCD]\b', text, re.I), \
+            f"Set {set_no} Q{idx}: explanation refers to an option letter"
+        d = {"id": idx, "s": sec, "cat": cat, "q": q, "o": opts, "exp": text}
         items.append(json.dumps(d, ensure_ascii=False))
     return ',\n  '.join(items)
 
@@ -152,8 +329,8 @@ s2_data = [
   ['A','English – Para-jumble & One-word Substitution','One word substitution: Government by the people',['Autocracy','Monarchy','Democracy','Oligarchy'],2],
   ['A','English – Para-jumble & One-word Substitution','Arrange:\nP: She submitted the project.\nQ: She worked late every night.\nR: Her professor was impressed.\nS: She started researching the topic.',['SQPR','PQSR','RSPQ','SQRP'],0],
   ['A','Quantitative Aptitude','Pipe A fills a tank in 12 hours, pipe B empties it in 18 hours. If both are open, when will the tank be full?',['36 hours','24 hours','30 hours','18 hours'],0],
-  ['A','Quantitative Aptitude','A boat goes 24 km upstream in 6 hours and 20 km downstream in 4 hours. Find the speed of the stream.',['1 km/h','2 km/h','3 km/h','4 km/h'],0],
-  ['A','Quantitative Aptitude','Find CI on Rs.8000 at 5% p.a. compounded half-yearly for 1 year.',['Rs.404','Rs.400','Rs.408.10','Rs.412'],2],
+  ['A','Quantitative Aptitude','A boat goes 18 km upstream in 6 hours and 20 km downstream in 4 hours. Find the speed of the stream.',['1 km/h','2 km/h','3 km/h','4 km/h'],0],  # stem fixed: 24 km gave a 0.5 km/h stream, which was not an option
+  ['A','Quantitative Aptitude','Find CI on Rs.8000 at 5% p.a. compounded half-yearly for 1 year.',['Rs.404','Rs.400','Rs.405','Rs.412'],2],  # option fixed: CI is exactly 405, not 408.10
   ['A','Quantitative Aptitude','A sum doubles in 8 years at SI. What is the rate of interest?',['10%','12.5%','8%','15%'],1],
   ['A','Quantitative Aptitude','In a mixture of 80L, alcohol and water are in ratio 3:1. How much water must be added to make ratio 3:2?',['20L','16L','10L','18L'],1],
   ['A','Quantitative Aptitude','A train 200m long crosses a bridge 300m long at 72 km/h. Time taken?',['15 sec','20 sec','25 sec','30 sec'],2],
@@ -168,7 +345,7 @@ s2_data = [
   ['A','Quantitative Aptitude','Two numbers are in ratio 4:7. Their LCM is 168. Find the smaller number.',['24','28','32','42'],0],
   ['A','Reasoning','Find the missing term: 2, 3, 5, 8, 13, 21, ?',['30','34','35','32'],1],
   ['A','Reasoning','Find the next: Z, X, V, T, R, ?',['P','O','Q','S'],0],
-  ['A','Reasoning','If HOSPITAL is coded by swapping each pair of adjacent letters, what is the coded form?',['OHSPTIAL','HOSITAPL','OHSITAPL','HSOIATLP'],1],
+  ['A','Reasoning','If HOSPITAL is coded by swapping each pair of adjacent letters, what is the coded form?',['OHSPTIAL','OHPSTILA','OHSITAPL','HSOIATLP'],1],  # option fixed: HO|SP|IT|AL -> OH|PS|TI|LA = OHPSTILA
   ['A','Reasoning','Pointing to a woman, Ram says, "Her mother is the only daughter of my mother." How is Ram related to the woman?',['Brother','Father','Uncle','Son'],1],
   ['A','Reasoning','A man walks 10 km East, then 5 km South, then 10 km West. How far is he from start and in what direction?',['5 km North','5 km South','10 km South','5 km East'],1],
   ['A','Reasoning','Statements: All dogs are animals. No animal is a plant. Conclusions: I. No dog is a plant. II. Some plants are animals.',['Only I','Only II','Both','Neither'],0],
@@ -259,10 +436,10 @@ s3_data = [
   ['A','English – Para-jumble & One-word Substitution','Arrange:\nP: The scientist announced the discovery.\nQ: Years of research had preceded this moment.\nR: The world was astonished.\nS: It would change medicine forever.',['QPRS','PQSR','RSPQ','SQRP'],0],
   ['A','English – Para-jumble & One-word Substitution','One word substitution: A speech made without preparation',['Extempore','Soliloquy','Monologue','Oration'],0],
   ['A','Quantitative Aptitude','Find the sum of first 20 natural numbers.',['200','210','190','220'],1],
-  ['A','Quantitative Aptitude','A train 300m long running at 90 km/h crosses another train 200m long running at 54 km/h in opposite directions. Time taken?',['10 sec','15 sec','20 sec','25 sec'],0],
+  ['A','Quantitative Aptitude','A train 300m long running at 90 km/h crosses another train 200m long running at 54 km/h in opposite directions. Time taken?',['12.5 sec','15 sec','20 sec','25 sec'],0],  # option fixed: 500 m at 40 m/s closing speed = 12.5 s, not 10
   ['A','Quantitative Aptitude','If 5 men can do a work in 8 days, how many men are needed to complete it in 4 days?',['8','10','12','15'],1],
   ['A','Quantitative Aptitude','A mixture of 100L contains milk and water in ratio 7:3. How much mixture must be removed and replaced with water to make ratio 3:7?',['40L','57.14L','50L','66.67L'],1],
-  ['A','Quantitative Aptitude','Find the compound interest on Rs.15000 at 8% p.a. for 3 years (approximate).',['Rs.3779.52','Rs.3600','Rs.4000','Rs.3600.00'],0],
+  ['A','Quantitative Aptitude','Find the compound interest on Rs.15000 at 8% p.a. for 3 years (approximate).',['Rs.3895.68','Rs.3600','Rs.4000','Rs.4200'],0],  # options fixed: CI = 15000x1.08^3-15000 = 3895.68; Rs.3600 was also listed twice
   ['A','Quantitative Aptitude','A can do 1/3 of a work in 5 days, B can do 2/5 of the work in 10 days. In how many days will both finish the work together?',['75/8 days','8.5 days','9 days','10 days'],0],
   ['A','Quantitative Aptitude','Two trains start simultaneously from stations A and B, 300 km apart, towards each other at 70 and 80 km/h. When do they meet?',['2 hrs','1.5 hrs','2.5 hrs','3 hrs'],0],
   ['A','Quantitative Aptitude','If the digits of a two-digit number are reversed, the new number is 18 more than the original. The sum of digits is 10. Find the original number.',['46','37','64','73'],0],
@@ -270,9 +447,9 @@ s3_data = [
   ['A','Quantitative Aptitude','The difference between CI and SI on Rs.1600 at 5% p.a. for 2 years is:',['Rs.4','Rs.8','Rs.16','Rs.20'],0],
   ['A','Quantitative Aptitude','A shopkeeper gives 20% discount on MRP and still makes 20% profit. If MRP is Rs.600, find the cost price.',['Rs.400','Rs.450','Rs.500','Rs.480'],0],
   ['A','Quantitative Aptitude','A person rows 30 km downstream in 5 hours and 18 km upstream in 6 hours. Find the speed of the current.',['1 km/h','2 km/h','1.5 km/h','0.5 km/h'],2],
-  ['A','Quantitative Aptitude','What is the probability that a card drawn from a deck is a King or a Heart?',['4/13','17/52','5/13','16/52'],1],
+  ['A','Quantitative Aptitude','What is the probability that a card drawn from a deck is a King or a Heart?',['13/52','17/52','5/13','16/52'],3],  # fixed: P(King or Heart) = 16/52; the old 4/13 option was that same value
   ['A','Quantitative Aptitude','Find the HCF of 144, 180, and 252.',['12','18','36','9'],2],
-  ['A','Quantitative Aptitude','A and B invest Rs.3000 and Rs.4000 in a business. A receives 10% of profit as salary and rest is shared proportionally. If total profit is Rs.3500, find A\'s total earnings.',['Rs.1500','Rs.1850','Rs.1800','Rs.2000'],1],
+  ['A','Quantitative Aptitude','A and B invest Rs.3000 and Rs.4000 in a business. A receives 10% of profit as salary and rest is shared proportionally. If total profit is Rs.3500, find A\'s total earnings.',['Rs.1500','Rs.1700','Rs.1800','Rs.2000'],1],  # option fixed: 350 salary + 3/7 of 3150 = 1700
   ['A','Reasoning','Find the odd one out: Mercury, Venus, Earth, Sun, Mars',['Mercury','Venus','Sun','Mars'],2],
   ['A','Reasoning','Find the next term: 3, 6, 11, 18, 27, ?',['36','38','40','42'],1],
   ['A','Reasoning','If all Bloops are Razzies and all Razzies are Lazzies, then:',['All Bloops are Lazzies','All Lazzies are Bloops','Some Lazzies are Bloops','None of the above'],0],
@@ -281,11 +458,11 @@ s3_data = [
   ['A','Reasoning','How many times do the hands of a clock coincide in 24 hours?',['22','24','44','48'],2],
   ['A','Reasoning','In a group, A is the husband of B. C is the son of A. D is the brother of C. E is the mother of D. How is E related to B?',['Daughter','Daughter-in-law','They are the same person','Sister'],2],
   ['A','Reasoning','In a certain language, ROPE is coded as SPQF. How is LAKE coded?',['MBLF','MBKF','MALF','KBJD'],0],
-  ['A','Reasoning','Find missing number in series: 4, 9, 25, 49, 121, ?, 169',['144','196','100','225'],2],
+  ['A','Reasoning','Find missing number in series: 100, 121, ?, 169, 196',['144','196','100','225'],0],  # stem fixed: old series 4,9,25,49,121,?,169 had no consistent rule
   ['A','Reasoning','Statements: Some cats are dogs. All dogs are horses. Conclusion: Some cats are horses.',['True','False','Cannot be determined','Insufficient data'],0],
   ['A','Reasoning','A clock was set right at 8 AM. It gains 10 minutes in 24 hours. What will it show at 8 PM of the same day?',['8:05 PM','8:10 PM','8:04 PM','8:05:30 PM'],0],
   ['A','Reasoning','Find the next term in series: 144, 121, 100, 81, 64, ?',['49','36','25','16'],0],
-  ['A','Reasoning','If ABCD = 1234 and EFGH = 5678, what is BFHD?',['2678','2658','2648','2578'],0],
+  ['A','Reasoning','If ABCD = 1234 and EFGH = 5678, what is BFHD?',['2684','2658','2648','2578'],0],  # option fixed: B=2, F=6, H=8, D=4 gives 2684
   ['A','Reasoning','Rohit is taller than Suresh but shorter than Amit. Priya is taller than Rohit. Who is the shortest?',['Rohit','Suresh','Priya','Amit'],1],
   ['A','Reasoning','In a code: MONKEY = XDJMNL, how is TIGER coded?',['QDFHS','SHFDQ','QHFDS','OFDHS'],0],
   # --- Section B (50) ---
@@ -398,6 +575,114 @@ s3_data = [
   ['C','IoT Basics','MQTT protocol is best described as:',['A file transfer protocol','A lightweight publish-subscribe messaging protocol designed for IoT','A video streaming protocol','A database query language'],1],
   ['C','IoT Basics','OTA (Over-The-Air) update in embedded/IoT systems means:',['Updating firmware/software wirelessly without physical access to the device','Sending data over the air','Connecting sensors via Bluetooth','Broadcasting sensor data'],0],
   ['C','IoT Basics','Which of the following wireless protocols is most commonly used for short-range, low-power IoT communication?',['Wi-Fi 6','4G LTE','Zigbee / Bluetooth Low Energy (BLE)','Ethernet'],2],
+]
+
+# ================================================================
+#  SET 4 — Advanced (100 questions, Sections A+B)
+#  Previously lived only inside index.html and was scraped back out on
+#  every run; now a first-class data set like all the others.
+# ================================================================
+s4_data = [
+  ['A','English – Vocabulary','Choose the SYNONYM of the word: METICULOUS',['Careless','Thorough','Hasty','Vague'],1],
+  ['A','English – Vocabulary','Choose the SYNONYM of the word: ABATE',['Increase','Subside','Continue','Strengthen'],1],
+  ['A','English – Vocabulary','Choose the ANTONYM of the word: VERBOSE',['Wordy','Concise','Lengthy','Talkative'],1],
+  ['A','English – Vocabulary','Choose the ANTONYM of the word: PROLIFIC',['Productive','Unproductive','Fertile','Abundant'],1],
+  ['A','English – Idioms','Meaning of the idiom: \'To cut corners\'.',['To turn sharply','To do something in the cheapest or easiest way','To get lost','To win easily'],1],
+  ['A','English – Vocabulary','One-word substitution: A list of items to be discussed at a meeting.',['Minutes','Agenda','Memo','Schedule'],1],
+  ['A','English – Grammar','Fill in the blank: No sooner had he arrived ____ it started raining.',['when','than','then','that'],1],
+  ['A','English – Grammar','Fill in the blank: I wish I ____ taller.',['am','was','were','will be'],2],
+  ['A','English – Error Spotting','Identify the part with the error:\n\'Each of the boys (A) / have submitted (B) / their assignment (C) / on time (D).\'',['Part A','Part B','Part C','Part D'],1],
+  ['A','English – Error Spotting','Identify the part with the error:\n\'She is more cleverer (A) / than her (B) / younger sister (C) / in mathematics (D).\'',['Part A','Part B','Part C','Part D'],0],
+  ['A','English – Vocabulary','Fill in the blank: The lawyer presented ____ evidence that convinced the jury.',['trivial','compelling','dubious','scanty'],1],
+  ['A','English – Para-jumble','Arrange to form a meaningful sentence:\n(P) the entire city  (Q) within hours  (R) the flood had submerged  (S) of heavy rain.',['QSRP','RPQS','QSPR','RQSP'],0],
+  ['A','English – Para-jumble','Arrange to form a meaningful sentence:\n(P) before making  (Q) all the options  (R) a final decision  (S) consider carefully.',['SQPR','SPQR','QSPR','SQRP'],0],
+  ['A','English – Comprehension','Read the passage: \'The new software reduced processing time, but its high cost deterred many small businesses from adopting it.\'\nWhat can be inferred?',['It was cheap and widely adopted','It was efficient but too costly for many small businesses','Small businesses preferred it','It increased processing time'],1],
+  ['A','English – Grammar','Fill in the blank: He was accused ____ stealing the documents.',['for','of','with','about'],1],
+  ['A','Quantitative Aptitude','A train running at 54 km/h crosses a 250 m long bridge in 25 seconds.\nThe length of the train is:',['100 m','125 m','150 m','175 m'],1],
+  ['A','Quantitative Aptitude','The average age of 5 members is 30 years. A new member joins and the average becomes 28 years.\nThe age of the new member is:',['16 years','18 years','20 years','22 years'],1],
+  ['A','Quantitative Aptitude','An article is sold at 15% profit. Had it been bought at 20% less and sold for Rs.36 less, the gain would have been 25%.\nThe cost price is:',['Rs.200','Rs.240','Rs.250','Rs.300'],1],
+  ['A','Quantitative Aptitude','Two numbers are in the ratio 5:8. If 9 is added to each, the ratio becomes 8:11.\nThe smaller number is:',['15','24','20','30'],0],
+  ['A','Quantitative Aptitude','A sum amounts to Rs.1323 in 2 years at 5% per annum compound interest.\nThe principal is:',['Rs.1100','Rs.1200','Rs.1250','Rs.1300'],1],
+  ['A','Quantitative Aptitude','Pipe A fills a tank in 6 hours and pipe B in 8 hours. They are opened alternately for one hour each, starting with A.\nThe tank is full in:',['6¾ hours','7 hours','6½ hours','6 hours'],0],
+  ['A','Quantitative Aptitude','A boat covers 16 km downstream in 2 hours and the same distance upstream in 4 hours.\nThe speed of the stream is:',['1 km/h','2 km/h','3 km/h','4 km/h'],1],
+  ['A','Quantitative Aptitude','The simple interest on a sum for 3 years at 8% per annum is Rs.1200.\nThe compound interest on the same sum at the same rate for 2 years is:',['Rs.800','Rs.832','Rs.840','Rs.820'],1],
+  ['A','Quantitative Aptitude','35% of a number exceeds 20% of the same number by 45.\nThe number is:',['250','300','350','400'],1],
+  ['A','Quantitative Aptitude','The sum of four consecutive odd numbers is 80.\nThe smallest of them is:',['15','17','19','21'],1],
+  ['A','Quantitative Aptitude','In how many ways can 4 boys and 3 girls sit in a row such that all the girls sit together?',['720','144','5040','120'],0],
+  ['A','Quantitative Aptitude','A and B can do a work in 12 days, B and C in 15 days, and A and C in 20 days.\nAll three together can do it in:',['8 days','10 days','12 days','15 days'],1],
+  ['A','Quantitative Aptitude','A bag contains 3 white, 4 black and 5 red balls. One ball is drawn at random.\nThe probability that it is NOT red is:',['5/12','7/12','1/2','1/3'],1],
+  ['A','Quantitative Aptitude','The population of a town increases by 10% in the first year and decreases by 10% in the next year.\nThe net change over the two years is:',['1% increase','1% decrease','No change','10% decrease'],1],
+  ['A','Quantitative Aptitude','If 8 workers build a wall in 10 days working 6 hours a day, how many days will 6 workers take working 8 hours a day?',['8 days','10 days','12 days','9 days'],1],
+  ['A','Reasoning – Syllogism','Statements: All cups are plates. Some plates are spoons.\nConclusions:\n  I.  Some cups are spoons.\n  II. Some plates are cups.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],1],
+  ['A','Reasoning – Syllogism','Statements: All metals are shiny. All shiny things are expensive.\nConclusions:\n  I.  All metals are expensive.\n  II. Some expensive things are metals.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],2],
+  ['A','Reasoning – Syllogism','Statements: Some books are pens. No pen is a pencil.\nConclusions:\n  I.  Some books are not pencils.\n  II. No book is a pencil.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],0],
+  ['A','Reasoning – Syllogism','Statements: All doctors are graduates. Some graduates are unemployed.\nConclusions:\n  I.  Some doctors are unemployed.\n  II. Some graduates are doctors.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],1],
+  ['A','Reasoning – Syllogism','Statements: All pilots are brave. No brave person is weak.\nConclusions:\n  I.  No pilot is weak.\n  II. Some brave persons are pilots.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],2],
+  ['A','Reasoning – Syllogism','Statements: All fish can swim. A whale can swim.\nConclusions:\n  I.  A whale is a fish.\n  II. Some swimmers are fish.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],1],
+  ['A','Reasoning – Seating Arrangement','Six people J, K, L, M, N and O sit in a row (left to right).\nK is at the extreme left end and L at the extreme right end.\nM is immediately to the right of K.\nO is immediately to the left of J.\nN is immediately to the right of J.\n\nWho sits to the immediate left of N?',['J','O','L','M'],0],
+  ['A','Reasoning – Seating Arrangement','[Same arrangement: K, M, O, J, N, L]\n\nHow many persons sit between M and N?',['1','2','3','4'],1],
+  ['A','Reasoning – Seating Arrangement','[Same arrangement: K, M, O, J, N, L]\n\nWho are the immediate neighbours of O?',['M and J','K and J','M and N','J and N'],0],
+  ['A','Reasoning – Seating Arrangement','Six people U, V, W, X, Y and Z sit around a circular table facing the centre.\nU sits exactly opposite X.\nV is to the immediate left of U.\nW is to the immediate right of X.\nY is to the immediate left of X.\n\nWho sits exactly opposite to V?',['W','X','Y','Z'],2],
+  ['A','Reasoning – Seating Arrangement','[Same circular arrangement: U, V, W, X, Y, Z facing centre]\n\nWho is to the immediate right of W?',['U','V','X','Y'],1],
+  ['A','Reasoning – Seating Arrangement','[Same circular arrangement: U, V, W, X, Y, Z]\n\nCounting clockwise from W, who sits between W and Y?',['U','V','X','Z'],2],
+  ['A','Reasoning – Coding','In a certain code, TIGER is written as UJHFS.\nHow is LION written in that code?',['MJPO','MKPO','MJQO','NJPO'],0],
+  ['A','Reasoning – Number Series','Find the next number in the series: 5, 11, 23, 47, ?',['95','94','96','93'],0],
+  ['A','Reasoning – Analogy','Find the missing term: 3 : 11 :: 5 : ?',['25','27','26','23'],1],
+  ['A','Reasoning – Odd One Out','Find the odd one out: 8, 27, 64, 100.',['8','27','64','100'],3],
+  ['A','Reasoning – Blood Relations','Q is the sister of R. R is the son of S. S is the wife of T.\nHow is Q related to T?',['Son','Daughter','Wife','Sister'],1],
+  ['A','Reasoning – Direction Sense','Starting from a point, Ravi walks 5 km South, turns left and walks 3 km, then turns left again and walks 5 km.\nHow far and in which direction is he from the starting point?',['3 km East','5 km East','3 km West','8 km East'],0],
+  ['A','Reasoning – Clock','How many times do the hands of a clock coincide in a 12-hour period?',['12','11','24','22'],1],
+  ['A','Reasoning – Number Series','Find the next number in the series: 1, 4, 27, 256, ?',['3125','625','1024','2500'],0],
+  ['B','Computer Fundamentals','The binary equivalent of decimal 45 is:',['101101','101011','110101','101110'],0],
+  ['B','Computer Fundamentals','The 1\'s complement of the binary number 10110010 is:',['01001101','01001110','10110011','01001100'],0],
+  ['B','Computer Fundamentals','How many bytes are there in 2 KB?',['2000','2048','1024','4096'],1],
+  ['B','Computer Fundamentals','The decimal value of the octal number 17 is:',['15','17','23','13'],0],
+  ['B','Computer Fundamentals','Which logic gate gives an output of 1 only when both inputs are 1?',['OR','AND','NOT','XOR'],1],
+  ['B','Computer Fundamentals','The Boolean expression  A + A\'.B  simplifies to:',['A','A + B','B','A.B'],1],
+  ['B','C Programming','What is the output of the following code?\n\nint a=10, b=20;\na = a+b;\nb = a-b;\na = a-b;\nprintf("%d %d", a, b);',['10 20','20 10','30 10','10 30'],1],
+  ['B','C Programming','What is the output of the following code?\n\nint x = 5;\nprintf("%d", x == 5 ? 10 : 20);',['5','10','20','Compilation error'],1],
+  ['B','C Programming','What is the output of the following code?\n\nint i = 1;\nwhile(i <= 3)\n    printf("%d", i++);',['123','1234','111','122'],0],
+  ['B','C Programming','What is the output of the following code?\n\nchar c = \'A\';\nprintf("%d", c);',['65','97','0','A'],0],
+  ['B','C Programming','What is the output of the following code?\n\nint arr[3] = {10, 20, 30};\nprintf("%d", *arr + 1);',['11','20','21','10'],0],
+  ['B','C Programming','What is the output of the following code?\n\nint x = 5, y = 10;\nprintf("%d", x & y);',['0','5','10','15'],0],
+  ['B','C Programming','What is the output of the following code? (assume sizeof(int) = 4)\n\nint n = 0;\nprintf("%d %d", sizeof(n++), n);',['4 1','4 0','8 0','4 (garbage)'],1],
+  ['B','C Programming','What is the output of the following code?\n\nint a = 1;\nif(a = 5)\n    printf("True");\nelse\n    printf("False");',['True','False','5','Compilation error'],0],
+  ['B','C Programming','Which storage class makes a local variable retain its value between function calls?',['auto','static','register','extern'],1],
+  ['B','C Programming','What is the output of the following code?\n\nprintf("%d", 5 + 3 % 2);',['4','6','0','1'],1],
+  ['B','C Programming','What is the output of the following code?\n\nint x = 10;\nprintf("%d", x << 2);',['20','40','12','80'],1],
+  ['B','C Programming','The declaration  int (*p)[5];  means p is:',['An array of 5 pointers to int','A pointer to an array of 5 ints','A function pointer','A pointer to int'],1],
+  ['B','Data Structures','Evaluate the prefix expression:  + * 2 3 4',['10','14','9','20'],0],
+  ['B','Data Structures','Approximately how many comparisons does binary search need in the worst case for 15 sorted elements?',['4','8','15','1'],0],
+  ['B','Data Structures','The height of a complete binary tree with 7 nodes (root at height 0) is:',['2','3','7','1'],0],
+  ['B','Data Structures','In which binary-tree traversal is the root node visited LAST?',['Preorder','Inorder','Postorder','Level-order'],2],
+  ['B','Data Structures','Which data structure is best suited for implementing a priority queue?',['Stack','Queue','Heap','Plain array'],2],
+  ['B','Data Structures','The worst-case time complexity of Bubble Sort is:',['O(n)','O(n log n)','O(n²)','O(log n)'],2],
+  ['B','Data Structures','With a good hash function, the average-case time complexity of search in a hash table is:',['O(1)','O(n)','O(log n)','O(n²)'],0],
+  ['B','Data Structures','How many pointer fields does a node in a doubly linked list typically have?',['1','2','3','0'],1],
+  ['B','Data Structures','The maximum number of nodes in a binary tree of height h (root at height 0) is:',['2^h','2^(h+1) − 1','2h','h²'],1],
+  ['B','Data Structures','Which binary-tree traversal uses a QUEUE in its standard implementation?',['Inorder','Preorder','Postorder','Level-order'],3],
+  ['B','OOP Concepts','Which feature lets the same function call behave differently depending on the object, decided at run time?',['Function overloading','Function overriding (runtime polymorphism)','Encapsulation','Templates'],1],
+  ['B','OOP Concepts','A class member declared \'protected\' is accessible:',['Only within the same class','Within the class and its derived classes','Everywhere in the program','Nowhere'],1],
+  ['B','OOP Concepts','In inheritance, the order of constructor execution is:',['Derived class first, then base class','Base class first, then derived class','Only the derived constructor runs','Only the base constructor runs'],1],
+  ['B','OOP Concepts','Which of the following operators CANNOT be overloaded in C++?',['+ (plus)','[] (subscript)',':: (scope resolution)','() (function call)'],2],
+  ['B','OOP Concepts','A friend function of a class:',['Is a member function of the class','Can access the class\'s private members but is not a member','Must be virtual','Is inherited by derived classes'],1],
+  ['B','OOP Concepts','Templates in C++ primarily support which concept?',['Inheritance','Generic programming','Encapsulation','Runtime polymorphism'],1],
+  ['B','OOP Concepts','If a class declares all its constructors as private, then:',['Objects cannot be created from outside the class','The class becomes abstract','The class cannot have data members','The class must be a template'],0],
+  ['B','Operating Systems','Which of the following is NOT an operating system?',['Linux','Windows','Oracle','macOS'],2],
+  ['B','Operating Systems','The total time taken from the submission of a process to its completion is called:',['Waiting time','Response time','Turnaround time','Burst time'],2],
+  ['B','Operating Systems','Under Round Robin (time quantum = 2), processes P1 (burst 4) and P2 (burst 2) both arrive at time 0 (order: P1 then P2).\nAt what time does P2 complete?',['4','6','2','8'],0],
+  ['B','Operating Systems','The \'convoy effect\', where short processes are stuck waiting behind a long one, is most associated with which scheduling algorithm?',['FCFS','SJF','Round Robin','Priority'],0],
+  ['B','Operating Systems','In a paging system, the page table maps:',['Physical addresses to logical addresses','Logical page numbers to physical frame numbers','Files to disk blocks','Processes to CPUs'],1],
+  ['B','Operating Systems','A semaphore initialized to 1 and used to enforce mutual exclusion is called a:',['Counting semaphore','Mutex (binary semaphore)','Monitor','Spinlock'],1],
+  ['B','Operating Systems','If the logical address space is 2¹⁶ bytes and the page size is 2¹⁰ bytes, how many pages are there?',['32','64','128','16'],1],
+  ['B','Operating Systems','Which necessary condition for deadlock means a resource cannot be forcibly removed from a process holding it?',['Mutual exclusion','Hold and wait','No preemption','Circular wait'],2],
+  ['B','Operating Systems','First-fit, best-fit, and worst-fit are strategies used in:',['CPU scheduling','Page replacement','Memory allocation','Disk scheduling'],2],
+  ['B','Operating Systems','Which disk-scheduling algorithm services the request CLOSEST to the current head position first?',['FCFS','SSTF','SCAN','C-SCAN'],1],
+  ['B','Operating Systems','A process that has completed execution but still has an entry in the process table is called a:',['Orphan process','Zombie process','Daemon process','Suspended process'],1],
+  ['B','Networking','Which OSI layer is responsible for end-to-end reliable delivery and flow control?',['Network layer','Transport layer','Session layer','Data Link layer'],1],
+  ['B','Networking','Which protocol is used to transfer email between mail servers?',['SMTP','POP3','FTP','SNMP'],0],
+  ['B','Networking','How many bits are there in a MAC address?',['32','48','64','128'],1],
+  ['B','Networking','Which class of IPv4 address has the default subnet mask 255.255.0.0?',['Class A','Class B','Class C','Class D'],1],
 ]
 
 # ================================================================
@@ -638,15 +923,6 @@ s6_data = [
 ]
 
 # ================================================================
-#  VERIFY COUNTS
-# ================================================================
-assert len(s1_data) == 100, f"Set 1 count wrong: {len(s1_data)}"
-assert len(s2_data) == 100, f"Set 2 count wrong: {len(s2_data)}"
-assert len(s3_data) == 150, f"Set 3 count wrong: {len(s3_data)}"
-assert len(s5_data) == 100, f"Set 5 count wrong: {len(s5_data)}"
-assert len(s6_data) == 100, f"Set 6 count wrong: {len(s6_data)}"
-
-# ================================================================
 #  SET 7 — Advanced Pro Max (100 questions, Sections A+B)
 #  Maximum difficulty within C-CAT boundaries
 # ================================================================
@@ -766,98 +1042,184 @@ s7_data = [
 
 assert len(s6_data) == 100, f"Set 6 count wrong: {len(s6_data)}"
 assert len(s7_data) == 100, f"Set 7 count wrong: {len(s7_data)}"
-print(f"Question counts: Set1={len(s1_data)}, Set2={len(s2_data)}, Set3={len(s3_data)}, Set5={len(s5_data)}, Set6={len(s6_data)}, Set7={len(s7_data)}")
+
+# ================================================================
+#  SET 8 — Section A only (50 questions, 1 hour)
+#  Mirrors the official C-CAT Section A topic list from C-DAC's
+#  Admission Booklet, Table 6a: English, Quantitative Aptitude,
+#  Reasoning, Computer Fundamentals & Concepts of Programming.
+# ================================================================
+s8_data = [
+  # ---- English (Q1-13) ----
+  ['A','English – Vocabulary','Choose the SYNONYM of ALLEVIATE',['Relieve','Aggravate','Prolong','Intensify'],0],
+  ['A','English – Vocabulary','Choose the ANTONYM of OBSOLETE',['Current','Outdated','Archaic','Antiquated'],0],
+  ['A','English – Vocabulary','Choose the SYNONYM of PRAGMATIC',['Practical','Idealistic','Theoretical','Impractical'],0],
+  ['A','English – Grammar','Fill in the blank: Hardly had the meeting begun ______ the power failed.',['when','than','then','that'],0],
+  ['A','English – Grammar','Spot the error: "One of the students have forgotten his notebook."',['have','One of','the students','his notebook'],0],
+  ['A','English – Grammar','Choose the correct passive form of: "The committee has approved the proposal."',['The proposal has been approved by the committee.','The proposal is approved by the committee.','The proposal was approved by the committee.','The proposal has approved by the committee.'],0],
+  ['A','English – Reading Comprehension','Read the following passage:\n\nOpen-source software is distributed with its source code made available for anyone to inspect, modify and redistribute. Its advocates argue that this openness produces more secure software, because a large community of reviewers can find and report defects that a small in-house team might miss. Critics counter that visibility alone guarantees nothing: a project with few active maintainers may leave serious flaws unexamined for years, and several widely used libraries have been maintained by a single unpaid volunteer. The practical lesson is that the health of an open-source project depends less on the licence it carries than on the size and activity of the community behind it.\n\nWhat is the central argument of the passage?',['The health of an open-source project depends on its community, not merely on its licence','All open-source software is more secure than proprietary software','Open-source licences should be abolished','Proprietary software has no security defects'],0],
+  ['A','English – Reading Comprehension','According to the passage, what do critics of open source point out?',['Visibility alone does not guarantee that defects are found','Source code is impossible to read','Open-source software cannot be redistributed','Volunteers are never competent'],0],
+  ['A','English – Reading Comprehension','As used in the passage, the word "defects" most nearly means:',['Flaws','Features','Licences','Reviewers'],0],
+  ['A','English – Reading Comprehension','Which of the following can be inferred from the passage?',['A popular library may still be poorly reviewed','Every open-source project has many maintainers','Unpaid volunteers write the most secure code','Closed-source code is never inspected'],0],
+  ['A','English – Idioms','What does the idiom "to let the cat out of the bag" mean?',['To reveal a secret unintentionally','To release an animal','To start an argument','To avoid responsibility'],0],
+  ['A','English – One-word Substitution','One word substitution: A list of books referred to in a scholarly work',['Bibliography','Biography','Anthology','Catalogue'],0],
+  ['A','English – Spelling','Pick the correctly spelled word.',['Occurrence','Occurence','Ocurrence','Occurrance'],0],
+  # ---- Quantitative Aptitude (Q14-26) ----
+  ['A','Quantitative Aptitude','A number increased by 25% becomes 250. Find the original number.',['200','195','225','210'],0],
+  ['A','Quantitative Aptitude','An article is sold for Rs.960 at a profit of 20%. Find its cost price.',['Rs.800','Rs.768','Rs.820','Rs.850'],0],
+  ['A','Quantitative Aptitude','Find the simple interest on Rs.7,200 at 7.5% per annum for 2 years.',['Rs.1,080','Rs.1,020','Rs.1,140','Rs.1,200'],0],
+  ['A','Quantitative Aptitude','Find the compound interest on Rs.12,000 at 10% per annum for 2 years.',['Rs.2,520','Rs.2,400','Rs.2,640','Rs.2,500'],0],
+  ['A','Quantitative Aptitude','A can complete a work in 20 days and B in 30 days. Working together, in how many days will they finish it?',['12 days','10 days','15 days','25 days'],0],
+  ['A','Quantitative Aptitude','Pipe A fills a tank in 15 hours while pipe B empties it in 20 hours. If both are opened together, how long will the tank take to fill?',['60 hours','35 hours','45 hours','30 hours'],0],
+  ['A','Quantitative Aptitude','A train 180 m long crosses a platform 270 m long in 18 seconds. Find its speed in km/h.',['90 km/h','72 km/h','80 km/h','100 km/h'],0],
+  ['A','Quantitative Aptitude','The average of 5 numbers is 27. If one of the numbers, 35, is removed, what is the average of the remaining numbers?',['25','24','26','27'],0],
+  ['A','Quantitative Aptitude','Rs.6,300 is divided among A, B and C in the ratio 2:3:4. Find C\'s share.',['Rs.2,800','Rs.2,100','Rs.1,400','Rs.3,150'],0],
+  ['A','Quantitative Aptitude','40 litres of a solution contains 20% acid. How much water must be added to reduce the acid concentration to 16%?',['10 litres','8 litres','12 litres','5 litres'],0],
+  ['A','Quantitative Aptitude','In how many distinct ways can the letters of the word LEVEL be arranged?',['30','60','120','20'],0],
+  ['A','Quantitative Aptitude','Two fair dice are thrown together. What is the probability that the sum of the numbers shown is 9?',['1/9','1/6','1/12','5/36'],0],
+  ['A','Quantitative Aptitude','Find the area of a circle whose radius is 14 cm. (Take pi = 22/7)',['616 sq cm','308 sq cm','88 sq cm','154 sq cm'],0],
+  # ---- Reasoning (Q27-38) ----
+  ['A','Reasoning','Find the next term in the series: 7, 12, 19, 28, 39, ?',['52','50','48','54'],0],
+  ['A','Reasoning','Find the next term in the series: ACF, BDG, CEH, ?',['DFI','DEI','EFJ','DFJ'],0],
+  ['A','Reasoning','If PENCIL is coded as MBKZFI, how is BOOK coded in the same language?',['YLLH','YLLG','XKKH','ZMMI'],0],
+  ['A','Reasoning','Pointing to a boy, Seema said, "He is the son of my father\'s only daughter." How is the boy related to Seema?',['Son','Brother','Nephew','Cousin'],0],
+  ['A','Reasoning','A man walks 3 km east, then 4 km north, then 6 km west. How far is he from his starting point?',['5 km','7 km','3 km','13 km'],0],
+  ['A','Reasoning','Statements: All pens are books. Some books are red.\nConclusions:\nI. Some pens are red.\nII. Some books are pens.\nWhich conclusion(s) follow?',['Only II follows','Only I follows','Both I and II follow','Neither follows'],0],
+  ['A','Reasoning','Find the odd one out: 13, 17, 19, 21, 23',['21','17','19','23'],0],
+  ['A','Reasoning','If 15 August 2026 is a Saturday, what day of the week is 15 September 2026?',['Tuesday','Monday','Wednesday','Sunday'],0],
+  ['A','Reasoning','In a row of 30 students, A is 12th from the left and B is 9th from the right. How many students stand between them?',['9','8','10','7'],0],
+  ['A','Reasoning','Doctor : Hospital :: Teacher : ?',['School','Student','Book','Lesson'],0],
+  ['A','Reasoning','A cube is painted on all its faces and then cut into 64 identical smaller cubes. How many of the small cubes have no face painted?',['8','16','24','27'],0],
+  ['A','Reasoning','If 5 # 3 = 34 and 7 # 2 = 53, then what is 6 # 4?',['52','50','48','40'],0],
+  # ---- Computer Fundamentals & Concepts of Programming (Q39-50) ----
+  ['A','Computer Fundamentals & Concepts of Programming','What is the decimal equivalent of the binary number 1101101?',['109','105','111','93'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following is NOT system software?',['Spreadsheet package','Operating system','Device driver','Compiler'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','One kilobyte (KB) is equal to how many bytes?',['1024','1000','512','2048'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Which language translator converts the entire source program into machine code before execution?',['Compiler','Interpreter','Assembler','Loader'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following memories is volatile?',['RAM','ROM','Hard disk','Flash memory'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Standard ASCII encodes each character using how many bits?',['7','8','16','4'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','In a flowchart, the diamond-shaped symbol represents:',['A decision','A process step','Input or output','The start or end'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following is a high-level programming language?',['Python','Assembly language','Machine code','Microcode'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','The process of locating and correcting errors in a program is called:',['Debugging','Compiling','Linking','Executing'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Which is the smallest unit of data in a computer?',['Bit','Byte','Nibble','Word'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Cache memory is placed between:',['The CPU and main memory','Main memory and the hard disk','The keyboard and the CPU','Two hard disks'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following is NOT a required property of an algorithm?',['It must be written in a specific programming language','It must terminate after a finite number of steps','Each step must be unambiguous','It must produce at least one output'],0],
+]
+
+# ================================================================
+#  SET 9 — Section B only (50 questions, 1 hour)
+#  Mirrors the official C-CAT Section B topic list from C-DAC's
+#  Admission Booklet, Table 6a: C Programming, Data Structures,
+#  Object Oriented Programming Concepts using C++, Operating
+#  Systems & Networking, Basics of Big Data & Artificial Intelligence.
+# ================================================================
+s9_data = [
+  # ---- C Programming (Q1-12) ----
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int x = 15, y = 4;\n    printf("%d %d", x / y, x % y);\n    return 0;\n}',['3 3','3 4','4 3','3.75 3'],0],
+  ['B','C Programming','Which storage class restricts the visibility of a global variable to the file in which it is declared?',['static','extern','auto','register'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[] = "C-CAT";\n    printf("%d", (int)strlen(s));\n    return 0;\n}',['5','6','4','7'],0],
+  ['B','C Programming','What does the declaration int (*p)[10]; mean?',['p is a pointer to an array of 10 integers','p is an array of 10 pointers to int','p is a pointer to a function returning int','p is an array of 10 integers'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a[] = {1,2,3,4,5};\n    printf("%d", *(a+3) - *(a+1));\n    return 0;\n}',['2','3','4','1'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint f(int n) { return n ? n + f(n-1) : 0; }\nint main() {\n    printf("%d", f(4));\n    return 0;\n}',['10','16','24','4'],0],
+  ['B','C Programming','Which header file declares malloc() and free()?',['stdlib.h','stdio.h','string.h','memory.h'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int x = 0;\n    if (x = 5) printf("A");\n    else printf("B");\n    return 0;\n}',['A','B','AB','Nothing is printed'],0],
+  ['B','C Programming','What is the value of the expression 10 > 5 && 3 > 7 || 2 < 4 in C?',['1','0','2','Undefined'],0],
+  ['B','C Programming','Which statement about a union in C is TRUE?',['All members share the same memory location','Each member gets its own separate storage','A union cannot contain an array','A union is always larger than an equivalent struct'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\n#define CUBE(x) ((x)*(x)*(x))\nint main() {\n    printf("%d", CUBE(2+1));\n    return 0;\n}',['27','7','9','12'],0],
+  ['B','C Programming','A dangling pointer is one that:',['Points to memory that has already been freed','Has never been declared','Points to the first element of an array','Holds the value NULL'],0],
+  # ---- Data Structures (Q13-23) ----
+  ['B','Data Structures','The maximum number of nodes at level k of a binary tree (root at level 0) is:',['2^k','2^(k-1)','2k','k^2'],0],
+  ['B','Data Structures','What is the time complexity of inserting an element into a max-heap containing n elements?',['O(log n)','O(1)','O(n)','O(n log n)'],0],
+  ['B','Data Structures','Which data structure does a compiler use to implement recursive function calls?',['Stack','Queue','Linked list','Hash table'],0],
+  ['B','Data Structures','What is the postfix form of the infix expression A * (B + C) / D?',['A B C + * D /','A B + C * D /','A B C * + D /','A B C D + * /'],0],
+  ['B','Data Structures','In a doubly linked list, deleting a node when a pointer to that node is given takes:',['O(1)','O(n)','O(log n)','O(n^2)'],0],
+  ['B','Data Structures','What is the minimum number of edges in a connected undirected graph with n vertices?',['n - 1','n','n + 1','n(n-1)/2'],0],
+  ['B','Data Structures','Which sorting algorithm runs in O(n) time in its best case?',['Insertion sort','Selection sort','Heap sort','Merge sort'],0],
+  ['B','Data Structures','In a hash table using separate chaining with load factor a, the average time for an unsuccessful search is:',['O(1 + a)','O(a^2)','O(n)','O(log a)'],0],
+  ['B','Data Structures','Which of the following is NOT a self-balancing search tree?',['Binary search tree','AVL tree','Red-Black tree','B-tree'],0],
+  ['B','Data Structures','The maximum number of nodes in a binary tree of height h (root at height 0) is:',['2^(h+1) - 1','2^h - 1','2^(h+1)','2h + 1'],0],
+  ['B','Data Structures','A queue is implemented in a circular array of size n, keeping one slot empty to distinguish full from empty. How many elements can it hold at most?',['n - 1','n','n + 1','n / 2'],0],
+  # ---- Object Oriented Programming Concepts using C++ (Q24-32) ----
+  ['B','OOP Concepts using C++','Which OOP principle hides implementation detail and exposes only the essential interface?',['Abstraction','Inheritance','Polymorphism','Overloading'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass A { public: A(){ cout<<1; } };\nclass B : public A { public: B(){ cout<<2; } };\nint main() { B b; return 0; }',['12','21','2','1'],0],
+  ['B','OOP Concepts using C++','Which of the following is NOT inherited by a derived class in C++?',['Constructors','Public member functions','Protected data members','Public data members'],0],
+  ['B','OOP Concepts using C++','Function overriding in C++ means:',['A derived class redefines a virtual function of its base class','Two functions in one class share a name but differ in parameters','A function is declared but never defined','A function calls itself recursively'],0],
+  ['B','OOP Concepts using C++','How does a C++ reference differ from a pointer?',['A reference must be initialised when declared and cannot later refer to another object','A reference can be null while a pointer cannot','A reference occupies more memory than a pointer','A reference can be reassigned but a pointer cannot'],0],
+  ['B','OOP Concepts using C++','Which access specifier makes a member accessible inside derived classes but not from outside the class?',['protected','private','public','friend'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nint main() {\n    int x = 5;\n    int &r = x;\n    r = 10;\n    cout << x;\n    return 0;\n}',['10','5','0','Compilation error'],0],
+  ['B','OOP Concepts using C++','A static data member of a C++ class:',['Is shared by every object of the class','Gets a separate copy in each object','Cannot be accessed by member functions','Must be initialised inside the constructor'],0],
+  ['B','OOP Concepts using C++','Which of these operators MUST be overloaded as a non-static member function?',['=','+','<<','=='],0],
+  # ---- Operating Systems & Networking (Q33-42) ----
+  ['B','Operating Systems & Networking','Which of the following is NOT a function of an operating system?',['Compiling source code into machine code','Process scheduling','Memory management','Device management'],0],
+  ['B','Operating Systems & Networking','A process that has completed execution but still has an entry in the process table is called a:',['Zombie process','Orphan process','Daemon process','Suspended process'],0],
+  ['B','Operating Systems & Networking','Which CPU scheduling algorithm is most suitable for an interactive time-sharing system?',['Round Robin','First Come First Served','Shortest Job First (non-preemptive)','Priority without preemption'],0],
+  ['B','Operating Systems & Networking','In demand paging, a page fault occurs when:',['The referenced page is not present in main memory','The page table is full','A process exceeds its time quantum','Two processes access the same page'],0],
+  ['B','Operating Systems & Networking','The degree of multiprogramming is controlled by the:',['Long-term scheduler','Short-term scheduler','Dispatcher','Interrupt handler'],0],
+  ['B','Operating Systems & Networking','Which OSI layer is responsible for framing and physical (MAC) addressing?',['Data Link layer','Network layer','Transport layer','Physical layer'],0],
+  ['B','Operating Systems & Networking','Which port number does HTTPS use by default?',['443','80','21','25'],0],
+  ['B','Operating Systems & Networking','What is the subnet mask of a /30 network?',['255.255.255.252','255.255.255.240','255.255.255.248','255.255.255.192'],0],
+  ['B','Operating Systems & Networking','Which protocol translates a domain name into an IP address?',['DNS','DHCP','ARP','NAT'],0],
+  ['B','Operating Systems & Networking','In TCP, which flag is used to begin the graceful termination of a connection?',['FIN','SYN','RST','PSH'],0],
+  # ---- Basics of Big Data & Artificial Intelligence (Q43-50) ----
+  ['B','Basics of Big Data & AI','Which "V" of Big Data refers to the trustworthiness and quality of the data?',['Veracity','Volume','Velocity','Variety'],0],
+  ['B','Basics of Big Data & AI','What is the default replication factor in HDFS?',['3','1','2','5'],0],
+  ['B','Basics of Big Data & AI','Which YARN component is responsible for allocating cluster resources to applications?',['ResourceManager','NodeManager','NameNode','JobTracker'],0],
+  ['B','Basics of Big Data & AI','In Apache Spark, an operation that triggers computation and returns a result to the driver is called:',['An action','A transformation','A partition','A lineage'],0],
+  ['B','Basics of Big Data & AI','Which machine learning task predicts a continuous numeric value?',['Regression','Classification','Clustering','Dimensionality reduction'],0],
+  ['B','Basics of Big Data & AI','A confusion matrix is used to evaluate:',['The performance of a classification model','The speed of a database query','The size of a Hadoop cluster','The depth of a neural network'],0],
+  ['B','Basics of Big Data & AI','Which technique repeatedly splits the data into training and validation parts to estimate how well a model will generalise?',['Cross-validation','Normalisation','Backpropagation','One-hot encoding'],0],
+  ['B','Basics of Big Data & AI','In a neural network, which component introduces non-linearity into the model?',['The activation function','The loss function','The learning rate','The bias term'],0],
+]
+
+# ================================================================
+#  PREPARE SETS — validate, apply key fixes, balance option order
+# ================================================================
+EXPECTED = {1: 100, 2: 100, 3: 150, 4: 100, 5: 100, 6: 100, 7: 100,
+            8: 50, 9: 50}
+RAW = {1: s1_data, 2: s2_data, 3: s3_data, 4: s4_data,
+       5: s5_data, 6: s6_data, 7: s7_data, 8: s8_data, 9: s9_data}
+
+_prepared = {n: prepare(n, RAW[n], EXPECTED[n]) for n in sorted(RAW)}
+SET_DATA = {n: d for n, (d, _) in _prepared.items()}
+STATS = {n: s for n, (_, s) in _prepared.items()}
+
+for n, data in SET_DATA.items():
+    dist = [0, 0, 0, 0]
+    num_dist = [0, 0, 0, 0]
+    for row in data:
+        dist[row[4]] += 1
+        if not is_pinned(row[3]) and numeric_values(row[3]) is not None:
+            num_dist[row[4]] += 1
+    s = STATS[n]
+    print(f"Set {n}: {len(data):3d} questions | key A/B/C/D = "
+          f"{dist[0]}/{dist[1]}/{dist[2]}/{dist[3]} | "
+          f"{s['numeric']} numeric ascending ({num_dist[0]}/{num_dist[1]}/{num_dist[2]}/{num_dist[3]}), "
+          f"{s['positional']} positional, {s['free']} rebalanced")
+    spread = max(dist) - min(dist)
+    assert spread <= 1, (
+        f"Set {n}: answer key is uneven ({dist}); the free questions could not "
+        "absorb the fixed ones")
 
 # ================================================================
 #  ENCODE ANSWER KEYS
 # ================================================================
-s1_ak = encode_ak([q[4] for q in s1_data])
-s2_ak = encode_ak([q[4] for q in s2_data])
-s3_ak = encode_ak([q[4] for q in s3_data])
-s5_ak = encode_ak([q[4] for q in s5_data])
-s6_ak = encode_ak([q[4] for q in s6_data])
-s7_ak = encode_ak([q[4] for q in s7_data])
-print(f"AKs computed: s1={len(s1_ak)}, s2={len(s2_ak)}, s3={len(s3_ak)}, s5={len(s5_ak)}, s6={len(s6_ak)}, s7={len(s7_ak)}")
-
-# ================================================================
-#  READ EXISTING HTML
-# ================================================================
-with open(HTML_PATH, 'r') as f:
-    html = f.read()
-
-# Extract Set 4 AK
-# Try SETS structure first (already-transformed HTML), then old single-set format
-set4_marker = "'4': { name:'Practice Set 4'"
-if set4_marker in html:
-    set4_start = html.index(set4_marker)
-    ak4_match = re.search(r"ak:'([A-Za-z0-9+/=]+)'", html[set4_start:set4_start+300])
-else:
-    ak4_match = re.search(r"atob\('([A-Za-z0-9+/=]+)'\)", html)
-if not ak4_match:
-    print("ERROR: Could not find Set 4 AK in existing HTML")
-    sys.exit(1)
-s4_ak = ak4_match.group(1)
-
-# Extract Set 4 questions using bracket depth counting to find the exact closing ]
-if set4_marker in html:
-    q_start = html.index('questions:[', html.index(set4_marker)) + len('questions:[')
-    depth, i, in_str, esc, str_char = 1, q_start, False, False, None
-    while i < len(html) and depth > 0:
-        ch = html[i]
-        if esc:
-            esc = False
-        elif ch == '\\' and in_str:
-            esc = True
-        elif in_str:
-            if ch == str_char:
-                in_str = False
-        elif ch in ('"', "'"):
-            in_str, str_char = True, ch
-        elif ch == '[':
-            depth += 1
-        elif ch == ']':
-            depth -= 1
-        i += 1
-    q4_content = html[q_start:i-1]  # content between the outer [ and ]
-else:
-    q4_match = re.search(r'const Q = \[(.*?)\n\];', html, re.DOTALL)
-    if not q4_match:
-        print("ERROR: Could not find Set 4 Q array in existing HTML")
-        sys.exit(1)
-    q4_content = q4_match.group(1)
-print(f"Set 4 extracted: Q array chars={len(q4_content)}, AK={s4_ak[:20]}...")
-
-# Sanitize q4_content: replace any literal newlines inside JSON strings
-# (these can be introduced if a previous generate run had the re.sub escaping bug)
-def sanitize_js_strings(text):
-    """Fix literal newlines inside JS string literals (both ' and " quoted)."""
-    out, quote, esc = [], None, False
-    for ch in text:
-        if esc:
-            out.append(ch); esc = False; continue
-        if ch == '\\':
-            out.append(ch); esc = True; continue
-        if quote is None and ch in ('"', "'"):
-            quote = ch; out.append(ch); continue
-        if quote and ch == quote:
-            quote = None; out.append(ch); continue
-        if quote and ch == '\n':
-            out.append('\\n'); continue
-        if quote and ch == '\r':
-            out.append('\\r'); continue
-        out.append(ch)
-    return ''.join(out)
-q4_content = sanitize_js_strings(q4_content)
+AK = {n: encode_ak([row[4] for row in data]) for n, data in SET_DATA.items()}
 
 # ================================================================
 #  BUILD QUESTION JS
 # ================================================================
-s1_qs = qs_to_js(s1_data)
-s2_qs = qs_to_js(s2_data)
-s3_qs = qs_to_js(s3_data)
-s5_qs = qs_to_js(s5_data)
-s6_qs = qs_to_js(s6_data)
-s7_qs = qs_to_js(s7_data)
+QS = {n: qs_to_js(n, data) for n, data in SET_DATA.items()}
+print(f"Explanations attached: {sum(len(d) for d in SET_DATA.values())} questions")
+
+# ================================================================
+#  READ EXISTING HTML
+#
+#  index.html is a pure output now. It is still read in so that the
+#  hand-written page shell (head, screens, modals) survives a rebuild,
+#  but no question data is ever scraped back out of it.
+# ================================================================
+with open(HTML_PATH, 'r', encoding='utf-8') as f:
+    html = f.read()
 
 # ================================================================
 #  NEW CSS
@@ -971,6 +1333,20 @@ NEW_WAITING = """<div id="waiting-screen">
       <div class="sc-meta">100 Questions &nbsp;&middot;&nbsp; 2 Hours</div>
       <div class="sc-meta" style="font-size:0.7rem;opacity:0.65;margin-top:3px;">Push your limits — maximum C-CAT difficulty</div>
     </div>
+    <div class="set-card" id="card-8" onclick="selectSet('8')">
+      <div class="sc-badge" style="background:#00695c;">Section A</div>
+      <div class="sc-num">Section A Paper</div>
+      <div class="sc-name">Section A only</div>
+      <div class="sc-meta">50 Questions &nbsp;&middot;&nbsp; 1 Hour</div>
+      <div class="sc-meta" style="font-size:0.7rem;opacity:0.65;margin-top:3px;">English, Quant, Reasoning, Computer Fundamentals</div>
+    </div>
+    <div class="set-card" id="card-9" onclick="selectSet('9')">
+      <div class="sc-badge" style="background:#4527a0;">Section B</div>
+      <div class="sc-num">Section B Paper</div>
+      <div class="sc-name">Section B only</div>
+      <div class="sc-meta">50 Questions &nbsp;&middot;&nbsp; 1 Hour</div>
+      <div class="sc-meta" style="font-size:0.7rem;opacity:0.65;margin-top:3px;">C, Data Structures, C++/OOP, OS &amp; Networking, Big Data/AI</div>
+    </div>
   </div>
   <div id="set-info-panel" style="display:none">
     <div class="info-grid" id="set-info-grid"></div>
@@ -1011,7 +1387,8 @@ const SETS = {
   __S3_Q__
   ]},
   '4': { name:'Practice Set 4', level:'Advanced', totalQ:100, sections:['A','B'], maxScore:300,
-         ak:'__S4_AK__', questions:[__S4_Q__
+         ak:'__S4_AK__', questions:[
+  __S4_Q__
   ]},
   '5': { name:'Practice Set 5', level:'Advanced', totalQ:100, sections:['A','B'], maxScore:300,
          ak:'__S5_AK__', questions:[
@@ -1024,8 +1401,19 @@ const SETS = {
   '7': { name:'Practice Set 7', level:'Advanced Pro Max', totalQ:100, sections:['A','B'], maxScore:300,
          ak:'__S7_AK__', questions:[
   __S7_Q__
+  ]},
+  '8': { name:'Section A Paper', level:'Section A only', totalQ:50, sections:['A'], maxScore:150,
+         ak:'__S8_AK__', questions:[
+  __S8_Q__
+  ]},
+  '9': { name:'Section B Paper', level:'Section B only', totalQ:50, sections:['B'], maxScore:150,
+         ak:'__S9_AK__', questions:[
+  __S9_Q__
   ]}
 };
+
+// Largest question count across all sets — sizes the state arrays.
+const MAXQ = Math.max.apply(null, Object.keys(SETS).map(k => SETS[k].totalQ));
 
 let CQ = [], CAK = [];
 
@@ -1039,15 +1427,17 @@ function initCurrentSet() {
 // ================================================================
 //  STATE
 // ================================================================
-const SK = 'ccat_v5_' + (CFG.startTime || 'open');
+// v6: the answer keys were rebalanced, so older saved attempts are not
+// comparable and are deliberately not resumed.
+const SK = 'ccat_v6_' + (CFG.startTime || 'open');
 let S = {
   selectedSet: null,
   sec: 'A', cur: 0,
-  ans: new Array(150).fill(null),
-  vis: new Array(150).fill(false),
-  mrk: new Array(150).fill(false),
+  ans: new Array(MAXQ).fill(null),
+  vis: new Array(MAXQ).fill(false),
+  mrk: new Array(MAXQ).fill(false),
   tA: CFG.secDuration, tB: CFG.secDuration, tC: CFG.secDuration,
-  aDone: false, bDone: false, done: false,
+  doneSecs: [], done: false,
   nickname: '', startedAt: null
 };
 let ticker = null;
@@ -1055,10 +1445,31 @@ let ticker = null;
 // ================================================================
 //  HELPERS
 // ================================================================
+// The sections this set actually contains, in order. Single-section papers
+// (Section A only, Section B only) rely on these rather than on a fixed
+// A -> B -> C progression.
+function setSections() { return SETS[S.selectedSet].sections; }
+function firstSection()  { return setSections()[0]; }
+function nextSection(sec) {
+  const secs = setSections();
+  const i = secs.indexOf(sec);
+  return (i >= 0 && i + 1 < secs.length) ? secs[i + 1] : null;
+}
+function secTimeLeft(sec) { return sec === 'A' ? S.tA : sec === 'B' ? S.tB : S.tC; }
+
+// Derived from the loaded questions rather than hardcoded at 50 per section,
+// so a future set is free to use a different section size.
 function getSectionRange(sec) {
-  if (sec === 'A') return [0, 49];
-  if (sec === 'B') return [50, 99];
-  return [100, 149];
+  let start = -1, end = -1;
+  for (let i = 0; i < CQ.length; i++) {
+    if (CQ[i].s === sec) { if (start < 0) start = i; end = i; }
+  }
+  return start < 0 ? [0, -1] : [start, end];
+}
+
+function sectionCount(sec) {
+  const [start, end] = getSectionRange(sec);
+  return end < start ? 0 : end - start + 1;
 }
 
 function renderQText(s) {
@@ -1077,10 +1488,10 @@ function selectSet(id) {
   const card = document.getElementById('card-' + id);
   if (card) card.classList.add('selected');
   // Always reset state when user picks a set from the home screen
-  S = { selectedSet: id, sec: 'A', cur: 0,
-        ans: new Array(150).fill(null), vis: new Array(150).fill(false), mrk: new Array(150).fill(false),
+  S = { selectedSet: id, sec: SETS[id].sections[0], cur: 0,
+        ans: new Array(MAXQ).fill(null), vis: new Array(MAXQ).fill(false), mrk: new Array(MAXQ).fill(false),
         tA: CFG.secDuration, tB: CFG.secDuration, tC: CFG.secDuration,
-        aDone: false, bDone: false, done: false, nickname: '', startedAt: null };
+        doneSecs: [], done: false, nickname: '', startedAt: null };
   initCurrentSet();
   saveS();
   showSetInfoPanel(id);
@@ -1105,21 +1516,22 @@ window.addEventListener('load', () => {
   if (S.selectedSet) initCurrentSet();
 
   // Only resume a session that was actively in progress (nickname was entered and exam started)
-  const inProgress = S.startedAt !== null;
+  const inProgress = S.startedAt !== null && S.selectedSet;
   if (inProgress) {
-    if (S.done && S.selectedSet)  { showResults(); return; }
-    if (S.bDone && S.selectedSet && SETS[S.selectedSet].sections.includes('C')) { enterSection('C'); return; }
-    if (S.aDone && S.selectedSet) { enterSection('B'); return; }
-    // Mid section A — resume
-    if (S.selectedSet) { enterSection('A'); return; }
+    if (S.done) { showResults(); return; }
+    // Resume at the first section of this set that has not been submitted.
+    const doneSecs = S.doneSecs || [];
+    const pending = setSections().find(s => doneSecs.indexOf(s) === -1);
+    if (pending) { enterSection(pending); return; }
+    showResults(); return;
   }
 
   // No active session — show home screen clean; remember which set was last picked
   const lastSet = S.selectedSet;
-  S = { selectedSet: lastSet || null, sec: 'A', cur: 0,
-        ans: new Array(150).fill(null), vis: new Array(150).fill(false), mrk: new Array(150).fill(false),
+  S = { selectedSet: lastSet || null, sec: lastSet ? SETS[lastSet].sections[0] : 'A', cur: 0,
+        ans: new Array(MAXQ).fill(null), vis: new Array(MAXQ).fill(false), mrk: new Array(MAXQ).fill(false),
         tA: CFG.secDuration, tB: CFG.secDuration, tC: CFG.secDuration,
-        aDone: false, bDone: false, done: false, nickname: '', startedAt: null };
+        doneSecs: [], done: false, nickname: '', startedAt: null };
   if (lastSet) saveS();
 
   if (lastSet) {
@@ -1151,9 +1563,9 @@ function checkProceed() {
 function proceedToExam() {
   const name = document.getElementById('nickname-input').value.trim();
   if (!name) return;
-  S.nickname = name; S.startedAt = Date.now(); saveS();
+  S.nickname = name; S.startedAt = Date.now(); saveS(true);
   document.getElementById('name-screen').style.display = 'none';
-  enterSection('A');
+  enterSection(firstSection());
 }
 
 function enterSection(sec) {
@@ -1180,10 +1592,8 @@ function runTimer() {
     else if (S.sec==='B') { S.tB--; if (S.tB<=0) { S.tB=0; timeUp=true; } }
     else                  { S.tC--; if (S.tC<=0) { S.tC=0; timeUp=true; } }
     if (timeUp) {
-      clearInterval(ticker); saveS();
-      if (S.sec==='A') endSection('A',true);
-      else if (S.sec==='B' && SETS[S.selectedSet].sections.includes('C')) endSection('B',true);
-      else submit();
+      clearInterval(ticker); saveS(true);
+      endSection(S.sec, true);
       return;
     }
     const left = S.sec==='A' ? S.tA : S.sec==='B' ? S.tB : S.tC;
@@ -1198,24 +1608,28 @@ function updateTimerUI() {
   const s = String(secs%60).padStart(2,'0');
   document.getElementById('timer-display').textContent = m+':'+s;
   const labels = {
-    'A':'Section A — English, Quantitative Aptitude & Reasoning (Q1–50)',
-    'B':'Section B — Computer Fundamentals, C, DS, OOP, OS & Networking (Q51–100)',
-    'C':'Section C — Digital Electronics, Microprocessors & Embedded Systems (Q101–150)'
+    'A':'Section A — English, Quantitative Aptitude & Reasoning',
+    'B':'Section B — Computer Fundamentals, C, DS, OOP, OS, Networking & Big Data/AI',
+    'C':'Section C — Digital Electronics, Microprocessors & Embedded Systems'
   };
-  document.getElementById('section-label').textContent = labels[S.sec]||'';
-  const [start] = getSectionRange(S.sec);
-  const answered = S.ans.slice(start,start+50).filter(x=>x!==null).length;
-  document.getElementById('progress-text').textContent = 'Answered: '+answered+' / 50';
+  const [start, end] = getSectionRange(S.sec);
+  const range = end >= start ? ' (Q'+(start+1)+'–'+(end+1)+')' : '';
+  document.getElementById('section-label').textContent = (labels[S.sec]||'') + range;
+  const total = sectionCount(S.sec);
+  const answered = S.ans.slice(start, end+1).filter(x=>x!==null).length;
+  document.getElementById('progress-text').textContent = 'Answered: '+answered+' / '+total;
 }
 
 // ================================================================
 //  SECTION TRANSITION
 // ================================================================
 function endSection(sec, auto) {
-  if (sec==='A') S.aDone=true; else S.bDone=true;
-  saveS();
-  const nextSec   = sec==='A' ? 'B' : 'C';
-  const nextLabel = nextSec==='B' ? 'Section B' : 'Section C';
+  if ((S.doneSecs || []).indexOf(sec) === -1) (S.doneSecs = S.doneSecs || []).push(sec);
+  saveS(true);
+  const nextSec = nextSection(sec);
+  // Last (or only) section of this paper: go straight to the results.
+  if (!nextSec) { submit(); return; }
+  const nextLabel = 'Section ' + nextSec;
   document.getElementById('modal-title').textContent = auto ? 'Section '+sec+' Time Up!' : 'Section '+sec+' Submitted';
   document.getElementById('modal-body').textContent  = auto
     ? 'Time for Section '+sec+' has expired. Your answers are saved. Click below to start '+nextLabel+'. A fresh 60-minute timer will begin.'
@@ -1227,30 +1641,31 @@ function endSection(sec, auto) {
 function beginNextSection() {
   document.getElementById('sec-modal').classList.remove('show');
   document.getElementById('timer-display').classList.remove('warning');
-  enterSection(S.sec==='A' ? 'B' : 'C');
+  const next = nextSection(S.sec);
+  if (next) enterSection(next); else submit();
 }
 
 function confirmSubmit() {
-  const set = SETS[S.selectedSet];
-  if (S.sec==='A') {
-    if (confirm('Submit Section A and move to Section B? You cannot return.')) { clearInterval(ticker); endSection('A',false); }
-  } else if (S.sec==='B' && set.sections.includes('C')) {
-    if (confirm('Submit Section B and move to Section C? You cannot return.')) { clearInterval(ticker); endSection('B',false); }
+  const next = nextSection(S.sec);
+  if (next) {
+    if (confirm('Submit Section '+S.sec+' and move to Section '+next+'? You cannot return.')) {
+      clearInterval(ticker); endSection(S.sec, false);
+    }
   } else {
     if (confirm('Submit the exam? This is final.')) { clearInterval(ticker); submit(); }
   }
 }
 
-function submit() { S.done=true; saveS(); sendSnapshot(); showResults(); }
+function submit() { S.done=true; saveS(true); sendSnapshot(); showResults(); }
 
 // ================================================================
 //  PALETTE
 // ================================================================
 function buildPalette() {
-  const [start] = getSectionRange(S.sec);
+  const [start, end] = getSectionRange(S.sec);
   const g = document.getElementById('palette-grid');
   g.innerHTML = '';
-  for (let i=start; i<start+50; i++) {
+  for (let i=start; i<=end; i++) {
     const b = document.createElement('button');
     b.className = 'palette-btn'; b.textContent = i+1; b.dataset.i = i;
     b.addEventListener('click', () => goTo(i));
@@ -1260,9 +1675,9 @@ function buildPalette() {
 }
 
 function refreshPalette() {
-  const [start] = getSectionRange(S.sec);
+  const [start, end] = getSectionRange(S.sec);
   let sa=0, sn=0, sm=0, sv=0;
-  for (let i=start; i<start+50; i++) {
+  for (let i=start; i<=end; i++) {
     const b = document.querySelector('.palette-btn[data-i="'+i+'"]');
     if (!b) continue;
     b.className = 'palette-btn';
@@ -1311,7 +1726,7 @@ function renderQ() {
 function pick(i) {
   S.ans[S.cur] = (S.ans[S.cur]===i) ? null : i;
   document.querySelectorAll('.opt-item').forEach((el,idx)=>el.classList.toggle('selected',idx===S.ans[S.cur]));
-  refreshPalette(); saveS();
+  refreshPalette(); saveS(true);
 }
 
 function navigate(dir) {
@@ -1334,7 +1749,17 @@ function toggleReview() {
 // ================================================================
 //  PERSISTENCE
 // ================================================================
-function saveS() { try { localStorage.setItem(SK,JSON.stringify(S)); } catch(e){} }
+let _saveTimer = null;
+function saveNow() { try { localStorage.setItem(SK,JSON.stringify(S)); } catch(e){} }
+// Coalesce bursts of saves (the timer fired one per second, each serialising
+// three MAXQ-element arrays) into at most one write every two seconds.
+// saveS(true) forces an immediate write for state we cannot afford to lose.
+function saveS(flush) {
+  if (flush) { if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = null; } saveNow(); return; }
+  if (_saveTimer) return;
+  _saveTimer = setTimeout(() => { _saveTimer = null; saveNow(); }, 2000);
+}
+window.addEventListener('beforeunload', () => saveS(true));
 function loadS() {
   try { const d=localStorage.getItem(SK); if(d) Object.assign(S,JSON.parse(d)); } catch(e){}
 }
@@ -1352,29 +1777,30 @@ function calcStats() {
   });
   const score    = cor*CFG.marking.correct + wrg*CFG.marking.wrong;
   const negMarks = wrg*Math.abs(CFG.marking.wrong);
-  const spentA   = CFG.secDuration-S.tA;
-  const spentB   = CFG.secDuration-S.tB;
-  const spentC   = set.sections.includes('C') ? CFG.secDuration-S.tC : 0;
-  const totalSec = spentA+spentB+spentC;
+  // Time spent per section, only for the sections this paper actually has.
+  const times = {};
+  let totalSec = 0;
+  set.sections.forEach(s => {
+    const spent = CFG.secDuration - secTimeLeft(s);
+    times[s] = spent; totalSec += spent;
+  });
   const fmt = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-  return { cor, wrg, una, score, negMarks, spentA, spentB, spentC, totalSec, fmt };
+  return { cor, wrg, una, score, negMarks, times, totalSec, fmt };
 }
 
 function showResults() {
   ['waiting-screen','name-screen','exam-screen'].forEach(id => document.getElementById(id).style.display='none');
   document.getElementById('results-screen').style.display='block';
   const set = SETS[S.selectedSet];
-  const { cor, wrg, una, score, negMarks, spentA, spentB, spentC, totalSec, fmt } = calcStats();
+  const { cor, wrg, una, score, negMarks, times, totalSec, fmt } = calcStats();
   document.getElementById('res-header').querySelector('p').innerHTML =
     (S.nickname?'Candidate: <strong>'+escH(S.nickname)+'</strong> &nbsp;|&nbsp; ':'')+
     escH(set.name)+' ('+escH(set.level)+') &nbsp;|&nbsp; Marking: +3 correct, −1 wrong';
   const allBtn = document.getElementById('filter-all-btn');
   if (allBtn) allBtn.textContent = 'All '+set.totalQ;
-  let secT =
-    '<div class="score-tile" style="border-left:3px solid #1565c0;"><div class="s-val" style="color:#1565c0;">'+fmt(spentA)+'</div><div class="s-lbl">Section A Time</div></div>'+
-    '<div class="score-tile" style="border-left:3px solid #1565c0;"><div class="s-val" style="color:#1565c0;">'+fmt(spentB)+'</div><div class="s-lbl">Section B Time</div></div>';
-  if (set.sections.includes('C'))
-    secT += '<div class="score-tile" style="border-left:3px solid #1565c0;"><div class="s-val" style="color:#1565c0;">'+fmt(spentC)+'</div><div class="s-lbl">Section C Time</div></div>';
+  const secT = set.sections.map(s =>
+    '<div class="score-tile" style="border-left:3px solid #1565c0;"><div class="s-val" style="color:#1565c0;">'
+    +fmt(times[s])+'</div><div class="s-lbl">Section '+s+' Time</div></div>').join('');
   document.getElementById('score-grid').innerHTML =
     '<div class="score-tile t"><div class="s-val">'+score+'</div><div class="s-lbl">Total Score (max '+set.maxScore+')</div></div>'+
     '<div class="score-tile c"><div class="s-val">'+cor+'</div><div class="s-lbl">Correct (+'+CFG.marking.correct+' each)</div></div>'+
@@ -1389,18 +1815,16 @@ function showResults() {
 async function sendSnapshot() {
   if (!CFG.submitEndpoint) return;
   const set = SETS[S.selectedSet];
-  const { cor, wrg, una, score, negMarks, spentA, spentB, spentC, totalSec, fmt } = calcStats();
+  const { cor, wrg, una, score, negMarks, times, totalSec, fmt } = calcStats();
   const body = {
     nickname: S.nickname||'(no name)',
     practice_set: set.name+' ('+set.level+')',
     score, correct:cor, wrong:wrg, unattempted:una,
     negative_marks: '-'+negMarks,
-    section_a_time: fmt(spentA),
-    section_b_time: fmt(spentB),
     total_time: fmt(totalSec),
     submitted_at: new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})
   };
-  if (set.sections.includes('C')) body.section_c_time = fmt(spentC);
+  set.sections.forEach(s => { body['section_'+s.toLowerCase()+'_time'] = fmt(times[s]); });
   try {
     await fetch(CFG.submitEndpoint,{
       method:'POST',
@@ -1499,11 +1923,11 @@ if _cut < _style_end:
     html = html[:_cut] + '</style>' + html[_style_end + len('</style>'):]
 html = html.replace('</style>', '/* ==GENERATED_CSS_START== */\n' + NEW_CSS + '\n/* ==GENERATED_CSS_END== */\n</style>', 1)
 
-# 2. Update title
-html = html.replace(
-    '<title>CDAC C-CAT Mock Test – Practice Set 4</title>',
-    '<title>CDAC C-CAT Mock Test – Practice Sets 1–4</title>'
-)
+# 2. Sanity-check that the page shell carries the ids the generated JS drives.
+#    These used to be rewritten here by one-time migrations from the original
+#    single-set page; that migration is long done, so now we just verify.
+for _needed in ('id="name-screen-sub"', 'id="sec-modal-btn"', 'id="score-grid"'):
+    assert _needed in html, f"index.html shell is missing {_needed}"
 
 # 3. Replace waiting screen (use comment markers as boundaries to handle nested divs)
 ws_start = '<!-- ============ WAITING SCREEN ============ -->'
@@ -1511,23 +1935,6 @@ ws_end   = '<!-- ============ NAME SCREEN'
 ws_start_idx = html.index(ws_start)
 ws_end_idx   = html.index(ws_end, ws_start_idx)
 html = html[:ws_start_idx] + ws_start + '\n' + NEW_WAITING + '\n\n' + html[ws_end_idx:]
-
-# 4. Update name screen subtitle to be dynamic
-html = html.replace(
-    '<div class="sub">CDAC C-CAT Practice Set 4 (Advanced) &nbsp;|&nbsp; 100 Questions &nbsp;|&nbsp; 2 Hours</div>',
-    '<div class="sub" id="name-screen-sub">CDAC C-CAT Practice Test</div>'
-)
-
-# 5. Update section modal button id
-html = html.replace(
-    '<button onclick="beginSectionB()">Start Section B →</button>',
-    '<button id="sec-modal-btn" onclick="beginNextSection()">Start Section B →</button>'
-)
-# Also handle ASCII arrow version
-html = html.replace(
-    '<button onclick="beginSectionB()">Start Section B &rarr;</button>',
-    '<button id="sec-modal-btn" onclick="beginNextSection()">Start Section B &rarr;</button>'
-)
 
 # 6. Replace entire res-body inner content (score-grid → sol-list) in one idempotent shot.
 # Hardcoding the full block means no matter what garbage accumulated before, we always
@@ -1546,42 +1953,45 @@ RES_BODY_INNER = """<div class="score-grid" id="score-grid"></div>
       </a>
     </div>
     <div class="filter-bar">
-      <button class="f-btn on" id="filter-all-btn" onclick="filterSol('all',this)">All 100</button>
+      <button class="f-btn on" id="filter-all-btn" onclick="filterSol('all',this)">All</button>
       <button class="f-btn"    onclick="filterSol('w',this)">Wrong Only</button>
       <button class="f-btn"    onclick="filterSol('c',this)">Correct Only</button>
       <button class="f-btn"    onclick="filterSol('u',this)">Unattempted</button>
     </div>
     <div class="sol-section-title">Detailed Solutions</div>
     <div id="sol-list"></div>"""
-html = re.sub(
+html, _n_res = re.subn(
     r'<div class="score-grid" id="score-grid"></div>.*?<div id="sol-list"></div>',
-    RES_BODY_INNER,
+    lambda m: RES_BODY_INNER,
     html,
+    count=1,
     flags=re.DOTALL
 )
+assert _n_res == 1, "results body block not found in index.html"
+
 
 # 7. Replace script section
 script_pat = re.compile(r'<script>.*?</script>', re.DOTALL)
 
 # Perform substitutions in NEW_JS
 final_js = NEW_JS
-final_js = final_js.replace('__S1_AK__', s1_ak)
-final_js = final_js.replace('__S2_AK__', s2_ak)
-final_js = final_js.replace('__S3_AK__', s3_ak)
-final_js = final_js.replace('__S4_AK__', s4_ak)
-final_js = final_js.replace('__S5_AK__', s5_ak)
-final_js = final_js.replace('__S6_AK__', s6_ak)
-final_js = final_js.replace('__S7_AK__', s7_ak)
-final_js = final_js.replace('  __S1_Q__\n', '  ' + s1_qs.replace('\n', '\n  ') + '\n')
-final_js = final_js.replace('  __S2_Q__\n', '  ' + s2_qs.replace('\n', '\n  ') + '\n')
-final_js = final_js.replace('  __S3_Q__\n', '  ' + s3_qs.replace('\n', '\n  ') + '\n')
-final_js = final_js.replace('__S4_Q__', q4_content)
-final_js = final_js.replace('  __S5_Q__\n', '  ' + s5_qs.replace('\n', '\n  ') + '\n')
-final_js = final_js.replace('  __S6_Q__\n', '  ' + s6_qs.replace('\n', '\n  ') + '\n')
-final_js = final_js.replace('  __S7_Q__\n', '  ' + s7_qs.replace('\n', '\n  ') + '\n')
+for _n in sorted(SET_DATA):
+    assert f'__S{_n}_AK__' in final_js, f"template has no AK slot for set {_n}"
+    final_js = final_js.replace(f'__S{_n}_AK__', AK[_n])
+    slot = f'  __S{_n}_Q__\n'
+    assert slot in final_js, f"template has no question slot for set {_n}"
+    final_js = final_js.replace(slot, '  ' + QS[_n].replace('\n', '\n  ') + '\n')
+assert '__S' not in final_js, "an unfilled template slot remains in the generated JS"
 
+# The page is expected to carry exactly one <script> block — the generated one.
+# Without this check a second script (analytics, a PDF library) would be
+# silently overwritten with a duplicate copy of the exam engine.
+_scripts = script_pat.findall(html)
+assert len(_scripts) == 1, (
+    f"index.html has {len(_scripts)} <script> blocks; the generator replaces "
+    "exactly one. Move extra scripts into NEW_JS or give them a src= attribute.")
 script_replacement = '<script>\n' + final_js + '\n</script>'
-html = script_pat.sub(lambda m: script_replacement, html)
+html = script_pat.sub(lambda m: script_replacement, html, count=1)
 
 # ================================================================
 #  WRITE OUTPUT

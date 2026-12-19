@@ -26,7 +26,8 @@ The **C-CAT (C-DAC Common Admission Test)** is a national-level entrance exam fo
 
 ## Practice Sets
 
-Seven sets, progressively harder — start at your level and push up.
+Nine sets: seven full-length papers, progressively harder, plus two
+section-only papers for practising one section at a time.
 
 | # | Set | Difficulty | Sections | Questions | Time |
 |---|-----|-----------|----------|-----------|------|
@@ -37,6 +38,26 @@ Seven sets, progressively harder — start at your level and push up.
 | 5 | Practice Set 5 | 🟡 Advanced | A + B | 100 | 2 hrs |
 | 6 | Practice Set 6 | 🔴 Advanced Pro | A + B | 100 | 2 hrs |
 | 7 | Practice Set 7 | 🔥 Advanced Pro Max | A + B | 100 | 2 hrs |
+| 8 | Section A Paper | 🎯 Section A only | A | 50 | 1 hr |
+| 9 | Section B Paper | 🎯 Section B only | B | 50 | 1 hr |
+
+Sets 8 and 9 follow the official C-CAT pattern for a single section: 50
+questions, one hour, +3 for a correct answer and −1 for a wrong one, 150 marks.
+Their topic mix follows the syllabus in CDAC's admission booklet — Section A is
+English, Quantitative Aptitude, Reasoning and Computer Fundamentals & Concepts
+of Programming; Section B is C Programming, Data Structures, OOP Concepts using
+C++, Operating Systems & Networking, and Basics of Big Data & AI. CDAC publishes
+no sample papers and no per-topic weightage, so the split within each section is
+an informed estimate, not an official one.
+
+Every question in every set carries a written explanation of why the answer
+is right, shown on the results page alongside your attempt.
+
+Answer keys are balanced: in each set the correct answer falls on A, B, C and D
+in equal measure, so guessing one letter throughout scores zero against the
+-1 negative marking. Questions with numeric options list them in ascending
+order, as a real paper does; questions whose options are positional
+("None of the above", "Only I") keep the order they were written in.
 
 All sets include:
 - Reading Comprehension passages (Cloud, Neural Networks, AI Ethics)
@@ -51,9 +72,9 @@ All sets include:
 |---------|---------|
 | ⏱ **Timed sections** | 60-minute countdown per section, auto-submit on timeout |
 | 🎨 **Question palette** | Colour-coded: Not Visited / Not Answered / Answered / Marked |
-| 📊 **Results breakdown** | Score, section-wise analysis, time spent, full solutions |
+| 📊 **Results breakdown** | Score, section-wise analysis, time spent, and a written explanation for every question |
 | 📄 **PDF export** | Save your results as a printable report |
-| 🔒 **Answer protection** | XOR + Base64 encoded keys; DevTools detection during exam |
+| 🔒 **Answer obfuscation** | Answer keys are XOR + Base64 encoded and DevTools opening is detected during the exam. This deters casual peeking — it is not real security, since the page must decode the keys to mark your paper. |
 | 📱 **Mobile friendly** | Works on phones and tablets — no app needed |
 | 💾 **Mid-exam save** | Refreshing won't lose your progress |
 | 🏷️ **Nickname** | Personalise your exam session and result card |
@@ -63,12 +84,20 @@ All sets include:
 ## How to Use
 
 1. Go to **[wamiquemohd.github.io/cdac-ccat-practice-sets](https://wamiquemohd.github.io/cdac-ccat-practice-sets/)**
-2. Pick a Practice Set (start with Set 1 if you're new, jump to Set 6–7 to stress-test yourself)
+2. Pick a Practice Set (start with Set 1 if you're new, jump to Set 6–7 to
+   stress-test yourself, or use Set 8 / Set 9 to drill one section)
 3. Enter your nickname
-4. Attempt Section A → Section B (→ Section C for Set 3)
+4. Attempt Section A → Section B (→ Section C for Set 3; Sets 8 and 9 are a
+   single section and go straight to the results)
 5. View your detailed results and download the PDF
 
-No signup. No ads. Works entirely offline after the page loads.
+No signup. No ads. The exam itself runs entirely in your browser.
+
+**One thing to know:** when you submit, a summary of your result — nickname,
+score, correct/wrong/unattempted counts and time taken — is posted to
+Formspree so the author can see how the sets are being used. No answers and
+no personal details are sent. Everything else, including your in-progress
+answers, stays in your browser's local storage.
 
 ---
 
@@ -80,10 +109,15 @@ No signup. No ads. Works entirely offline after the page loads.
 - Questions encoded and bundled by `generate.py` (Python 3)
 
 ```
-├── index.html      ← The complete exam (all 7 sets, all logic, ~274 KB)
-├── generate.py     ← Rebuilds index.html from question data + templates
+├── index.html        ← The complete exam (all 9 sets, all logic, ~338 KB) — generated
+├── generate.py       ← Question data for all 9 sets + the build script
+├── explanations.py   ← Per-question explanations and reviewed answer-key corrections
 └── README.md
 ```
+
+`index.html` is a build output. Edit the questions in `generate.py` and the
+explanations in `explanations.py`, then regenerate — don't hand-edit the
+question data inside `index.html`.
 
 To rebuild after editing questions:
 
