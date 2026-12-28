@@ -47,7 +47,7 @@ EXPL = {
         7: "Scarce means available in short supply, so its opposite is abundant. Rare, limited and sparse are all near-synonyms of scarce.",
         8: "The two halves contrast, so a concessive connector is needed. Therefore and hence signal a consequence, and because signals a cause.",
         9: "Since marks a point in time with the present perfect, while for marks a duration. \"From\" needs a matching \"to\" and does not sit with the present perfect here.",
-        10: "With neither-nor the verb agrees with the nearer subject, which is the plural \"engineers\", so \"was aware\" should read \"were aware\".",
+        10: "With neither-nor the verb agrees with the nearer subject, which here is the plural \"engineers\", so \"was aware\" should read \"were aware\". The other three parts are correct.",
         11: "Moving the goalposts means altering the agreed criteria midway, so that what counted as success no longer does.",
         12: "A third conditional pairs \"had + past participle\" in the if-clause with \"would have + past participle\" in the main clause. \"Would have\" never belongs in the if-clause.",
         13: "Take B as 100, so A is 75. The excess is 25 on a base of 75, and 25/75 = 1/3, which is 33 1/3%.",

@@ -182,6 +182,37 @@ def prepare(set_no, data, questions_expected):
     apply_answer_fixes(set_no, data)
     return balance_options(data, seed=set_no)
 
+# Code and pseudocode are split out of the stem at build time so the page can
+# render them in a monospace block that scrolls sideways, instead of letting a
+# proportional font reflow them and break tokens on a narrow screen.
+_CODE_START = re.compile(
+    r'^\s*(#\s*include|#\s*define|SET\b|int\s|void\s|char\s|float\s|double\s'
+    r'|class\s|union\s|struct\s|unsigned\s|long\s|short\s)')
+_CODE_KW = re.compile(r'^\s*(SET|FOR|WHILE|IF|ELSE|END|PRINT|REPEAT|UNTIL|DO)\b')
+
+def _codey(line):
+    """True if the line belongs to a code or pseudocode block."""
+    if not line.strip():
+        return True
+    return bool(re.search(r'[;{}()]', line) or _CODE_KW.match(line)
+                or _CODE_START.match(line))
+
+def split_code(stem):
+    """Split a stem into (prose_before, code, prose_after).
+
+    The code block is contiguous; a few stems put the prompt after it."""
+    lines = stem.split('\n')
+    a = next((i for i, l in enumerate(lines) if _CODE_START.match(l)), None)
+    if a is None:
+        return stem, '', ''
+    b = a
+    for i in range(a, len(lines)):
+        if _codey(lines[i]):
+            b = i
+    code = '\n'.join(lines[a:b + 1]).strip('\n')
+    return ('\n'.join(lines[:a]).strip('\n'), code,
+            '\n'.join(lines[b + 1:]).strip('\n'))
+
 def qs_to_js(set_no, questions):
     """Serialise one set's questions, attaching its written explanations."""
     expl = EXPL.get(set_no, {})
@@ -194,7 +225,12 @@ def qs_to_js(set_no, questions):
         text = expl[idx].strip()
         assert not re.search(r'\boption\s+[ABCD]\b|\banswer\s+is\s+[ABCD]\b', text, re.I), \
             f"Set {set_no} Q{idx}: explanation refers to an option letter"
-        d = {"id": idx, "s": sec, "cat": cat, "q": q, "o": opts, "exp": text}
+        before, code, after = split_code(q)
+        d = {"id": idx, "s": sec, "cat": cat, "q": before, "o": opts, "exp": text}
+        if code:
+            d["code"] = code
+            if after:
+                d["q2"] = after
         items.append(json.dumps(d, ensure_ascii=False))
     return ',\n  '.join(items)
 
@@ -252,8 +288,8 @@ s1_data = [
   ['A','Computer Fundamentals & Concepts of Programming','Which of the following has the FASTEST access time?',['CPU register','Cache memory','Main memory','Solid-state drive'],0],  # new: memory hierarchy
   ['A','Computer Fundamentals & Concepts of Programming','What is the job of a linker?',['It combines object modules and library code into a single executable','It translates source code into object code','It loads an executable into main memory for execution','It removes syntax errors from the source program'],0],  # new: linker
   ['A','Computer Fundamentals & Concepts of Programming','Convert the octal number 57 to binary.',['101111','110111','101011','111101'],0],  # new: octal to binary
-  ['B','C Programming','#include<stdio.h>\nint main(){\n  int x=5;\n  printf("%d", x++);\n  return 0;\n}\nWhat is the output?',['5','6','4','Error'],0],
-  ['B','C Programming','#include<stdio.h>\nint main(){\n  int a=10, b=3;\n  printf("%d", a%b);\n  return 0;\n}\nWhat is the output?',['3','1','0','2'],1],
+  ['B','C Programming','What is the output?\n#include<stdio.h>\nint main(){\n  int x=5;\n  printf("%d", x++);\n  return 0;\n}',['5','6','4','Error'],0],  # prompt moved above the code, as in every other code question
+  ['B','C Programming','What is the output?\n#include<stdio.h>\nint main(){\n  int a=10, b=3;\n  printf("%d", a%b);\n  return 0;\n}',['3','1','0','2'],1],  # prompt moved above the code, as in every other code question
   ['B','C Programming','What will be the output?\n#include<stdio.h>\n#define SQ(x) x*x\nint main(){\n  printf("%d", SQ(3+1));\n  return 0;\n}',['16','7','13','10'],1],
   ['B','C Programming','What is the size of an int pointer on a 64-bit system?',['2 bytes','4 bytes','8 bytes','16 bytes'],2],
   ['B','C Programming','What will be the output?\nint a[]={1,2,3,4,5};\nprintf("%d", *(a+2));',['1','2','3','4'],2],
@@ -1201,7 +1237,7 @@ s11_data = [
   ['A','English','Choose the ANTONYM of SCARCE.',['Abundant','Rare','Limited','Sparse'],0],
   ['A','English','Fill in the blank: The server crashed during the demonstration; ______, the audience was understanding.',['nevertheless','therefore','because','hence'],0],
   ['A','English','Fill in the blank: She has worked here ______ 2019.',['since','for','from','during'],0],
-  ['A','English','Identify the part that contains the error: "Neither the manager (A) / nor the engineers (B) / was aware (C) / of the change. (D)"',['C','A','B','D'],0],
+  ['A','English','Identify the part that contains the error:\n"Neither the manager / nor the engineers / was aware / of the change."',['was aware','Neither the manager','nor the engineers','of the change'],0],  # options were bare letters A-D, which read badly next to the option labels
   ['A','English','What does the idiom "to move the goalposts" mean?',['To change the rules or targets after work has begun','To make rapid progress towards a target','To abandon a project entirely','To share a task between two teams'],0],
   ['A','English','Choose the grammatically correct sentence.',['If he had tested the code, he would have found the bug.','If he would have tested the code, he would have found the bug.','If he has tested the code, he would have found the bug.','If he tested the code, he would have found the bug.'],0],
   ['A','Quantitative Aptitude','A’s salary is 25% less than B’s. By what percent is B’s salary more than A’s?',['33 1/3%','25%','20%','30%'],0],
@@ -1242,19 +1278,19 @@ s11_data = [
   ['A','Computer Fundamentals & Concepts of Programming','According to De Morgan’s law, NOT (A OR B) is equivalent to:',['(NOT A) AND (NOT B)','(NOT A) OR (NOT B)','A AND B','NOT (A AND B)'],0],
   ['A','Computer Fundamentals & Concepts of Programming','What does the following pseudocode print?\n\nSET s = 0\nFOR i = 1 TO 5 DO\n    IF i MOD 2 = 1 THEN\n        SET s = s + i\n    END IF\nEND FOR\nPRINT s',['9','15','6','25'],0],
   ['A','Computer Fundamentals & Concepts of Programming','What does the following pseudocode print when n = 407?\n\nSET rev = 0\nWHILE n > 0 DO\n    SET rev = rev * 10 + (n MOD 10)\n    SET n = n DIV 10\nEND WHILE\nPRINT rev',['704','407','74','11'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int a=23,b=4; printf("%d %d", a/b, a%b); return 0; }',['5 3','5 4','4 3','5.75 3'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\n#include <string.h>\nint main(){ char s[]="DATA"; printf("%d %d",(int)sizeof(s),(int)strlen(s)); return 0; }',['5 4','4 4','5 5','4 5'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int a[]={10,20,30,40,50}; int *p=a+1; printf("%d", *(p+2)+*p); return 0; }',['60','50','70','40'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\nint f(void){ static int c = 10; c += 5; return c; }\nint main(){\n    printf("%d ", f());\n    printf("%d ", f());\n    printf("%d", f());\n    return 0;\n}',['15 20 25','15 15 15','10 15 20','25 25 25'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int s=0; for(int i=1;i<=12;i++) if(i%4) s+=i; printf("%d",s); return 0; }',['54','78','42','66'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a = 23, b = 4;\n    printf("%d %d", a / b, a % b);\n    return 0;\n}',['5 3','5 4','4 3','5.75 3'],0],  # code reflowed to fit a phone screen; output re-verified
+  ['B','C Programming','What is the output?\n#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[] = "DATA";\n    printf("%d %d", (int)sizeof(s), (int)strlen(s));\n    return 0;\n}',['5 4','4 4','5 5','4 5'],0],  # code reflowed to fit a phone screen; output re-verified
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a[] = {10, 20, 30, 40, 50};\n    int *p = a + 1;\n    printf("%d", *(p + 2) + *p);\n    return 0;\n}',['60','50','70','40'],0],  # code reflowed to fit a phone screen; output re-verified
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint f(void) {\n    static int c = 10;\n    c += 5;\n    return c;\n}\nint main() {\n    printf("%d ", f());\n    printf("%d ", f());\n    printf("%d", f());\n    return 0;\n}',['15 20 25','15 15 15','10 15 20','25 25 25'],0],  # code reflowed to fit a phone screen; output re-verified
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int s = 0;\n    for (int i = 1; i <= 12; i++)\n        if (i % 4) s += i;\n    printf("%d", s);\n    return 0;\n}',['54','78','42','66'],0],  # code reflowed to fit a phone screen; output re-verified
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){\n    int n=2;\n    switch(n){\n        case 1: printf("P");\n        case 2: printf("Q");\n        case 3: printf("R"); break;\n        case 4: printf("S");\n    }\n    return 0;\n}',['QR','Q','QRS','PQR'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int x=12, y=10; printf("%d", x & y | 3); return 0; }',['11','8','15','3'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int x = 12, y = 10;\n    printf("%d", x & y | 3);\n    return 0;\n}',['11','8','15','3'],0],  # code reflowed to fit a phone screen; output re-verified
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint f(int n){ return n<=1 ? 1 : n*f(n-2); }\nint main(){ printf("%d", f(6)); return 0; }',['48','720','36','120'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int i=0; while(i++<4); printf("%d", i); return 0; }',['5','4','6','0'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int i = 0;\n    while (i++ < 4);\n    printf("%d", i);\n    return 0;\n}',['5','4','6','0'],0],  # code reflowed to fit a phone screen; output re-verified
   ['B','C Programming','Which standard library function allocates memory and clears it to zero?',['calloc()','malloc()','realloc()','memset()'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ char c=\'P\'; c += 5; printf("%c %d", c, c); return 0; }',['U 85','P 85','U 80','V 85'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\n#define SQ(x) x*x\nint main(){ printf("%d", SQ(3+2)); return 0; }',['11','25','13','10'],0],
-  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int a=0,b=7; if(a && ++b) ; printf("%d %d", a, b); return 0; }',['0 7','0 8','1 8','0 0'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    char c = \'P\';\n    c += 5;\n    printf("%c %d", c, c);\n    return 0;\n}',['U 85','P 85','U 80','V 85'],0],  # code reflowed to fit a phone screen; output re-verified
+  ['B','C Programming','What is the output?\n#include <stdio.h>\n#define SQ(x) x*x\nint main() {\n    printf("%d", SQ(3+2));\n    return 0;\n}',['11','25','13','10'],0],  # code reflowed to fit a phone screen; output re-verified
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a = 0, b = 7;\n    if (a && ++b) ;\n    printf("%d %d", a, b);\n    return 0;\n}',['0 7','0 8','1 8','0 0'],0],  # code reflowed to fit a phone screen; output re-verified
   ['B','Data Structures','Evaluate the postfix expression: 6 2 / 5 3 - *',['6','9','4','12'],0],
   ['B','Data Structures','What is the postfix form of the infix expression A + B * C - D?',['A B C * + D -','A B + C * D -','A B C + * D -','A B C D * + -'],0],
   ['B','Data Structures','In a circular queue of capacity n implemented with front and rear indices and one slot left empty, what indicates that the queue is full?',['(rear + 1) % n == front','rear == front','rear == n - 1','front == 0'],0],
@@ -1265,16 +1301,16 @@ s11_data = [
   ['B','Data Structures','What is the time complexity of inserting a node at the head of a singly linked list?',['O(1)','O(n)','O(log n)','O(n log n)'],0],
   ['B','Data Structures','Which data structure does breadth-first traversal of a graph use?',['Queue','Stack','Priority queue','Hash table'],0],
   ['B','Data Structures','What is the maximum number of comparisons a binary search makes on a sorted array of 2000 elements?',['11','10','12','2000'],0],
-  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass X { public: X(){cout<<"1";} ~X(){cout<<"2";} };\nclass Y : public X { public: Y(){cout<<"3";} ~Y(){cout<<"4";} };\nint main(){ { Y y; } cout<<"."; return 0; }',['1342.','1324.','3142.','1234.'],0],
-  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass B { public: virtual void f(){cout<<"Bf";} void g(){cout<<"Bg";} };\nclass D : public B { public: void f() override {cout<<"Df";} void g(){cout<<"Dg";} };\nint main(){ B* p = new D(); p->f(); p->g(); return 0; }',['DfBg','BfBg','DfDg','BfDg'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass X {\npublic:\n    X() { cout << "1"; }\n    ~X() { cout << "2"; }\n};\nclass Y : public X {\npublic:\n    Y() { cout << "3"; }\n    ~Y() { cout << "4"; }\n};\nint main() {\n    { Y y; }\n    cout << ".";\n    return 0;\n}',['1342.','1324.','3142.','1234.'],0],  # code reflowed to fit a phone screen; output re-verified
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass B {\npublic:\n    virtual void f() { cout << "Bf"; }\n    void g() { cout << "Bg"; }\n};\nclass D : public B {\npublic:\n    void f() override { cout << "Df"; }\n    void g() { cout << "Dg"; }\n};\nint main() {\n    B *p = new D();\n    p->f();\n    p->g();\n    return 0;\n}',['DfBg','BfBg','DfDg','BfDg'],0],  # code reflowed to fit a phone screen; output re-verified
   ['B','OOP Concepts using C++','A C++ class containing at least one pure virtual function is called:',['An abstract class','A friend class','A static class','A template class'],0],
   ['B','OOP Concepts using C++','Which of the following is an example of compile-time polymorphism?',['Function overloading','Virtual functions','Function overriding','Dynamic binding'],0],
   ['B','OOP Concepts using C++','In C++, what is the default access specifier for members of a class declared with the keyword class?',['private','public','protected','There is no default'],0],
   ['B','OOP Concepts using C++','Why must a copy constructor take its parameter by reference?',['Passing by value would require a copy, which would call the copy constructor endlessly','Because references use less memory than values','Because a copy constructor cannot have any parameters','Because the compiler forbids value parameters in constructors'],0],
-  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass C { public: static int n; C(){ n++; } };\nint C::n = 0;\nint main(){ C a,b,c,d; cout << C::n; return 0; }',['4','1','0','3'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass C {\npublic:\n    static int n;\n    C() { n++; }\n};\nint C::n = 0;\nint main() {\n    C a, b, c, d;\n    cout << C::n;\n    return 0;\n}',['4','1','0','3'],0],  # code reflowed to fit a phone screen; output re-verified
   ['B','OOP Concepts using C++','Which of the following operators CANNOT be overloaded in C++?',['::','+','[]','<<'],0],
-  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nint area(int l, int b = 5) { return l * b; }\nint main(){ cout << area(4) << " " << area(4, 3); return 0; }',['20 12','20 20','12 12','9 12'],0],
-  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nvoid f(int &a, int b) { a = a + b; b = a + b; }\nint main(){ int x = 3, y = 4; f(x, y); cout << x << " " << y; return 0; }',['7 4','7 11','3 4','3 11'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nint area(int l, int b = 5) {\n    return l * b;\n}\nint main() {\n    cout << area(4) << " " << area(4, 3);\n    return 0;\n}',['20 12','20 20','12 12','9 12'],0],  # code reflowed to fit a phone screen; output re-verified
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nvoid f(int &a, int b) {\n    a = a + b;\n    b = a + b;\n}\nint main() {\n    int x = 3, y = 4;\n    f(x, y);\n    cout << x << " " << y;\n    return 0;\n}',['7 4','7 11','3 4','3 11'],0],  # code reflowed to fit a phone screen; output re-verified
   ['B','Operating Systems & Networking','Which of the following is NOT one of the four necessary conditions for deadlock?',['Starvation','Mutual exclusion','Hold and wait','Circular wait'],0],
   ['B','Operating Systems & Networking','What is the purpose of the Banker’s algorithm?',['To avoid deadlock by granting a request only if the system stays in a safe state','To detect deadlock after it has already occurred','To schedule processes by shortest remaining time','To decide which page to replace on a page fault'],0],
   ['B','Operating Systems & Networking','Four processes arrive together with CPU bursts of 12, 4, 8 and 16 ms. Under non-preemptive shortest-job-first scheduling, what is the average waiting time?',['10 ms','12 ms','8 ms','15 ms'],0],
@@ -1400,6 +1436,31 @@ NEW_CSS = """
 }
 .set-card.selected .sc-badge { background: #43a047; }
 #set-info-panel { text-align: center; width: 100%; max-width: 660px; }
+
+/* ===== CODE BLOCKS =====
+   Code keeps its own monospace block. white-space:pre plus overflow-x:auto
+   means a long line scrolls sideways instead of being reflowed or broken
+   mid-token, which would change what the code means. */
+.code-block {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88rem; line-height: 1.5;
+  background: #1e1e2e; color: #e6e6f0;
+  border-radius: 8px; padding: 12px 14px; margin: 10px 0;
+  white-space: pre; overflow-x: auto; word-break: normal; overflow-wrap: normal;
+  -webkit-overflow-scrolling: touch; tab-size: 4;
+}
+.sol-q .code-block { font-size: 0.82rem; padding: 10px 12px; }
+@media(max-width:600px){
+  .code-block { font-size: 0.76rem; padding: 10px 11px; line-height: 1.45; }
+  .sol-q .code-block { font-size: 0.72rem; }
+}
+@media print {
+  /* Light on white: readable on paper and far less ink. */
+  .code-block {
+    background: #f5f5f5 !important; color: #111 !important;
+    border: 1px solid #ccc; white-space: pre-wrap; overflow-x: visible;
+  }
+}
 """
 
 # ================================================================
@@ -1621,6 +1682,15 @@ function sectionCount(sec) {
 
 function renderQText(s) {
   return s.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+// A question's prose, its code block and any trailing prompt, in that order.
+// escH keeps the code verbatim; the <pre> keeps its spacing and lets it scroll.
+function renderStem(q) {
+  let html = q.q ? renderQText(q.q) : '';
+  if (q.code) html += '<pre class="code-block">' + escH(q.code) + '</pre>';
+  if (q.q2)   html += renderQText(q.q2);
+  return html;
 }
 
 function escH(s) {
@@ -1850,7 +1920,7 @@ function renderQ() {
   if (!q) return;
   document.getElementById('q-number').textContent  = 'Question '+q.id+' of '+CQ.length;
   document.getElementById('q-cat-tag').textContent = q.cat;
-  document.getElementById('q-text').innerHTML      = renderQText(q.q);
+  document.getElementById('q-text').innerHTML      = renderStem(q);
   const list = document.getElementById('opts-list');
   list.innerHTML = '';
   ['A','B','C','D'].forEach((lbl, i) => {
@@ -2002,7 +2072,7 @@ function renderSolutions(filter) {
     d.className = 'sol-item '+(isC?'c':isW?'w':'u');
     d.innerHTML =
       '<div class="sol-meta">Q'+q.id+secBadge+' &nbsp;|&nbsp; '+escH(q.cat)+' &nbsp;|&nbsp; <strong>'+status+'</strong></div>'+
-      '<div class="sol-q">'+renderQText(q.q)+'</div>'+
+      '<div class="sol-q">'+renderStem(q)+'</div>'+
       '<div class="sol-opts">'+optsH+'</div>'+
       (q.exp?'<div class="sol-exp"><strong>Explanation:</strong> '+renderQText(q.exp)+'</div>':'');
     container.appendChild(d);
