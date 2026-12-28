@@ -205,13 +205,9 @@ s1_data = [
   ['A','English – Vocabulary','Choose the SYNONYM of BENEVOLENT',['Kind','Cruel','Indifferent','Arrogant'],0],
   ['A','English – Vocabulary','Choose the ANTONYM of VERBOSE',['Concise','Lengthy','Wordy','Talkative'],0],
   ['A','English – Vocabulary','Choose the SYNONYM of DILIGENT',['Lazy','Hardworking','Careless','Reckless'],1],
-  ['A','English – Vocabulary','Choose the ANTONYM of TRANSPARENT',['Opaque','Clear','Obvious','Visible'],0],
-  ['A','English – Vocabulary','Choose the SYNONYM of PRUDENT',['Rash','Wise','Foolish','Ignorant'],1],
   ['A','English – Grammar','Fill in the blank: She ______ to the market yesterday.',['go','goes','went','gone'],2],
   ['A','English – Grammar','Identify the error: "He do not knows the answer."',['He','do not','knows','the answer'],1],
   ['A','English – Grammar','Fill in the blank: Neither the students nor the teacher ______ present.',['were','are','was','been'],2],
-  ['A','English – Grammar','Choose the correct sentence:',['She is more smarter than him.','She is smarter than him.','She is most smarter than him.','She is smarter then him.'],1],
-  ['A','English – Grammar','Fill in the blank: The committee ______ reached a unanimous decision.',['have','has','had been','were'],1],
   ['A','English – Reading Comprehension','Read the following passage:\n\nCloud computing is the delivery of computing services including servers, storage, databases, networking, software, analytics and intelligence over the Internet to offer faster innovation, flexible resources and economies of scale. Users typically pay only for the services they use, helping to lower operating costs, run infrastructure more efficiently, and scale as business needs change. Cloud computing can be broadly divided into three models: Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS). These models differ in the level of control, flexibility, and management the cloud provider handles. Major providers include Amazon Web Services, Microsoft Azure, and Google Cloud Platform.\n\nWhat is the main topic of the passage?',['Internet security','Cloud computing services and models','Database management','Network infrastructure'],1],
   ['A','English – Reading Comprehension','According to the passage, which of the following is NOT mentioned as a cloud computing service?',['Storage','Networking','Artificial Intelligence','Analytics'],2],
   ['A','English – Reading Comprehension','What are the three cloud service models mentioned in the passage?',['IaaS, PaaS, SaaS','Public, Private, Hybrid','AWS, Azure, GCP','Server, Client, Peer'],0],
@@ -219,9 +215,6 @@ s1_data = [
   ['A','English – Reading Comprehension','Which of the following is cited as a benefit of cloud computing in the passage?',['Increased hardware costs','Slower innovation','Economies of scale','Fixed resource allocation'],2],
   ['A','English – Para-jumble & One-word Substitution','One word substitution: A person who hates mankind',['Misogynist','Philanthropist','Misanthrope','Narcissist'],2],
   ['A','English – Para-jumble & One-word Substitution','Arrange the sentences in order:\nP: He opened the door.\nQ: He heard a knock.\nR: A stranger stood outside.\nS: He was reading a book.',['SQPR','SPQR','SQRP','PQRS'],0],
-  ['A','English – Para-jumble & One-word Substitution','One word substitution: Words written on a tomb',['Epilogue','Epitaph','Epigraph','Elegy'],1],
-  ['A','English – Para-jumble & One-word Substitution','One word substitution: One who can speak two languages',['Polyglot','Bilingual','Linguist','Multilingual'],1],
-  ['A','English – Para-jumble & One-word Substitution','Arrange: P: The exam was tough. Q: Students studied hard. R: Results were excellent. S: Everyone celebrated.',['QPRS','PQRS','RSPQ','SQRP'],0],
   ['A','Quantitative Aptitude','A can do a work in 10 days and B can do it in 15 days. In how many days can they finish it together?',['5','6','8','12'],1],
   ['A','Quantitative Aptitude','A shopkeeper buys an item for Rs.400 and sells it for Rs.500. Find the profit percentage.',['20%','25%','15%','10%'],1],
   ['A','Quantitative Aptitude','Find the Simple Interest on Rs.5000 at 8% per annum for 3 years.',['Rs.1000','Rs.1200','Rs.1400','Rs.1500'],1],
@@ -235,8 +228,6 @@ s1_data = [
   ['A','Quantitative Aptitude','If the cost price of 12 items equals the selling price of 10 items, find the profit percentage.',['15%','20%','25%','16.67%'],1],
   ['A','Quantitative Aptitude','Two pipes A and B can fill a tank in 20 and 30 minutes. Both open together, when will the tank be full?',['10 min','12 min','15 min','25 min'],1],
   ['A','Quantitative Aptitude','A number when divided by 5 gives remainder 3 and when divided by 7 gives remainder 4. Find the smallest such number.',['18','53','32','28'],0],
-  ['A','Quantitative Aptitude','In what ratio must water be mixed with milk costing Rs.12/litre to get mixture costing Rs.8/litre?',['1:2','2:1','1:1','3:1'],0],
-  ['A','Quantitative Aptitude','Speed of a boat in still water is 15 km/h and stream speed is 3 km/h. Time to go 54 km downstream?',['3 hrs','4 hrs','2.5 hrs','3.5 hrs'],0],
   ['A','Reasoning','Find the next number: 2, 6, 12, 20, 30, ?',['42','40','44','36'],0],
   ['A','Reasoning','Find the next in series: AZ, BY, CX, DW, ?',['EV','EU','FV','EW'],0],
   ['A','Reasoning','If CAT = 3120, then what does DOG equal using same position scheme?',['4715','4175','41514','4157'],3],
@@ -249,14 +240,18 @@ s1_data = [
   ['A','Reasoning','Find next: 1, 4, 9, 16, 25, ?',['30','36','49','35'],1],
   ['A','Reasoning','BDFH : ACEG :: JLNP : ?',['IKMO','KLMN','IKMQ','HIJK'],0],
   ['A','Reasoning','If FRIEND is coded as HUMJTK, how is CANDLE coded?',['EDRIRL','ECPFNG','EDRJRL','DCPFNG'],1],
-  ['A','Reasoning','In a row of 40 students, Priya is 15th from the left and Sunil is 20th from the right. How many students are between them?',['4','5','6','7'],1],
-  ['A','Reasoning','Find the missing number: 3, 7, 13, 21, 31, ?',['41','43','45','47'],1],
-  ['A','Reasoning','A is twice as old as B. 10 years ago A was 3 times as old as B. What is B\'s current age?',['15','20','25','30'],1],
-  ['B','Computer Fundamentals','What is the decimal equivalent of binary 11010?',['24','26','28','30'],1],
-  ['B','Computer Fundamentals','Convert hexadecimal 2F to decimal.',['45','47','49','51'],1],
-  ['B','Computer Fundamentals','Which gate outputs 1 only when all inputs are 1?',['OR','AND','NAND','NOR'],1],
-  ['B','Computer Fundamentals','Simplify the Boolean expression: A + A\'B',['A + B','AB','A\'','A'],0],
-  ['B','Computer Fundamentals','Which of the following is the universal gate?',['AND','OR','NAND','XOR'],2],
+  ['A','Computer Fundamentals & Concepts of Programming','What is the decimal equivalent of binary 11010?',['24','26','28','30'],1],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Convert hexadecimal 2F to decimal.',['45','47','49','51'],1],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Which gate outputs 1 only when all inputs are 1?',['OR','AND','NAND','NOR'],1],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Simplify the Boolean expression: A + A\'B',['A + B','AB','A\'','A'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following is the universal gate?',['AND','OR','NAND','XOR'],2],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','What is the 8-bit two’s complement representation of -5?',['11111011','10000101','11111010','00000101'],0],  # new: two’s complement
+  ['A','Computer Fundamentals & Concepts of Programming','How many distinct values can be represented using 10 bits?',['1024','512','100','2048'],0],  # new: bit combinations
+  ['A','Computer Fundamentals & Concepts of Programming','Which translator converts assembly language into machine code?',['Assembler','Compiler','Interpreter','Loader'],0],  # new: assembler
+  ['A','Computer Fundamentals & Concepts of Programming','According to De Morgan’s theorem, (A . B)’ is equivalent to:',['A’ + B’','A’ . B’','A + B','(A + B)’'],0],  # new: De Morgan
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following has the FASTEST access time?',['CPU register','Cache memory','Main memory','Solid-state drive'],0],  # new: memory hierarchy
+  ['A','Computer Fundamentals & Concepts of Programming','What is the job of a linker?',['It combines object modules and library code into a single executable','It translates source code into object code','It loads an executable into main memory for execution','It removes syntax errors from the source program'],0],  # new: linker
+  ['A','Computer Fundamentals & Concepts of Programming','Convert the octal number 57 to binary.',['101111','110111','101011','111101'],0],  # new: octal to binary
   ['B','C Programming','#include<stdio.h>\nint main(){\n  int x=5;\n  printf("%d", x++);\n  return 0;\n}\nWhat is the output?',['5','6','4','Error'],0],
   ['B','C Programming','#include<stdio.h>\nint main(){\n  int a=10, b=3;\n  printf("%d", a%b);\n  return 0;\n}\nWhat is the output?',['3','1','0','2'],1],
   ['B','C Programming','What will be the output?\n#include<stdio.h>\n#define SQ(x) x*x\nint main(){\n  printf("%d", SQ(3+1));\n  return 0;\n}',['16','7','13','10'],1],
@@ -302,6 +297,11 @@ s1_data = [
   ['B','Big Data & AI Basics','Artificial Intelligence (AI) can best be described as:',['A database management system','The simulation of human intelligence processes by machines','A programming language','A type of computer hardware'],1],
   ['B','Big Data & AI Basics','Which of the following is an example of a Big Data processing framework?',['MS Excel','Apache Hadoop','Oracle Forms','Adobe Photoshop'],1],
   ['B','Big Data & AI Basics','A neural network is inspired by:',['A social network','The structure of the human brain','A relational database','A computer motherboard'],1],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[20] = "C-CAT";\n    printf("%d %d", (int)strlen(s), (int)sizeof(s));\n    return 0;\n}',['5 20','5 5','20 20','6 20'],0],  # new: strlen vs sizeof
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nvoid f(void) { static int n = 0; n++; printf("%d", n); }\nint main() { f(); f(); f(); return 0; }',['123','111','000','333'],0],  # new: static local
+  ['B','Data Structures','The values 50, 30, 70, 20, 40 are inserted in that order into an initially empty binary\nsearch tree. What does an inorder traversal print?',['20 30 40 50 70','50 30 20 40 70','20 40 30 70 50','50 30 70 20 40'],0],  # new: BST inorder
+  ['B','Data Structures','What is the prefix form of the infix expression (A + B) * (C - D)?',['* + A B - C D','+ A B - C D *','* A + B - C D','+ * A B - C D'],0],  # new: prefix form
+  ['B','Data Structures','A binary search runs over the sorted array below. What is the output?\n#include <stdio.h>\nint main() {\n    int a[] = {2,5,8,12,16,23,38,56,72,91}, n = 10, key = 23;\n    int lo = 0, hi = n-1, steps = 0, mid;\n    while (lo <= hi) {\n        steps++;\n        mid = (lo + hi) / 2;\n        if (a[mid] == key) break;\n        if (a[mid] < key) lo = mid + 1; else hi = mid - 1;\n    }\n    printf("%d %d", mid, steps);\n    return 0;\n}',['5 3','5 4','4 3','6 3'],0],  # new: binary search trace
 ]
 
 # ================================================================
@@ -311,13 +311,9 @@ s2_data = [
   ['A','English – Vocabulary','Choose the SYNONYM of LACONIC',['Verbose','Brief','Eloquent','Detailed'],1],
   ['A','English – Vocabulary','Choose the ANTONYM of FRUGAL',['Thrifty','Wasteful','Economical','Careful'],1],
   ['A','English – Vocabulary','Choose the SYNONYM of TACITURN',['Talkative','Reserved','Cheerful','Angry'],1],
-  ['A','English – Vocabulary','Choose the ANTONYM of DEARTH',['Scarcity','Lack','Abundance','Poverty'],2],
-  ['A','English – Vocabulary','Choose the SYNONYM of EPHEMERAL',['Permanent','Transient','Eternal','Lasting'],1],
   ['A','English – Grammar','Fill in the blank: By the time he arrived, she ______ already left.',['has','had','have','was'],1],
   ['A','English – Grammar','Spot the error: "The news are very disturbing."',['The','news','are','disturbing'],2],
   ['A','English – Grammar','Fill in the blank: ______ of the two candidates is suitable for this post.',['Either','Neither','Both','None'],1],
-  ['A','English – Grammar','Choose the correct sentence:',['He is one of those men who is honest.','He is one of those men who are honest.','He is one of the men who was honest.','He is one of those mens who are honest.'],1],
-  ['A','English – Grammar','Fill in the blank: The jury ______ divided in its opinion.',['were','are','was','is being'],2],
   ['A','English – Reading Comprehension','Read the following passage:\n\nNeural networks are computational models inspired by the human brain, consisting of layers of interconnected nodes called neurons. Deep learning refers to neural networks with many layers, enabling them to learn complex representations of data. The training process involves feeding data forward through the network, computing a loss function, and then backpropagating errors to update weights using gradient descent. Convolutional Neural Networks (CNNs) excel at image recognition tasks, while Recurrent Neural Networks (RNNs) handle sequential data like text and speech. Deep learning has revolutionized fields including computer vision, natural language processing, and autonomous driving.\n\nWhat does "deep" in deep learning refer to?',['The complexity of data','Many layers in the neural network','The depth of datasets','The depth of the loss function'],1],
   ['A','English – Reading Comprehension','According to the passage, which network is best suited for image recognition?',['RNN','ANN','CNN','GAN'],2],
   ['A','English – Reading Comprehension','What is backpropagation used for in neural networks?',['Forward pass of data','Updating network weights based on errors','Initializing neuron values','Selecting the activation function'],1],
@@ -325,9 +321,6 @@ s2_data = [
   ['A','English – Reading Comprehension','Which algorithm is mentioned for updating weights during training?',['Backpropagation only','Gradient descent','Adam optimizer','Random search'],1],
   ['A','English – Para-jumble & One-word Substitution','One word substitution: A place where animals are kept',['Aquarium','Aviary','Zoo','Sanctuary'],2],
   ['A','English – Para-jumble & One-word Substitution','Arrange:\nP: He was rushed to hospital.\nQ: The accident happened suddenly.\nR: Doctors operated immediately.\nS: He recovered in a week.',['QPRS','PQRS','RSPQ','SQRP'],0],
-  ['A','English – Para-jumble & One-word Substitution','One word substitution: A person who does not believe in God',['Agnostic','Atheist','Theist','Deist'],1],
-  ['A','English – Para-jumble & One-word Substitution','One word substitution: Government by the people',['Autocracy','Monarchy','Democracy','Oligarchy'],2],
-  ['A','English – Para-jumble & One-word Substitution','Arrange:\nP: She submitted the project.\nQ: She worked late every night.\nR: Her professor was impressed.\nS: She started researching the topic.',['SQPR','PQSR','RSPQ','SQRP'],0],
   ['A','Quantitative Aptitude','Pipe A fills a tank in 12 hours, pipe B empties it in 18 hours. If both are open, when will the tank be full?',['36 hours','24 hours','30 hours','18 hours'],0],
   ['A','Quantitative Aptitude','A boat goes 18 km upstream in 6 hours and 20 km downstream in 4 hours. Find the speed of the stream.',['1 km/h','2 km/h','3 km/h','4 km/h'],0],  # stem fixed: 24 km gave a 0.5 km/h stream, which was not an option
   ['A','Quantitative Aptitude','Find CI on Rs.8000 at 5% p.a. compounded half-yearly for 1 year.',['Rs.404','Rs.400','Rs.405','Rs.412'],2],  # option fixed: CI is exactly 405, not 408.10
@@ -341,8 +334,6 @@ s2_data = [
   ['A','Quantitative Aptitude','In how many ways can the letters of EXAM be arranged?',['12','24','18','6'],1],
   ['A','Quantitative Aptitude','What is the probability of drawing a red face card from a standard deck?',['3/26','1/13','3/52','1/4'],0],
   ['A','Quantitative Aptitude','A man is 3 times as old as his son. After 10 years, he will be twice as old. Find the son\'s current age.',['5','8','10','12'],2],
-  ['A','Quantitative Aptitude','SI on a sum for 5 years at 6% p.a. is Rs.1500. Find the principal.',['Rs.4000','Rs.5000','Rs.6000','Rs.3000'],1],
-  ['A','Quantitative Aptitude','Two numbers are in ratio 4:7. Their LCM is 168. Find the smaller number.',['24','28','32','42'],0],
   ['A','Reasoning','Find the missing term: 2, 3, 5, 8, 13, 21, ?',['30','34','35','32'],1],
   ['A','Reasoning','Find the next: Z, X, V, T, R, ?',['P','O','Q','S'],0],
   ['A','Reasoning','If HOSPITAL is coded by swapping each pair of adjacent letters, what is the coded form?',['OHSPTIAL','OHPSTILA','OHSITAPL','HSOIATLP'],1],  # option fixed: HO|SP|IT|AL -> OH|PS|TI|LA = OHPSTILA
@@ -355,14 +346,18 @@ s2_data = [
   ['A','Reasoning','Find next: 1, 8, 27, 64, 125, ?',['196','216','256','169'],1],
   ['A','Reasoning','ACEG : BDFH :: IKMO : ?',['JLNP','KLNP','JLMP','ILNP'],0],
   ['A','Reasoning','In a class of 40, Anil ranks 12th from top and Bina ranks 15th from bottom. How many students are between them?',['13','14','15','16'],1],
-  ['A','Reasoning','Find the missing number in: 5, 11, 23, 47, 95, ?',['190','191','192','193'],1],
-  ['A','Reasoning','A is 40m East of B. C is 30m South of A. What is the shortest distance between B and C?',['50m','40m','60m','70m'],0],
-  ['A','Reasoning','A is elder than B but younger than C. D is younger than B. Who is the youngest?',['A','B','C','D'],3],
-  ['B','Computer Fundamentals','Convert decimal 255 to hexadecimal.',['EF','FE','FF','F0'],2],
-  ['B','Computer Fundamentals','What is the output of XOR gate when inputs are A=1, B=1?',['0','1','Undefined','Both 0 and 1'],0],
-  ['B','Computer Fundamentals','The 1\'s complement of 10110011 is:',['01001100','01001101','10110011','11001100'],0],
-  ['B','Computer Fundamentals','The Boolean expression A.(A+B) simplifies to:',['A+B','A','B','AB'],1],
-  ['B','Computer Fundamentals','Minimum number of NAND gates needed to implement NOT gate:',['1','2','3','4'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Convert decimal 255 to hexadecimal.',['EF','FE','FF','F0'],2],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','What is the output of XOR gate when inputs are A=1, B=1?',['0','1','Undefined','Both 0 and 1'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','The 1\'s complement of 10110011 is:',['01001100','01001101','10110011','11001100'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','The Boolean expression A.(A+B) simplifies to:',['A+B','A','B','AB'],1],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Minimum number of NAND gates needed to implement NOT gate:',['1','2','3','4'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Convert the decimal number 100 to binary.',['1100100','1100010','1010100','1110100'],0],  # new CF: decimal to binary
+  ['A','Computer Fundamentals & Concepts of Programming','What is the result of the binary addition 10011 + 1101?',['100000','101000','100100','11000'],0],  # new CF: binary addition
+  ['A','Computer Fundamentals & Concepts of Programming','What is the range of values an 8-bit two’s complement number can hold?',['-128 to 127','-127 to 128','-128 to 128','0 to 255'],0],  # new CF: two’s complement range
+  ['A','Computer Fundamentals & Concepts of Programming','Simplify the Boolean expression A.B + A.B’',['A','B','A.B','A + B'],0],  # new CF: Boolean simplification
+  ['A','Computer Fundamentals & Concepts of Programming','How many rows does the truth table of a Boolean function of 4 variables have?',['16','8','4','32'],0],  # new CF: truth table rows
+  ['A','Computer Fundamentals & Concepts of Programming','In a flowchart, what does a parallelogram represent?',['Input or output','A decision','A process step','The start or the end'],0],  # new CF: flowchart symbol
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following is an example of utility software?',['Antivirus program','Word processor','Web browser','Spreadsheet package'],0],  # new CF: utility software
   ['B','C Programming','What is the output?\n#include<stdio.h>\nint main(){\n  int x=10;\n  int *p=&x;\n  printf("%d", *p+2);\n  return 0;\n}',['10','12','2','Address'],1],
   ['B','C Programming','What is the output?\n#define MAX(a,b) ((a)>(b)?(a):(b))\nint main(){\n  int x=5,y=10;\n  printf("%d",MAX(x++,y++));\n  return 0;\n}',['10','11','5','6'],1],
   ['B','C Programming','What is the output?\nint i=0;\nwhile(i++<3)\n  printf("%d ",i);\n',['0 1 2 ','1 2 3 ','0 1 2 3 ','1 2 3 4'],1],
@@ -408,23 +403,23 @@ s2_data = [
   ['B','Big Data & AI Basics','Overfitting in a machine learning model means:',['The model performs poorly on training data','The model performs well on training but poorly on unseen data','The model has too few parameters','The training data is too large'],1],
   ['B','Big Data & AI Basics','Which algorithm is commonly used for classification and regression in ML?',['PageRank','Decision Tree','SHA-256','Bubble Sort'],1],
   ['B','Big Data & AI Basics','What is a neural network inspired by?',['Computer circuits','The structure of the human brain','Social networks','Database tables'],1],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int i = 0, sum = 0;\n    for (i = 0; i < 5; i++) {\n        if (i == 2) continue;\n        if (i == 4) break;\n        sum += i;\n    }\n    printf("%d %d", sum, i);\n    return 0;\n}',['4 4','6 4','10 5','4 5'],0],  # new: continue and break
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nvoid swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }\nint main() {\n    int x = 3, y = 8;\n    swap(&x, &y);\n    printf("%d %d", x, y);\n    return 0;\n}',['8 3','3 8','8 8','3 3'],0],  # new: swap through pointers
+  ['B','Data Structures','Bubble sort with early termination runs on the array below. How many passes does it make?\n#include <stdio.h>\nint main() {\n    int a[] = {5, 1, 4, 2, 8}, n = 5, i, j, t, passes = 0;\n    for (i = 0; i < n-1; i++) {\n        int swapped = 0;\n        for (j = 0; j < n-1-i; j++)\n            if (a[j] > a[j+1]) { t=a[j]; a[j]=a[j+1]; a[j+1]=t; swapped = 1; }\n        passes++;\n        if (!swapped) break;\n    }\n    printf("%d", passes);\n    return 0;\n}',['3','4','5','2'],0],  # new: bubble sort passes
+  ['B','Data Structures','Which traversal of a binary tree visits the root last?',['Postorder','Preorder','Inorder','Level order'],0],  # new: postorder
+  ['B','Data Structures','What is the worst-case time complexity of quicksort?',['O(n^2)','O(n log n)','O(n)','O(log n)'],0],  # new: quicksort worst case
 ]
 
 # ================================================================
 #  SET 3 — Advanced + Section C (150 questions)
 # ================================================================
 s3_data = [
-  # --- Section A (50) ---
   ['A','English – Vocabulary','Choose the SYNONYM of AUSPICIOUS',['Unfavorable','Promising','Gloomy','Harsh'],1],
   ['A','English – Vocabulary','Choose the ANTONYM of CANDID',['Frank','Secretive','Open','Direct'],1],
   ['A','English – Vocabulary','Choose the SYNONYM of TENACIOUS',['Yielding','Persistent','Flexible','Fragile'],1],
-  ['A','English – Vocabulary','Choose the ANTONYM of MAGNANIMOUS',['Generous','Noble','Petty','Grand'],2],
-  ['A','English – Vocabulary','Choose the SYNONYM of IMPETUOUS',['Calm','Cautious','Rash','Thoughtful'],2],
   ['A','English – Grammar','Fill in the blank: The teacher along with her students ______ to the museum.',['go','have gone','goes','were going'],2],
   ['A','English – Grammar','Spot the error: "He is a man of principles and who works hard."',['He is','a man of principles','and who','works hard'],2],
   ['A','English – Grammar','Fill in the blank: No sooner did she see the snake ______ she screamed.',['then','than','when','that'],1],
-  ['A','English – Grammar','Which sentence uses the subjunctive mood correctly?',['If I was you, I would stop.','If I were you, I would stop.','If I am you, I would stop.','If I be you, I would stop.'],1],
-  ['A','English – Grammar','Fill in the blank: She insisted that he ______ present at the meeting.',['is','was','be','were'],2],
   ['A','English – Reading Comprehension','Read the following passage:\n\nArtificial Intelligence (AI) and Machine Learning (ML) are increasingly embedded in systems that affect human lives — from loan approvals and hiring decisions to criminal sentencing and medical diagnoses. This raises profound ethical questions. Algorithmic bias, where AI systems reproduce or amplify societal prejudices, is a major concern. For example, facial recognition systems have been found to be less accurate for darker-skinned individuals. Transparency and explainability — the ability to understand why an AI makes a decision — are critical for accountability. Regulatory frameworks like the EU AI Act aim to classify AI systems by risk level and impose obligations accordingly. Ethics in AI is not just a technical challenge but a socio-political one.\n\nWhat is the primary concern about AI described in the passage?',['Speed of computation','Algorithmic bias and ethical issues','Cost of development','Hardware limitations'],1],
   ['A','English – Reading Comprehension','What example of algorithmic bias is given in the passage?',['Loan approval errors','Biased criminal sentencing','Less accurate facial recognition for darker-skinned individuals','Hiring discrimination against women'],2],
   ['A','English – Reading Comprehension','What does the EU AI Act aim to do, according to the passage?',['Ban all AI systems','Classify AI by risk level and impose obligations','Promote AI development without restrictions','Provide AI funding to startups'],1],
@@ -432,9 +427,6 @@ s3_data = [
   ['A','English – Reading Comprehension','According to the passage, ethics in AI is:',['Purely a technical challenge','Only a political issue','Both a technical and socio-political challenge','A hardware problem'],2],
   ['A','English – Para-jumble & One-word Substitution','One word substitution: Fear of open or public places',['Claustrophobia','Agoraphobia','Xenophobia','Hydrophobia'],1],
   ['A','English – Para-jumble & One-word Substitution','One word substitution: One who feeds on flesh',['Herbivore','Omnivore','Carnivore','Insectivore'],2],
-  ['A','English – Para-jumble & One-word Substitution','One word substitution: A medicine that kills bacteria',['Antidote','Antibiotic','Antiseptic','Vaccine'],1],
-  ['A','English – Para-jumble & One-word Substitution','Arrange:\nP: The scientist announced the discovery.\nQ: Years of research had preceded this moment.\nR: The world was astonished.\nS: It would change medicine forever.',['QPRS','PQSR','RSPQ','SQRP'],0],
-  ['A','English – Para-jumble & One-word Substitution','One word substitution: A speech made without preparation',['Extempore','Soliloquy','Monologue','Oration'],0],
   ['A','Quantitative Aptitude','Find the sum of first 20 natural numbers.',['200','210','190','220'],1],
   ['A','Quantitative Aptitude','A train 300m long running at 90 km/h crosses another train 200m long running at 54 km/h in opposite directions. Time taken?',['12.5 sec','15 sec','20 sec','25 sec'],0],  # option fixed: 500 m at 40 m/s closing speed = 12.5 s, not 10
   ['A','Quantitative Aptitude','If 5 men can do a work in 8 days, how many men are needed to complete it in 4 days?',['8','10','12','15'],1],
@@ -448,8 +440,6 @@ s3_data = [
   ['A','Quantitative Aptitude','A shopkeeper gives 20% discount on MRP and still makes 20% profit. If MRP is Rs.600, find the cost price.',['Rs.400','Rs.450','Rs.500','Rs.480'],0],
   ['A','Quantitative Aptitude','A person rows 30 km downstream in 5 hours and 18 km upstream in 6 hours. Find the speed of the current.',['1 km/h','2 km/h','1.5 km/h','0.5 km/h'],2],
   ['A','Quantitative Aptitude','What is the probability that a card drawn from a deck is a King or a Heart?',['13/52','17/52','5/13','16/52'],3],  # fixed: P(King or Heart) = 16/52; the old 4/13 option was that same value
-  ['A','Quantitative Aptitude','Find the HCF of 144, 180, and 252.',['12','18','36','9'],2],
-  ['A','Quantitative Aptitude','A and B invest Rs.3000 and Rs.4000 in a business. A receives 10% of profit as salary and rest is shared proportionally. If total profit is Rs.3500, find A\'s total earnings.',['Rs.1500','Rs.1700','Rs.1800','Rs.2000'],1],  # option fixed: 350 salary + 3/7 of 3150 = 1700
   ['A','Reasoning','Find the odd one out: Mercury, Venus, Earth, Sun, Mars',['Mercury','Venus','Sun','Mars'],2],
   ['A','Reasoning','Find the next term: 3, 6, 11, 18, 27, ?',['36','38','40','42'],1],
   ['A','Reasoning','If all Bloops are Razzies and all Razzies are Lazzies, then:',['All Bloops are Lazzies','All Lazzies are Bloops','Some Lazzies are Bloops','None of the above'],0],
@@ -462,15 +452,18 @@ s3_data = [
   ['A','Reasoning','Statements: Some cats are dogs. All dogs are horses. Conclusion: Some cats are horses.',['True','False','Cannot be determined','Insufficient data'],0],
   ['A','Reasoning','A clock was set right at 8 AM. It gains 10 minutes in 24 hours. What will it show at 8 PM of the same day?',['8:05 PM','8:10 PM','8:04 PM','8:05:30 PM'],0],
   ['A','Reasoning','Find the next term in series: 144, 121, 100, 81, 64, ?',['49','36','25','16'],0],
-  ['A','Reasoning','If ABCD = 1234 and EFGH = 5678, what is BFHD?',['2684','2658','2648','2578'],0],  # option fixed: B=2, F=6, H=8, D=4 gives 2684
-  ['A','Reasoning','Rohit is taller than Suresh but shorter than Amit. Priya is taller than Rohit. Who is the shortest?',['Rohit','Suresh','Priya','Amit'],1],
-  ['A','Reasoning','In a code: MONKEY = XDJMNL, how is TIGER coded?',['QDFHS','SHFDQ','QHFDS','OFDHS'],0],
-  # --- Section B (50) ---
-  ['B','Computer Fundamentals','What is the decimal equivalent of binary 111111?',['63','64','62','127'],0],
-  ['B','Computer Fundamentals','Convert hexadecimal 1A3 to decimal.',['419','421','423','415'],0],
-  ['B','Computer Fundamentals','The minimum number of NOR gates to implement a NOT gate is:',['1','2','3','4'],0],
-  ['B','Computer Fundamentals','The result of 1011 AND 1101 in binary is:',['1001','1010','1111','0110'],0],
-  ['B','Computer Fundamentals','De Morgan\'s theorem states that (AB)\' = ?',["A' + B'","A'B'",'A + B','AB'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','What is the decimal equivalent of binary 111111?',['63','64','62','127'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Convert hexadecimal 1A3 to decimal.',['419','421','423','415'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','The minimum number of NOR gates to implement a NOT gate is:',['1','2','3','4'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','The result of 1011 AND 1101 in binary is:',['1001','1010','1111','0110'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','De Morgan\'s theorem states that (AB)\' = ?',['A\' + B\'','A\'B\'','A + B','AB'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Convert the binary number 110101 to octal.',['65','53','56','61'],0],  # new CF: binary to octal
+  ['A','Computer Fundamentals & Concepts of Programming','Convert the binary number 11011110 to hexadecimal.',['DE','ED','BE','DF'],0],  # new CF: binary to hexadecimal
+  ['A','Computer Fundamentals & Concepts of Programming','How many bits are needed to represent 1000 distinct values?',['10','9','11','1000'],0],  # new CF: bits required
+  ['A','Computer Fundamentals & Concepts of Programming','What is the output of an XNOR gate when its two inputs are equal?',['1','0','It is undefined','It alternates'],0],  # new CF: XNOR gate
+  ['A','Computer Fundamentals & Concepts of Programming','Which register holds the instruction currently being executed?',['Instruction register','Program counter','Accumulator','Memory address register'],0],  # new CF: registers
+  ['A','Computer Fundamentals & Concepts of Programming','Which bus carries the location of the memory cell the CPU wants to access?',['Address bus','Data bus','Control bus','System clock'],0],  # new CF: system buses
+  ['A','Computer Fundamentals & Concepts of Programming','What is the key idea of the von Neumann architecture?',['Program instructions and data share the same memory','Instructions and data are kept in physically separate memories','Every instruction executes in exactly one clock cycle','Programs must be rewired by hand for each new task'],0],  # new CF: von Neumann
   ['B','C Programming','What is the output?\n#include<stdio.h>\nint main(){\n  int i=1;\n  printf("%d %d %d", i, i++, ++i);\n  return 0;\n}',['1 1 3','3 2 3','Undefined Behaviour','1 2 3'],2],
   ['B','C Programming','What is the output?\nvoid f(int a[]){\n  a[0]=100;\n}\nmain(){\n  int arr[]={1,2,3};\n  f(arr);\n  printf("%d",arr[0]);\n}',['1','100','Error','Garbage'],1],
   ['B','C Programming','What does the following macro do?\n#define SWAP(a,b) {int t=a; a=b; b=t;}',['Swaps two variables using a macro','Swaps two pointers','Causes undefined behaviour','Fails to compile'],0],
@@ -516,8 +509,11 @@ s3_data = [
   ['B','Big Data & AI Basics','K-Means clustering is an example of which type of learning?',['Supervised Learning','Unsupervised Learning','Reinforcement Learning','Semi-supervised Learning'],1],
   ['B','Big Data & AI Basics','Which metric is most appropriate for evaluating a classifier on an imbalanced dataset?',['Accuracy','Mean Squared Error','F1-Score','R-squared'],2],
   ['B','Big Data & AI Basics','TF-IDF in NLP stands for:',['Term Frequency-Inverse Document Frequency','Total Features-Integrated Data Format','Token Filter-Index Distance Function','Text Frequency-Inverse Density Factor'],0],
-  # --- Section C (50) — Embedded Systems, Digital Electronics, Microprocessors ---
-  # Digital Electronics (10)
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    char c = \'A\';\n    printf("%c%d", c + 2, c + 2);\n    return 0;\n}',['C67','C2','A2','6767'],0],  # new: char arithmetic
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a[5] = {1, 2, 3};\n    printf("%d %d", a[3], a[4]);\n    return 0;\n}',['0 0','3 3','Garbage values','Compilation error'],0],  # new: partial initialisation
+  ['B','Data Structures','In which case does a singly linked list beat an array?',['Inserting in the middle once the position is known','Accessing the element at a given index','Using less memory per stored element','Making good use of cache locality'],0],  # new: list versus array
+  ['B','Data Structures','What is the minimum number of nodes in an AVL tree of height 3?',['7','8','11','15'],0],  # new: AVL minimum nodes
+  ['B','Data Structures','A complete binary tree is stored in an array with the root at index 0.\nThe left child of the node at index i sits at which index?',['2i + 1','2i','2i + 2','i / 2'],0],  # new: heap indexing
   ['C','Digital Electronics','The output of a NAND gate is LOW only when:',['All inputs are LOW','Any input is HIGH','All inputs are HIGH','Any input is LOW'],2],
   ['C','Digital Electronics','Minimum number of 2-input NAND gates required to implement a 2-input AND gate:',['1','2','3','4'],1],
   ['C','Digital Electronics','The K-map of F = AB + A\'B simplifies to:',['A','B','A+B','AB'],1],
@@ -528,7 +524,6 @@ s3_data = [
   ['C','Digital Electronics','An SR latch with S=1, R=1 results in:',['Set state','Reset state','No change','Forbidden/Invalid state'],3],
   ['C','Digital Electronics','A full adder accepts how many inputs?',['1','2','3','4'],2],
   ['C','Digital Electronics','Propagation delay in a logic gate refers to:',['Power consumed by the gate','Time for output to respond after input changes','Voltage level at output','Number of gates in series'],1],
-  # 8085 Microprocessor (8)
   ['C','8085 Microprocessor','The 8085 microprocessor has a data bus width of:',['4 bits','8 bits','16 bits','32 bits'],1],
   ['C','8085 Microprocessor','Which instruction loads the accumulator directly from a memory address in 8085?',['MOV A,M','LDA addr','MVI A,data','IN port'],1],
   ['C','8085 Microprocessor','The program counter (PC) in 8085 is:',['8-bit register','12-bit register','16-bit register','32-bit register'],2],
@@ -537,13 +532,11 @@ s3_data = [
   ['C','8085 Microprocessor','8085 has how many general-purpose 8-bit registers?',['4','5','6','8'],2],
   ['C','8085 Microprocessor','In 8085, the instruction RNZ stands for:',['Return if Zero','Return if Not Zero','Reset if Non-Zero','Read Non-Zero'],1],
   ['C','8085 Microprocessor','The stack pointer (SP) in 8085 always points to:',['Bottom of the stack','Top of the stack (last pushed byte)','Next empty location in stack','Middle of the stack'],1],
-  # 8086 Microprocessor (5)
   ['C','8086 Microprocessor','The 8086 microprocessor has an internal data bus width of:',['8 bits','12 bits','16 bits','32 bits'],2],
   ['C','8086 Microprocessor','Physical address in 8086 is calculated as:',['Segment + Offset','Segment × 16 + Offset','Segment × 8 + Offset','Segment × 4 + Offset'],1],
   ['C','8086 Microprocessor','How many segment registers does the 8086 have?',['2','3','4','6'],2],
   ['C','8086 Microprocessor','Which addressing mode in 8086 uses a base register plus a displacement?',['Immediate','Register','Based (Register Indirect with displacement)','Indexed'],2],
   ['C','8086 Microprocessor','The 8086 instruction set follows which architecture?',['RISC','CISC','VLIW','Harvard'],1],
-  # Embedded C / Microcontrollers (8)
   ['C','Embedded C','The "volatile" keyword in embedded C tells the compiler:',['The variable is a constant','Do not optimize reads/writes; variable may change outside program control','The variable is in ROM','The variable is shared between functions'],1],
   ['C','Embedded C','GPIO stands for:',['General Purpose Input/Output','Global Process I/O','Graphical Processing Interface Output','Generic Peripheral I/O'],0],
   ['C','Embedded C','A watchdog timer in an embedded system is primarily used to:',['Measure elapsed time','Generate PWM signals','Reset the system if software hangs or enters an infinite loop','Synchronize serial communication'],2],
@@ -552,25 +545,21 @@ s3_data = [
   ['C','Embedded C','To clear bit 5 of variable x without affecting other bits, use:',['x = x & ~(1 << 5)','x = x | (1 << 5)','x = x ^ (1 << 5)','x = x – (1 << 5)'],0],
   ['C','Embedded C','In embedded C, a memory-mapped register is typically declared as:',['int reg = 0x40020000;','#define REG 0x40020000','volatile uint32_t *reg = (volatile uint32_t*)0x40020000;','static int *reg;'],2],
   ['C','Embedded C','An ISR (Interrupt Service Routine) should generally:',['Perform lengthy computations','Be as short and fast as possible','Call blocking functions','Disable all interrupts permanently'],1],
-  # RTOS (5)
   ['C','RTOS','RTOS stands for:',['Real-Time Operating System','Remote Terminal Operating System','Rapid Task Operating System','Run-Time Object System'],0],
   ['C','RTOS','In an RTOS, a task with higher priority:',['Always waits for lower-priority tasks','Preempts lower-priority tasks when it becomes ready','Shares equal time with all tasks','Cannot access shared resources'],1],
   ['C','RTOS','A mutex in RTOS is used to:',['Send messages between tasks','Provide mutual exclusion to protect shared resources','Create new tasks','Measure task execution time'],1],
   ['C','RTOS','Context switching in an RTOS refers to:',['Switching between different CPUs','Saving the state of the current task and restoring the state of the next task','Switching communication protocols','Changing the clock frequency'],1],
   ['C','RTOS','Which of the following is a symptom of priority inversion?',['High-priority task runs faster','High-priority task is blocked by a low-priority task holding a shared resource','All tasks run at equal priority','CPU becomes idle'],1],
-  # ARM Architecture (5)
   ['C','ARM Architecture','ARM stands for:',['Automatic Register Machine','Advanced RISC Machine','Asynchronous RAM Module','Application Runtime Memory'],1],
   ['C','ARM Architecture','ARM processors are based on which ISA?',['CISC','RISC','VLIW','EPIC'],1],
   ['C','ARM Architecture','The Thumb instruction set on ARM uses:',['32-bit instructions only','16-bit compressed instructions for smaller code size','64-bit instructions','Variable-length instructions'],1],
   ['C','ARM Architecture','ARM Cortex-M series is primarily targeted for:',['Server computing','Microcontrollers and embedded systems','Desktop processors','GPU processing'],1],
   ['C','ARM Architecture','The LDR instruction in ARM assembly is used to:',['Store a register value to memory','Load a value from memory into a register','Perform logical AND','Branch to a subroutine'],1],
-  # Serial Interfaces (5)
   ['C','Serial Interfaces','The I2C protocol uses how many signal wires (excluding power)?',['1','2','3','4'],1],
   ['C','Serial Interfaces','SPI (Serial Peripheral Interface) supports which communication mode?',['Half-duplex only','Asynchronous only','Full-duplex synchronous','Asynchronous serial'],2],
   ['C','Serial Interfaces','UART stands for:',['Universal Asynchronous Receiver-Transmitter','Unified Addressable Register Transfer','Universal Address Routing Table','Unified Asynchronous RAM Transfer'],0],
   ['C','Serial Interfaces','The CAN (Controller Area Network) bus is primarily used in:',['Consumer electronics','Automotive and industrial embedded systems','Wireless sensor networks','Cloud computing infrastructure'],1],
   ['C','Serial Interfaces','Which serial protocol uses a Master-Slave architecture with chip-select (CS) lines for each slave?',['I2C','UART','SPI','RS-232'],2],
-  # IoT Basics (4)
   ['C','IoT Basics','An actuator in an IoT system is a device that:',['Senses physical parameters','Converts electrical signals into physical actions (motion, heat, light)','Stores sensor data','Provides wireless connectivity'],1],
   ['C','IoT Basics','MQTT protocol is best described as:',['A file transfer protocol','A lightweight publish-subscribe messaging protocol designed for IoT','A video streaming protocol','A database query language'],1],
   ['C','IoT Basics','OTA (Over-The-Air) update in embedded/IoT systems means:',['Updating firmware/software wirelessly without physical access to the device','Sending data over the air','Connecting sensors via Bluetooth','Broadcasting sensor data'],0],
@@ -585,8 +574,6 @@ s3_data = [
 s4_data = [
   ['A','English – Vocabulary','Choose the SYNONYM of the word: METICULOUS',['Careless','Thorough','Hasty','Vague'],1],
   ['A','English – Vocabulary','Choose the SYNONYM of the word: ABATE',['Increase','Subside','Continue','Strengthen'],1],
-  ['A','English – Vocabulary','Choose the ANTONYM of the word: VERBOSE',['Wordy','Concise','Lengthy','Talkative'],1],
-  ['A','English – Vocabulary','Choose the ANTONYM of the word: PROLIFIC',['Productive','Unproductive','Fertile','Abundant'],1],
   ['A','English – Idioms','Meaning of the idiom: \'To cut corners\'.',['To turn sharply','To do something in the cheapest or easiest way','To get lost','To win easily'],1],
   ['A','English – Vocabulary','One-word substitution: A list of items to be discussed at a meeting.',['Minutes','Agenda','Memo','Schedule'],1],
   ['A','English – Grammar','Fill in the blank: No sooner had he arrived ____ it started raining.',['when','than','then','that'],1],
@@ -611,34 +598,30 @@ s4_data = [
   ['A','Quantitative Aptitude','In how many ways can 4 boys and 3 girls sit in a row such that all the girls sit together?',['720','144','5040','120'],0],
   ['A','Quantitative Aptitude','A and B can do a work in 12 days, B and C in 15 days, and A and C in 20 days.\nAll three together can do it in:',['8 days','10 days','12 days','15 days'],1],
   ['A','Quantitative Aptitude','A bag contains 3 white, 4 black and 5 red balls. One ball is drawn at random.\nThe probability that it is NOT red is:',['5/12','7/12','1/2','1/3'],1],
-  ['A','Quantitative Aptitude','The population of a town increases by 10% in the first year and decreases by 10% in the next year.\nThe net change over the two years is:',['1% increase','1% decrease','No change','10% decrease'],1],
-  ['A','Quantitative Aptitude','If 8 workers build a wall in 10 days working 6 hours a day, how many days will 6 workers take working 8 hours a day?',['8 days','10 days','12 days','9 days'],1],
   ['A','Reasoning – Syllogism','Statements: All cups are plates. Some plates are spoons.\nConclusions:\n  I.  Some cups are spoons.\n  II. Some plates are cups.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],1],
   ['A','Reasoning – Syllogism','Statements: All metals are shiny. All shiny things are expensive.\nConclusions:\n  I.  All metals are expensive.\n  II. Some expensive things are metals.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],2],
   ['A','Reasoning – Syllogism','Statements: Some books are pens. No pen is a pencil.\nConclusions:\n  I.  Some books are not pencils.\n  II. No book is a pencil.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],0],
-  ['A','Reasoning – Syllogism','Statements: All doctors are graduates. Some graduates are unemployed.\nConclusions:\n  I.  Some doctors are unemployed.\n  II. Some graduates are doctors.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],1],
-  ['A','Reasoning – Syllogism','Statements: All pilots are brave. No brave person is weak.\nConclusions:\n  I.  No pilot is weak.\n  II. Some brave persons are pilots.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],2],
-  ['A','Reasoning – Syllogism','Statements: All fish can swim. A whale can swim.\nConclusions:\n  I.  A whale is a fish.\n  II. Some swimmers are fish.\nWhich conclusion(s) follow?',['Only I follows','Only II follows','Both I and II follow','Neither follows'],1],
   ['A','Reasoning – Seating Arrangement','Six people J, K, L, M, N and O sit in a row (left to right).\nK is at the extreme left end and L at the extreme right end.\nM is immediately to the right of K.\nO is immediately to the left of J.\nN is immediately to the right of J.\n\nWho sits to the immediate left of N?',['J','O','L','M'],0],
   ['A','Reasoning – Seating Arrangement','[Same arrangement: K, M, O, J, N, L]\n\nHow many persons sit between M and N?',['1','2','3','4'],1],
   ['A','Reasoning – Seating Arrangement','[Same arrangement: K, M, O, J, N, L]\n\nWho are the immediate neighbours of O?',['M and J','K and J','M and N','J and N'],0],
-  ['A','Reasoning – Seating Arrangement','Six people U, V, W, X, Y and Z sit around a circular table facing the centre.\nU sits exactly opposite X.\nV is to the immediate left of U.\nW is to the immediate right of X.\nY is to the immediate left of X.\n\nWho sits exactly opposite to V?',['W','X','Y','Z'],2],
-  ['A','Reasoning – Seating Arrangement','[Same circular arrangement: U, V, W, X, Y, Z facing centre]\n\nWho is to the immediate right of W?',['U','V','X','Y'],1],
-  ['A','Reasoning – Seating Arrangement','[Same circular arrangement: U, V, W, X, Y, Z]\n\nCounting clockwise from W, who sits between W and Y?',['U','V','X','Z'],2],
   ['A','Reasoning – Coding','In a certain code, TIGER is written as UJHFS.\nHow is LION written in that code?',['MJPO','MKPO','MJQO','NJPO'],0],
   ['A','Reasoning – Number Series','Find the next number in the series: 5, 11, 23, 47, ?',['95','94','96','93'],0],
   ['A','Reasoning – Analogy','Find the missing term: 3 : 11 :: 5 : ?',['25','27','26','23'],1],
   ['A','Reasoning – Odd One Out','Find the odd one out: 8, 27, 64, 100.',['8','27','64','100'],3],
   ['A','Reasoning – Blood Relations','Q is the sister of R. R is the son of S. S is the wife of T.\nHow is Q related to T?',['Son','Daughter','Wife','Sister'],1],
   ['A','Reasoning – Direction Sense','Starting from a point, Ravi walks 5 km South, turns left and walks 3 km, then turns left again and walks 5 km.\nHow far and in which direction is he from the starting point?',['3 km East','5 km East','3 km West','8 km East'],0],
-  ['A','Reasoning – Clock','How many times do the hands of a clock coincide in a 12-hour period?',['12','11','24','22'],1],
-  ['A','Reasoning – Number Series','Find the next number in the series: 1, 4, 27, 256, ?',['3125','625','1024','2500'],0],
-  ['B','Computer Fundamentals','The binary equivalent of decimal 45 is:',['101101','101011','110101','101110'],0],
-  ['B','Computer Fundamentals','The 1\'s complement of the binary number 10110010 is:',['01001101','01001110','10110011','01001100'],0],
-  ['B','Computer Fundamentals','How many bytes are there in 2 KB?',['2000','2048','1024','4096'],1],
-  ['B','Computer Fundamentals','The decimal value of the octal number 17 is:',['15','17','23','13'],0],
-  ['B','Computer Fundamentals','Which logic gate gives an output of 1 only when both inputs are 1?',['OR','AND','NOT','XOR'],1],
-  ['B','Computer Fundamentals','The Boolean expression  A + A\'.B  simplifies to:',['A','A + B','B','A.B'],1],
+  ['A','Computer Fundamentals & Concepts of Programming','The binary equivalent of decimal 45 is:',['101101','101011','110101','101110'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','The 1\'s complement of the binary number 10110010 is:',['01001101','01001110','10110011','01001100'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','How many bytes are there in 2 KB?',['2000','2048','1024','4096'],1],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','The decimal value of the octal number 17 is:',['15','17','23','13'],0],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Which logic gate gives an output of 1 only when both inputs are 1?',['OR','AND','NOT','XOR'],1],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','The Boolean expression  A + A\'.B  simplifies to:',['A','A + B','B','A.B'],1],  # moved to Section A: official syllabus
+  ['A','Computer Fundamentals & Concepts of Programming','Convert the hexadecimal number FF to decimal, then add 1. What is the result in hex?',['100','FF','10','1F'],0],  # new CF: hexadecimal carry
+  ['A','Computer Fundamentals & Concepts of Programming','How many megabytes are there in 1 gigabyte?',['1024','1000','512','2048'],0],  # new CF: storage units
+  ['A','Computer Fundamentals & Concepts of Programming','What is the BCD representation of the decimal number 29?',['0010 1001','0001 1101','1110 1001','0010 1011'],0],  # new CF: BCD
+  ['A','Computer Fundamentals & Concepts of Programming','What is the purpose of a parity bit?',['To detect single-bit errors in transmitted data','To correct any number of errors automatically','To compress the data before sending it','To encrypt the data before sending it'],0],  # new CF: parity bit
+  ['A','Computer Fundamentals & Concepts of Programming','What is the difference between a syntax error and a logical error?',['A syntax error stops compilation; a logical error compiles but gives wrong results','A syntax error only appears at run time, a logical error at compile time','A logical error stops compilation; a syntax error does not','There is no difference; the two terms mean the same thing'],0],  # new CF: syntax versus logical error
+  ['A','Computer Fundamentals & Concepts of Programming','Where is the bootstrap loader normally stored?',['In ROM','In RAM','On the hard disk','In cache memory'],0],  # new CF: booting
   ['B','C Programming','What is the output of the following code?\n\nint a=10, b=20;\na = a+b;\nb = a-b;\na = a-b;\nprintf("%d %d", a, b);',['10 20','20 10','30 10','10 30'],1],
   ['B','C Programming','What is the output of the following code?\n\nint x = 5;\nprintf("%d", x == 5 ? 10 : 20);',['5','10','20','Compilation error'],1],
   ['B','C Programming','What is the output of the following code?\n\nint i = 1;\nwhile(i <= 3)\n    printf("%d", i++);',['123','1234','111','122'],0],
@@ -683,6 +666,12 @@ s4_data = [
   ['B','Networking','Which protocol is used to transfer email between mail servers?',['SMTP','POP3','FTP','SNMP'],0],
   ['B','Networking','How many bits are there in a MAC address?',['32','48','64','128'],1],
   ['B','Networking','Which class of IPv4 address has the default subnet mask 255.255.0.0?',['Class A','Class B','Class C','Class D'],1],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass A { public: ~A() { cout << "A"; } };\nclass B : public A { public: ~B() { cout << "B"; } };\nint main() { { B b; } return 0; }',['BA','AB','B','A'],0],  # new: destructor order
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass P {\npublic:\n    void greet(int x)    { cout << "i"; }\n    void greet(double x) { cout << "d"; }\n};\nint main() { P p; p.greet(5); p.greet(5.0); return 0; }',['id','ii','dd','Compilation error: ambiguous call'],0],  # new: function overloading
+  ['B','Data Structures','Which data structure is used for breadth-first traversal of a graph?',['Queue','Stack','Priority queue','Binary search tree'],0],  # new: BFS queue
+  ['B','Basics of Big Data & AI','Which of the following best describes supervised learning?',['The model learns from data already labelled with the correct answers','The model finds structure in data with no labels at all','The model learns by trial and error from rewards','The model is given the rules directly by a programmer'],0],  # new: supervised learning
+  ['B','Basics of Big Data & AI','In the MapReduce model, what does the reduce step do?',['It aggregates the values that share a key into a result','It splits the input file into fixed-size blocks','It assigns each task to a node in the cluster','It replicates each block across the cluster'],0],  # new: MapReduce
+  ['B','Basics of Big Data & AI','What does overfitting mean?',['The model fits the training data closely but generalises poorly to new data','The model is too simple to capture the pattern in the data','The training data set is larger than the available memory','The model takes too long to train'],0],  # new: overfitting
 ]
 
 # ================================================================
@@ -690,7 +679,6 @@ s4_data = [
 #  Source: CCAT 2026 Mock SET 2 PDF (Mohd Wamique)
 # ================================================================
 s5_data = [
-  # ---- SECTION A : Quantitative Aptitude (Q1-Q18) ----
   ['A','Quantitative Aptitude','A shopkeeper sells an article at a loss of 10%. Had he sold it for Rs.45 more, he would have gained 5%. Find the cost price.',['Rs.350','Rs.300','Rs.250','Rs.400'],1],
   ['A','Quantitative Aptitude','The ratio of two numbers is 3:5 and their HCF is 8. Find their LCM.',['24','120','40','60'],1],
   ['A','Quantitative Aptitude','A sum of Rs.6,000 is invested at 5% per annum compound interest. What is the amount after 2 years?',['Rs.6,615','Rs.6,600','Rs.6,500','Rs.6,630'],0],
@@ -704,12 +692,6 @@ s5_data = [
   ['A','Quantitative Aptitude','The product of two consecutive positive even numbers is 168. Find the larger number.',['16','12','13','14'],3],
   ['A','Quantitative Aptitude','A sum amounts to Rs.9,800 in 5 years and Rs.12,005 in 8 years at simple interest. Find the principal.',['Rs.6,125','Rs.6,500','Rs.7,000','Rs.5,000'],0],
   ['A','Quantitative Aptitude','If the radius of a circle is increased by 50%, by what percent does its area increase?',['125%','100%','50%','150%'],0],
-  ['A','Quantitative Aptitude','A can do a work in 15 days and B in 10 days. They work together for 3 days, then A leaves. In how many more days will B finish the remaining work?',['4 days','5 days','6 days','7 days'],1],
-  ['A','Quantitative Aptitude','The marked price of a shirt is Rs.1,200. After two successive discounts of 20% and 10%, what is the final selling price?',['Rs.816','Rs.864','Rs.900','Rs.840'],1],
-  ['A','Quantitative Aptitude','Three numbers are in the ratio 2:3:4 and their sum is 180. Find the largest number.',['60','80','40','90'],1],
-  ['A','Quantitative Aptitude','A man spends 75% of his income. If his income rises by 20% and his expenditure by 10%, by what percent do his savings increase?',['50%','60%','45%','40%'],0],
-  ['A','Quantitative Aptitude','How many 3-digit numbers can be formed using the digits 1, 2, 3, 4, 5 without repetition?',['125','120','60','100'],2],
-  # ---- SECTION A : Reasoning (Q19-Q34) ----
   ['A','Reasoning','If "A $ B" means A is the father of B, and "A # B" means A is the sister of B, then what does "P $ Q # R" mean?',['P is the grandfather of R','P is the father of R','P is the uncle of R','P is the brother of R'],1],
   ['A','Reasoning','Find the missing term: 7, 14, 28, 56, ?',['112','98','110','120'],0],
   ['A','Reasoning','Find the odd one out: 3, 5, 7, 9, 11, 13',['9','7','5','11'],0],
@@ -722,31 +704,31 @@ s5_data = [
   ['A','Reasoning','A man walks 4 km north, then turns east and walks 3 km. How far is he from the starting point?',['7 km','5 km','1 km','6 km'],1],
   ['A','Reasoning','Find the next term: 1, 1, 2, 3, 5, 8, ?',['11','15','13','12'],2],
   ['A','Reasoning','P is the mother of Q. Q is the wife of R. S is the son of R. How is P related to S?',['Mother','Grandmother','Aunt','Sister'],1],
-  ['A','Reasoning','In a code, "247" means "spread the news", "147" means "gather the news", and "367" means "tell the truth". Which digit stands for "news"?',['2','4','1','7'],1],
-  ['A','Reasoning','If "+" means multiply, "x" means subtract, "-" means divide, and "divide" means add, find: 16 divide 4 - 2 + 8 x 4',['32','28','20','24'],1],
-  ['A','Reasoning','Arrange in logical sequence: 1. Seed  2. Flower  3. Fruit  4. Plant  5. Tree',['1, 4, 5, 2, 3','1, 2, 4, 5, 3','1, 4, 2, 5, 3','1, 5, 4, 2, 3'],0],
-  ['A','Reasoning','A clock loses 5 minutes every hour. If set correctly at 12:00 noon, what time will it show when the correct time is 6:00 PM?',['6:30 PM','5:25 PM','5:00 PM','5:30 PM'],3],
-  # ---- SECTION A : English – Reading Comprehension Passage 1 (Q35-Q38) ----
   ['A','English – Reading Comprehension','Read the following passage:\n\nThe Internet of Things (IoT) refers to the network of physical devices embedded with sensors and software that connect and exchange data over the internet. From smart thermostats to wearable fitness trackers, IoT devices collect vast amounts of information to automate tasks and improve efficiency. However, this connectivity also raises serious security concerns. Each connected device is a potential entry point for hackers, and many manufacturers prioritise low cost over strong security. As IoT adoption grows, experts stress that building security into devices from the design stage — rather than adding it later — is essential to protect users\' privacy.\n\n(RC-1) According to the passage, what is the primary purpose of IoT devices?',['To replace the internet entirely','To reduce the cost of manufacturing','To act as entry points for hackers','To collect data and automate tasks to improve efficiency'],3],
   ['A','English – Reading Comprehension','(RC-1) Which security concern does the passage highlight?',['Each connected device can be an entry point for hackers','IoT devices are far too expensive for ordinary users','Manufacturers add too much security to devices','IoT devices cannot connect to the internet at all'],0],
   ['A','English – Reading Comprehension','(RC-1) What do experts recommend, according to the passage?',['Adding security only after a hack occurs','Lowering the cost of devices further','Avoiding all IoT devices completely','Building security into devices from the design stage'],3],
   ['A','English – Reading Comprehension','(RC-1) The word "prioritise" in the passage most nearly means:',['give precedence to','ignore completely','reduce sharply','delay indefinitely'],0],
-  # ---- SECTION A : English – Reading Comprehension Passage 2 (Q39-Q41) ----
   ['A','English – Reading Comprehension','Read the following passage:\n\nArtificial intelligence has moved from research labs into everyday life. Recommendation systems suggest what we watch and buy, while language models can draft emails and answer questions. Yet AI is only as good as the data it learns from. If the training data contains biases, the system may reproduce or even amplify them. This is why researchers emphasise the importance of diverse, high-quality datasets and ongoing human oversight. AI is a powerful tool, but it is not a substitute for human judgement.\n\n(RC-2) According to the passage, what determines the quality of an AI system?',['The size of the company that builds it','The speed of the computer','The data it learns from','The number of users it has'],2],
   ['A','English – Reading Comprehension','(RC-2) What problem can arise if the training data is biased?',['The training data will delete itself','The system will simply run slower','The system will refuse to function','The system may reproduce or amplify the biases'],3],
   ['A','English – Reading Comprehension','(RC-2) What is the main message of the passage?',['AI is powerful but still needs good data and human oversight','AI should completely replace human judgement','AI works perfectly even without any data','AI is useless in everyday life'],0],
-  # ---- SECTION A : English – Vocabulary & Grammar (Q42-Q48) ----
   ['A','English – Vocabulary','Choose the word most similar in meaning to AMPLIFY.',['Conceal','Ignore','Reduce','Intensify'],3],
   ['A','English – Vocabulary','Choose the word most OPPOSITE in meaning to DIVERSE.',['Uniform','Mixed','Assorted','Varied'],0],
   ['A','English – Grammar','Fill in the blank: "If I ______ rich, I would travel the world."',['were','will be','was','am'],0],
-  ['A','English – Spelling','Pick the correctly spelled word.',['Maintenence','Maintenance','Maintainance','Maintanance'],1],
   ['A','English – One-word Substitution','Choose the one word for: "A government by the people, for the people."',['Democracy','Anarchy','Aristocracy','Monarchy'],0],
   ['A','English – Idioms','What does the idiom "once in a blue moon" mean?',['Every month','Only at night','Very rarely','Very frequently'],2],
   ['A','English – Punctuation','Which of the following sentences is correctly punctuated?',['She asked \'Where are you going.\'','She asked, \'Where are you going?\'','She asked \'where are you going\'?','She asked, where are you going?'],1],
-  # ---- SECTION A : Computer Fundamentals (Q49-Q50) ----
   ['A','Computer Fundamentals','Which of the following is an OUTPUT device?',['Mouse','Scanner','Keyboard','Monitor'],3],
   ['A','Computer Fundamentals','Which component is often called the "brain" of the computer?',['RAM','CPU','Hard Disk','Monitor'],1],
-  # ---- SECTION B : C Programming (Q1-Q16) ----
+  ['A','Computer Fundamentals & Concepts of Programming','Convert the decimal fraction 0.625 to binary.',['0.101','0.110','0.011','0.111'],0],  # new CF: binary fractions
+  ['A','Computer Fundamentals & Concepts of Programming','How many bits are there in a nibble?',['4','8','16','2'],0],  # new CF: nibble
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following is NOT an input device?',['Plotter','Scanner','Joystick','Light pen'],0],  # new CF: input devices
+  ['A','Computer Fundamentals & Concepts of Programming','What is firmware?',['Software stored permanently in ROM on a hardware device','Any program written in a low-level language','The physical circuitry of a computer','A program that is still being tested'],0],  # new CF: firmware
+  ['A','Computer Fundamentals & Concepts of Programming','Machine language consists of:',['Binary 0s and 1s','Mnemonics such as MOV and ADD','English-like keywords','Hexadecimal digits only'],0],  # new CF: machine language
+  ['A','Computer Fundamentals & Concepts of Programming','How does an interpreter report errors?',['One statement at a time, as it runs','All at once, after reading the whole program','Only after the program finishes','It cannot report errors at all'],0],  # new CF: interpreter errors
+  ['A','Computer Fundamentals & Concepts of Programming','What is the purpose of virtual memory?',['To let a program use more address space than the installed RAM','To make the CPU run at a higher clock speed','To store data permanently after power is removed','To replace cache memory entirely'],0],  # new CF: virtual memory
+  ['A','Computer Fundamentals & Concepts of Programming','What does the term "word size" mean for a processor?',['The number of bits the CPU handles as a single unit','The number of characters in an instruction name','The size of one disk sector','The maximum length of a variable name'],0],  # new CF: word size
+  ['A','Computer Fundamentals & Concepts of Programming','What is a recursive function?',['A function that calls itself','A function that returns no value','A function declared inside another function','A function that runs before main()'],0],  # new CF: recursion
+  ['A','Computer Fundamentals & Concepts of Programming','What is the main benefit of modular programming?',['A program is split into independent parts that can be tested and reused separately','The program always runs faster','The source file becomes shorter than the machine code','No comments are needed in the code'],0],  # new CF: modular programming
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a = 5, b = 2;\n    printf("%d", a & b);\n    return 0;\n}',['0','7','2','1'],0],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int i;\n    for (i = 0; i < 3; i++);\n    printf("%d", i);\n    return 0;\n}',['3','0','It is an infinite loop','2'],0],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    char c = \'A\';\n    printf("%d", c + 1);\n    return 0;\n}',['65','66','Letter B','1'],1],
@@ -763,7 +745,6 @@ s5_data = [
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int x = 3, y = 4;\n    printf("%d", x++ + ++y);\n    return 0;\n}',['8','10','9','7'],0],
   ['B','C Programming','What is the purpose of the "break" statement inside a loop?',['It restarts the loop from the beginning','It exits the loop immediately','It skips the current iteration and continues with the next','It pauses the loop temporarily'],1],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a[] = {2, 4, 6, 8};\n    int n = sizeof(a) / sizeof(a[0]);\n    printf("%d", n);\n    return 0;\n}',['16','8','1','4'],3],
-  # ---- SECTION B : Data Structures (Q17-Q27) ----
   ['B','Data Structures','What is the minimum number of stacks required to implement a queue?',['1','2','4','3'],1],
   ['B','Data Structures','Which of the following is a NON-LINEAR data structure?',['Stack','Queue','Array','Tree'],3],
   ['B','Data Structures','In a singly linked list, deleting the last node (with only the head pointer available) takes:',['O(1)','O(n)','O(n^2)','O(log n)'],1],
@@ -775,7 +756,6 @@ s5_data = [
   ['B','Data Structures','A circular linked list is one in which:',['Nodes must be physically stored in a circle in memory','There is no head node at all','The last node points back to the first node','Every node points to itself'],2],
   ['B','Data Structures','In a full binary tree where every internal node has exactly 2 children, if there are n internal nodes, the number of leaf nodes is:',['n - 1','2n','n','n + 1'],3],
   ['B','Data Structures','Which sorting algorithm is stable AND has O(n log n) worst-case time complexity?',['Merge sort','Quick sort','Selection sort','Heap sort'],0],
-  # ---- SECTION B : OOP in C++ (Q28-Q34) ----
   ['B','OOP in C++','What is it called when a derived class provides its own implementation of a method already defined in the base class?',['Method overloading','Encapsulation','Data hiding','Method overriding'],3],
   ['B','OOP in C++','How is a pure virtual function declared in C++?',['void func() = 0;','virtual void func() {}','virtual void func() = 0;','pure void func();'],2],
   ['B','OOP in C++','A class that contains at least one pure virtual function is called a/an:',['Friend class','Concrete class','Abstract class','Static class'],2],
@@ -783,20 +763,17 @@ s5_data = [
   ['B','OOP in C++','In C++, the "this" pointer:',['Points to the current object that invoked the member function','Is a single static pointer shared by all objects','Points to the next object in memory','Points to the base class object'],0],
   ['B','OOP in C++','When an object of a derived class is created, which constructor runs first?',['Only the derived class constructor runs','Only the base class constructor runs','The derived class constructor, then the base class constructor','The base class constructor, then the derived class constructor'],3],
   ['B','OOP in C++','The ability of different classes to respond to the same function call in their own way is called:',['Encapsulation','Inheritance','Polymorphism','Abstraction'],2],
-  # ---- SECTION B : Operating Systems (Q35-Q40) ----
   ['B','Operating Systems','The technique that allows execution of a program larger than the available physical memory is called:',['Caching','Virtual memory','Spooling','Multiprogramming'],1],
   ['B','Operating Systems','Which of the following is NOT a necessary condition for a deadlock?',['Preemption of resources is allowed','Mutual exclusion','Circular wait','Hold and wait'],0],
   ['B','Operating Systems','In Round Robin scheduling, which parameter most directly affects performance?',['The time quantum (time slice)','The number of CPUs','The process priority number','The burst time only'],0],
   ['B','Operating Systems','A program in execution is called a:',['Process','Program','Function','Thread'],0],
   ['B','Operating Systems','Which memory allocation strategy chooses the smallest free block that is large enough for a process?',['Worst fit','Best fit','Next fit','First fit'],1],
   ['B','Operating Systems','The core part of the operating system that is loaded at boot time and stays resident in memory is the:',['Compiler','Kernel','Shell','Loader'],1],
-  # ---- SECTION B : Networking (Q41-Q45) ----
   ['B','Networking','Which protocol is used to SEND email from a client to a mail server?',['POP3','IMAP','SMTP','HTTP'],2],
   ['B','Networking','In the TCP/IP model, the IP address is used at which layer?',['The Internet (Network) layer','The Link layer','The Transport layer','The Application layer'],0],
   ['B','Networking','How many bits are there in a MAC address?',['64','48','32','16'],1],
   ['B','Networking','Which of the following is a valid PRIVATE IPv4 address range?',['8.8.8.0 to 8.8.8.255','172.0.0.0 to 172.15.255.255','192.168.0.0 to 192.168.255.255','11.0.0.0 to 11.255.255.255'],2],
   ['B','Networking','How many usable host addresses are there in a /24 IPv4 subnet?',['510','256','254','255'],2],
-  # ---- SECTION B : Big Data & AI Basics (Q46-Q50) ----
   ['B','Big Data & AI Basics','The original "three Vs" used to characterize Big Data are:',['Velocity, Volume, Visualization','Variety, Validity, Volume','Volume, Value, Veracity','Volume, Velocity, Variety'],3],
   ['B','Big Data & AI Basics','In the Hadoop ecosystem, which component provides distributed STORAGE?',['MapReduce','HDFS','YARN','Pig'],1],
   ['B','Big Data & AI Basics','Which type of machine learning uses LABELLED training data to learn an input-to-output mapping?',['Supervised learning','Unsupervised learning','Clustering','Reinforcement learning'],0],
@@ -809,7 +786,6 @@ s5_data = [
 #  Harder questions tuned to C-CAT exam boundary
 # ================================================================
 s6_data = [
-  # ---- SECTION A : Quantitative Aptitude (Q1-Q18) ----
   ['A','Quantitative Aptitude','A train 200 m long passes a platform 300 m long in 25 seconds. Find its speed in km/h.',['60 km/h','72 km/h','80 km/h','90 km/h'],1],
   ['A','Quantitative Aptitude','Two pipes A and B can fill a tank in 12 and 18 hours respectively. Pipe C can empty it in 9 hours. If all three are opened simultaneously, how long will it take to fill the tank?',['36 hours','24 hours','18 hours','72 hours'],0],
   ['A','Quantitative Aptitude','A boat goes 48 km upstream and 72 km downstream in 12 hours. It also goes 36 km upstream and 108 km downstream in 12 hours. Find the speed of the stream.',['3 km/h','4 km/h','6 km/h','8 km/h'],2],
@@ -823,12 +799,6 @@ s6_data = [
   ['A','Quantitative Aptitude','A sells a bicycle to B at 25% gain; B sells it to C at 20% loss. If C pays Rs.1,800, what was A\'s original cost price?',['Rs.1,440','Rs.1,600','Rs.1,800','Rs.2,000'],2],
   ['A','Quantitative Aptitude','The ages of A, B, and C are in the ratio 2:3:5. Six years later the ratio becomes 3:4:6. Find the sum of their present ages.',['50','55','60','65'],2],
   ['A','Quantitative Aptitude','A box has 6 red, 4 blue, and 5 green balls. Two balls are drawn at random. What is the probability they are of different colours?',['74/105','31/105','8/15','2/3'],0],
-  ['A','Quantitative Aptitude','The sum of the first n terms of an AP is 3n² + 4n. Find the 10th term.',['57','61','64','67'],1],
-  ['A','Quantitative Aptitude','A product is marked 40% above cost price. A 20% discount is given, followed by a further 10% special discount. What is the overall profit or loss percent?',['0.8% profit','2% loss','1% profit','2% profit'],0],
-  ['A','Quantitative Aptitude','In how many distinct ways can the letters of the word MISSISSIPPI be arranged?',['34,650','27,720','55,440','3,465'],0],
-  ['A','Quantitative Aptitude','A shopkeeper sells two articles at Rs.990 each — gaining 10% on one and losing 10% on the other. What is the overall result?',['No profit, no loss','1% profit','1% loss','2% loss'],2],
-  ['A','Quantitative Aptitude','A sphere of radius 3 cm is melted and recast into a cone of height 9 cm. Find the radius of the base of the cone.',['2√3 cm','2 cm','3 cm','6 cm'],0],
-  # ---- SECTION A : Reasoning (Q19-Q34) ----
   ['A','Reasoning','Find the next term in the series: 5, 11, 23, 47, 95, ?',['189','191','193','187'],1],
   ['A','Reasoning','A person starts at P, walks 6 km North, turns right and walks 8 km, turns right and walks 15 km, then turns left and walks 4 km. How far is he from P?',['15 km, South-East','13 km, East','15 km, East','17 km, South-East'],0],
   ['A','Reasoning','In a code, MANGO is written as NBOHP. How is APPLE coded?',['BQPLE','BQQMF','CQRMG','BQQNF'],1],
@@ -839,32 +809,33 @@ s6_data = [
   ['A','Reasoning','An Euler path through a graph exists only if the number of vertices with odd degree is:',['Exactly 4','Any even number','0 or 2','1'],2],
   ['A','Reasoning','In a group of 50 students, 30 play Cricket, 25 play Football, and 10 play both. How many play neither?',['5','10','15','20'],0],
   ['A','Reasoning','Statements: All engineers are graduates. Some graduates are scientists.\nWhich conclusion is definitely true?',['Some engineers are scientists','Some scientists are graduates','All scientists are graduates','None of the above'],1],
-  ['A','Reasoning','Find the next term: AB, EF, IJ, MN, ?',['OP','QR','ST','PQ'],1],
   ['A','Reasoning','A cube is painted red on all faces and cut into 27 equal smaller cubes. How many small cubes have exactly 2 faces painted?',['8','12','6','24'],1],
   ['A','Reasoning','An input sequence 74 36 89 12 56 41 is sorted by repeatedly moving the smallest unsorted element to the front. What does Step 3 produce?',['12 36 41 89 56 74','12 36 41 74 89 56','12 36 41 56 74 89','12 36 41 74 56 89'],1],
-  ['A','Reasoning','A rectangle has a perimeter of 48 cm and its length is 3 times its breadth. Find the length of its diagonal.',['6√10 cm','12√2 cm','18 cm','6√5 cm'],0],
-  ['A','Reasoning','A man rows at 8 km/h in still water; the river flows at 2 km/h. He rows to a point and back in 3 hours. Find the one-way distance.',['10 km','11.25 km','12 km','15 km'],1],
-  ['A','Reasoning','If x + 1/x = 3, find x³ + 1/x³.',['18','21','27','15'],0],
-  # ---- SECTION A : English – Reading Comprehension Passage 1 (Q35-Q38) ----
   ['A','English – Reading Comprehension','Read the following passage:\n\nBlockchain is a distributed ledger technology that records transactions across a network of computers, ensuring that no single entity controls the entire chain. Each block contains a cryptographic hash of the previous block, a timestamp, and transaction data. Once recorded, data in any block cannot be altered retroactively without altering all subsequent blocks, which requires consensus from the network majority. Originally devised for the digital currency Bitcoin, blockchain now finds applications in supply chain management, healthcare records, and smart contracts. However, critics argue that public blockchains consume enormous amounts of energy, with Bitcoin mining alone consuming more electricity than some entire countries.\n\n(RC-1) What makes it difficult to alter data in a blockchain?',['All data is stored in a central server','Blocks have no timestamps','Altering one block requires altering all subsequent blocks and network consensus','The chain is managed by a single administrator'],2],
   ['A','English – Reading Comprehension','(RC-1) According to the passage, what was blockchain originally developed for?',['Supply chain management','Healthcare records','Smart contracts','Digital currency (Bitcoin)'],3],
   ['A','English – Reading Comprehension','(RC-1) What criticism do opponents of public blockchains raise?',['They are too centralised','They are easy to hack','They consume enormous amounts of energy','They cannot store transaction data'],2],
   ['A','English – Reading Comprehension','(RC-1) What does each block in a blockchain contain, according to the passage?',['A cryptographic hash of the previous block, a timestamp, and transaction data','Only transaction data and user IDs','A list of all future transactions','Just the hash of the next block'],0],
-  # ---- SECTION A : English – Reading Comprehension Passage 2 (Q39-Q41) ----
   ['A','English – Reading Comprehension','Read the following passage:\n\nQuantum computing harnesses the principles of quantum mechanics — superposition and entanglement — to process information in fundamentally different ways from classical computers. A classical bit is always either 0 or 1, whereas a quantum bit (qubit) can exist in both states simultaneously through superposition. This allows quantum computers to evaluate many possible solutions to a problem at once. Entanglement enables qubits that are physically separated to be correlated, so that the state of one instantly influences the other. While quantum computers hold immense promise for cryptography, drug discovery, and optimisation, they are extremely sensitive to environmental interference (decoherence) and currently operate reliably only at temperatures close to absolute zero.\n\n(RC-2) What is the key difference between a classical bit and a qubit?',['A classical bit is faster than a qubit','A qubit can exist in both 0 and 1 states simultaneously through superposition','Qubits only work with binary code','Classical bits require quantum entanglement'],1],
   ['A','English – Reading Comprehension','(RC-2) What does quantum entanglement enable?',['Qubits to function without electricity','Faster classical computation','Correlated qubits such that the state of one instantly influences the other','A qubit to stay at a fixed temperature'],2],
   ['A','English – Reading Comprehension','(RC-2) What is the main practical challenge facing quantum computers, according to the passage?',['They are too large to fit in a building','They require too many classical bits','They are extremely sensitive to environmental interference and need near-absolute-zero temperatures','Qubits cannot be manufactured at scale'],2],
-  # ---- SECTION A : English – Vocabulary & Grammar (Q42-Q50) ----
   ['A','English – Vocabulary','Choose the word most similar in meaning to UBIQUITOUS.',['Rare','Found everywhere','Ancient','Transparent'],1],
   ['A','English – Vocabulary','Choose the word most OPPOSITE in meaning to EPHEMERAL.',['Temporary','Fleeting','Permanent','Fragile'],2],
   ['A','English – Grammar','Fill in the blank: "Neither the manager nor the employees ______ aware of the new policy."',['was','is','were','has been'],2],
   ['A','English – Idioms','What does the idiom "bite the bullet" mean?',['To eat quickly','To endure a painful situation with courage','To shoot someone','To make a hasty decision'],1],
-  ['A','English – Spelling','Pick the correctly spelled word.',['Accomodation','Acommodation','Accommodation','Acomodation'],2],
   ['A','English – One-word Substitution','Which word means "a disease that spreads from animals to humans"?',['Epidemic','Endemic','Pandemic','Zoonosis'],3],
-  ['A','English – Grammar','Identify the grammatically correct sentence.',['He don\'t know the answer','She has went to the market','They have already eaten','We was watching TV'],2],
   ['A','English – Sentence Improvement','Improve the sentence: "The news are very shocking."',['No improvement needed','The news were very shocking','The news is very shocking','The news have been very shocking'],2],
   ['A','Computer Fundamentals','What does RAM stand for?',['Read Access Memory','Random Access Memory','Rapid Allocation Memory','Read Allocation Module'],1],
-  # ---- SECTION B : C Programming (Q1-Q16) ----
+  ['A','Computer Fundamentals & Concepts of Programming','What is the Gray code equivalent of the binary number 1011?',['1110','1101','1010','0111'],0],  # new CF: Gray code
+  ['A','Computer Fundamentals & Concepts of Programming','Convert the decimal number 4095 to hexadecimal.',['FFF','FF','FFFF','EEE'],0],  # new CF: decimal to hexadecimal
+  ['A','Computer Fundamentals & Concepts of Programming','How many hexadecimal digits are needed to write a 16-bit value?',['4','2','8','16'],0],  # new CF: hex digits per word
+  ['A','Computer Fundamentals & Concepts of Programming','In a half adder, which gate produces the SUM output?',['XOR','AND','OR','NAND'],0],  # new CF: half adder
+  ['A','Computer Fundamentals & Concepts of Programming','How many select lines does a 4-to-1 multiplexer need?',['2','1','4','3'],0],  # new CF: multiplexer
+  ['A','Computer Fundamentals & Concepts of Programming','Which law of Boolean algebra states that A + A.B = A?',['Absorption law','Idempotent law','Distributive law','Associative law'],0],  # new CF: absorption law
+  ['A','Computer Fundamentals & Concepts of Programming','Which pair of gates are BOTH universal gates?',['NAND and NOR','AND and OR','XOR and XNOR','NOT and AND'],0],  # new CF: universal gates
+  ['A','Computer Fundamentals & Concepts of Programming','What is the difference between data and information?',['Data are raw facts; information is data processed into a meaningful form','Information is raw; data is the processed result','They mean the same thing','Data is numeric and information is always text'],0],  # new CF: data versus information
+  ['A','Computer Fundamentals & Concepts of Programming','Which memory can normally be read but not written during ordinary operation?',['ROM','RAM','Cache','Register'],0],  # new CF: ROM
+  ['A','Computer Fundamentals & Concepts of Programming','What does "booting" a computer mean?',['Loading the operating system into main memory and starting it','Shutting the machine down safely','Installing new application software','Clearing the contents of the hard disk'],0],  # new CF: booting
+  ['A','Computer Fundamentals & Concepts of Programming','In programming, what is the scope of a variable?',['The region of the program in which the variable can be referred to','The range of values the variable can hold','The number of bytes the variable occupies','The time the variable takes to be initialised'],0],  # new CF: scope
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a = 2, b = 3;\n    int c = a++ * ++b;\n    printf("%d %d %d", a, b, c);\n    return 0;\n}',['3 4 8','2 4 8','3 3 6','3 4 6'],0],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nvoid swap(int *a, int *b) {\n    *a = *a ^ *b;\n    *b = *a ^ *b;\n    *a = *a ^ *b;\n}\nint main() {\n    int x = 4, y = 7;\n    swap(&x, &y);\n    printf("%d %d", x, y);\n    return 0;\n}',['4 7','7 7','7 4','4 4'],2],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a[5] = {1,2,3,4,5};\n    int *p = a + 2;\n    printf("%d\\n", *(p-1) + *(p+1));\n    return 0;\n}',['5','6','7','8'],1],
@@ -881,7 +852,6 @@ s6_data = [
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int x = -1;\n    printf("%u\\n", x);\n    return 0;\n}',['−1','0','4294967295','1'],2],
   ['B','C Programming','Which storage class makes a local variable retain its value between successive function calls?',['auto','register','extern','static'],3],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int i, arr[] = {10,20,30,40,50};\n    for(i=0; i<5; i++) {\n        if(i==3) continue;\n        printf("%d ", arr[i]);\n    }\n    return 0;\n}',['10 20 30 40 50','10 20 30 50','10 20 30','20 30 50'],1],
-  # ---- SECTION B : Data Structures (Q17-Q27) ----
   ['B','Data Structures','In an AVL tree, the balance factor of a node is defined as:',['Height of right subtree minus height of left subtree','Height of left subtree minus height of right subtree','Number of nodes in left subtree minus right subtree','Depth of right minus left child'],1],
   ['B','Data Structures','Dijkstra\'s single-source shortest-path algorithm CANNOT be used when the graph contains:',['Directed edges','Weighted edges','Negative weight edges','Disconnected components'],2],
   ['B','Data Structures','What is the worst-case time complexity of QuickSort?',['O(n log n)','O(n²)','O(n)','O(log n)'],1],
@@ -893,7 +863,6 @@ s6_data = [
   ['B','Data Structures','The number of structurally distinct binary trees with n nodes is given by the:',['n-th Fibonacci number','n-th factorial','n-th Catalan number','2ⁿ permutations'],2],
   ['B','Data Structures','Topological sorting of a graph is possible only when the graph is a:',['Complete graph','Directed acyclic graph (DAG)','Undirected connected graph','Weighted graph'],1],
   ['B','Data Structures','Which sorting algorithm is most efficient for sorting a singly linked list?',['Quick sort','Heap sort','Merge sort','Bubble sort'],2],
-  # ---- SECTION B : OOP in C++ (Q28-Q34) ----
   ['B','OOP in C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass A {\npublic:\n    virtual void show() { cout << "A"; }\n};\nclass B : public A {\npublic:\n    void show() { cout << "B"; }\n};\nint main() {\n    A *p = new B();\n    p->show();\n    return 0;\n}',['A','B','AB','Compilation error'],1],
   ['B','OOP in C++','What is object slicing in C++?',['Cutting an object\'s memory allocation in half','When a derived-class object is assigned to a base-class object, losing the derived-class-specific data','Splitting a class definition across multiple files','Deleting part of an object\'s member variables'],1],
   ['B','OOP in C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass Base {\npublic:\n    Base()  { cout << "B"; }\n    ~Base() { cout << "~B"; }\n};\nclass Derived : public Base {\npublic:\n    Derived()  { cout << "D"; }\n    ~Derived() { cout << "~D"; }\n};\nint main() { Derived d; return 0; }',['BD~B~D','BD~D~B','DB~B~D','BD~BD'],1],
@@ -901,20 +870,17 @@ s6_data = [
   ['B','OOP in C++','A copy constructor is invoked when:',['A new object is created from an existing object of the same class','An existing object\'s members are reassigned','A pointer to an object is created','A static member is first accessed'],0],
   ['B','OOP in C++','What is the diamond problem in C++ and how is it resolved?',['Ambiguity from multiple inheritance resolved using virtual inheritance','A runtime error in deep copy resolved using smart pointers','A memory leak from cyclic references resolved using destructors','A template specialisation issue resolved using explicit instantiation'],0],
   ['B','OOP in C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass X {\n    int val;\npublic:\n    X(int v): val(v){}\n    int operator+(X& o){ return val + o.val; }\n};\nint main() {\n    X a(3), b(4);\n    cout << a + b;\n    return 0;\n}',['34','7','Compilation error','0'],1],
-  # ---- SECTION B : Operating Systems (Q35-Q40) ----
   ['B','Operating Systems','In the Banker\'s Algorithm for deadlock avoidance, a resource request is granted only if:',['The system is already in an unsafe state','The resulting state is a safe state','All other processes are blocked','The requesting process has the highest priority'],1],
   ['B','Operating Systems','Which page replacement algorithm can suffer from Belady\'s anomaly (more frames causing more page faults)?',['LRU','Optimal','FIFO','LFU'],2],
   ['B','Operating Systems','In a paging system with a 32-bit logical address space and a page size of 4 KB, how many entries does the page table have?',['2¹⁰','2¹²','2²⁰','2³²'],2],
   ['B','Operating Systems','Which of the following scheduling algorithms is NON-preemptive?',['Round Robin','SRTF (Shortest Remaining Time First)','FCFS (First Come First Served)','Priority with preemption'],2],
   ['B','Operating Systems','Which scheduler moves a process from the ready queue to the running state?',['Short-term (CPU) scheduler','Long-term scheduler','Medium-term scheduler','Device driver'],0],
   ['B','Operating Systems','What is thrashing in an operating system?',['When a process uses 100% CPU continuously','When the CPU remains idle for extended periods','When excessive page swapping causes the system to spend more time paging than executing','When multiple processes compete for the same I/O device'],2],
-  # ---- SECTION B : Networking (Q41-Q45) ----
   ['B','Networking','Which OSI layer is responsible for end-to-end error detection, flow control, and reliable data delivery?',['Network','Data Link','Transport','Session'],2],
   ['B','Networking','How many usable host addresses are available in the subnet 192.168.10.0/26?',['30','62','126','254'],1],
   ['B','Networking','What is the correct sequence of a TCP three-way handshake?',['SYN → SYN-ACK → ACK','ACK → SYN → SYN-ACK','SYN → ACK → SYN-ACK','SYN-ACK → SYN → ACK'],0],
   ['B','Networking','What is the primary function of ARP (Address Resolution Protocol)?',['Resolve domain names to IP addresses','Resolve IP addresses to MAC addresses','Resolve MAC addresses to IP addresses','Dynamically assign IP addresses'],1],
   ['B','Networking','Which transport-layer protocol provides reliable, connection-oriented communication?',['UDP','IP','TCP','ICMP'],2],
-  # ---- SECTION B : Big Data & AI Basics (Q46-Q50) ----
   ['B','Big Data & AI Basics','In MapReduce, what is the role of the Shuffle and Sort phase?',['Split input data into chunks for Mappers','Group all values sharing the same key and sort them before sending to Reducers','Execute the user-defined Map function','Write the final output directly to HDFS'],1],
   ['B','Big Data & AI Basics','Which activation function is most commonly used in hidden layers of deep neural networks to mitigate the vanishing gradient problem?',['Sigmoid','Tanh','ReLU','Softmax'],2],
   ['B','Big Data & AI Basics','In the bias-variance tradeoff, which statement is correct?',['High bias and high variance together produce the best model','Reducing bias always reduces variance','High bias causes underfitting; high variance causes overfitting; a balance is essential','Variance measures accuracy and bias measures speed'],2],
@@ -927,7 +893,6 @@ s6_data = [
 #  Maximum difficulty within C-CAT boundaries
 # ================================================================
 s7_data = [
-  # ---- SECTION A : Quantitative Aptitude (Q1-Q18) ----
   ['A','Quantitative Aptitude','A sum of money doubles itself at compound interest in 3 years. In how many years will it become 8 times?',['6 years','9 years','12 years','27 years'],1],
   ['A','Quantitative Aptitude','A can do 1/3 of a work in 5 days; B can do 2/5 of the same work in 6 days. In how many days will both together finish it?',['6 days','7.5 days','8 days','9 days'],1],
   ['A','Quantitative Aptitude','Find the difference between the compound interest and simple interest on Rs.20,000 at 10% p.a. for 2 years.',['Rs.100','Rs.200','Rs.400','Rs.500'],1],
@@ -941,12 +906,6 @@ s7_data = [
   ['A','Quantitative Aptitude','Find the number of trailing zeros in 100!',['20','22','24','25'],2],
   ['A','Quantitative Aptitude','A boat\'s speed in still water is 12 km/h. It covers 36 km downstream in the same time as 24 km upstream. Find the speed of the stream.',['2 km/h','2.4 km/h','3 km/h','4 km/h'],1],
   ['A','Quantitative Aptitude','Two numbers are in ratio 3:4. If 6 is subtracted from each, the ratio becomes 2:3. Find the larger number.',['18','20','24','28'],2],
-  ['A','Quantitative Aptitude','A conical tent has a height of 8 m and a slant height of 10 m. Find its curved surface area.',['48π m²','60π m²','80π m²','96π m²'],1],
-  ['A','Quantitative Aptitude','A and B together complete a work in 12 days, B and C in 15 days, C and A in 20 days. How many days will A alone take?',['20 days','24 days','30 days','40 days'],2],
-  ['A','Quantitative Aptitude','A bag contains Rs.1, Rs.2, and Rs.5 coins in the ratio 5:3:2. The total value is Rs.252. Find the total number of coins.',['84','96','108','120'],3],
-  ['A','Quantitative Aptitude','Find the value of log₂8 + log₄16 + log₈64.',['5','6','7','8'],2],
-  ['A','Quantitative Aptitude','A person covers 160 km: first 80 km at 40 km/h and the next 80 km at 60 km/h. Find the average speed for the entire journey.',['48 km/h','50 km/h','52 km/h','54 km/h'],0],
-  # ---- SECTION A : Reasoning (Q19-Q34) ----
   ['A','Reasoning','Find the next term in the series: 2, 6, 12, 20, 30, 42, ?',['54','56','58','60'],1],
   ['A','Reasoning','A is the only son of B\'s mother\'s only sister. C is A\'s father\'s brother\'s only daughter. How is C related to A?',['Sister','Cousin','Niece','Aunt'],1],
   ['A','Reasoning','How many squares of all sizes (1×1, 2×2, … 5×5) are there in a 5×5 grid?',['25','50','55','60'],2],
@@ -959,30 +918,31 @@ s7_data = [
   ['A','Reasoning','In a code language, CLOCK is coded by reversing the word. What is the code for INDIA?',['AIDNI','NIDIA','ADNII','AIDAI'],0],
   ['A','Reasoning','In a code: 15 → 6, 36 → 9, 45 → 9, 22 → 4 (digits are summed repeatedly until a single digit). What is the code for 76?',['4','11','13','76'],0],
   ['A','Reasoning','Statements: Some professors are doctors. All doctors are scientists. No scientist is a poet.\nConclusions: I. Some professors are scientists. II. No doctor is a poet. III. Some scientists are professors.\nHow many conclusions follow?',['Only I','I and II only','II and III only','All three (I, II, and III)'],3],
-  ['A','Reasoning','Find the next letter pair in the series: AZ, BY, CX, DW, EV, ?',['FU','GU','FV','GT'],0],
-  ['A','Reasoning','In a 3-row × 4-column grid of lines (4 horizontal lines and 5 vertical lines), how many rectangles of all sizes are there?',['36','48','60','72'],2],
-  ['A','Reasoning','What is the magic constant of a 3×3 magic square using numbers 1–9 (each row, column, and diagonal sums to the same value)?',['12','15','18','45'],1],
-  ['A','Reasoning','The 10th term of an AP is 31 and the 20th term is 71. Find the sum of the first 30 terms.',['1485','1530','1590','1650'],2],
-  # ---- SECTION A : Reading Comprehension — Passage 1 (Q35-Q38): Machine Learning ----
   ['A','English – Reading Comprehension','Read the following passage:\n\nMachine learning is a branch of artificial intelligence in which systems learn from data to improve performance without being explicitly programmed. The key categories are supervised learning (trained on labelled data), unsupervised learning (finds patterns in unlabelled data), and reinforcement learning (learns via reward signals). Neural networks — inspired by the brain — have shown remarkable success in image recognition, natural language processing, and game playing. However, training large neural networks demands substantial computational power, often requiring GPUs running for days or weeks. Interpretability remains a significant challenge: deep networks are called "black boxes" because their internal decision-making is opaque, raising concerns about their use in high-stakes domains such as healthcare and criminal justice.\n\n(RC-1) Which of the following best describes unsupervised learning?',['Learning from labelled training data','Finding patterns in data without any labels','Using reward signals to guide learning','Copying the structure of the human brain directly'],1],
   ['A','English – Reading Comprehension','(RC-1) Why are deep neural networks sometimes called "black boxes"?',['They are painted black','They run only on proprietary hardware','Their internal decision-making process is difficult to understand','They are too expensive to share openly'],2],
   ['A','English – Reading Comprehension','(RC-1) What resource challenge does the passage mention for training large neural networks?',['Shortage of labelled data','High computational power requirements (GPUs for days or weeks)','Lack of programming languages','Regulatory barriers'],1],
   ['A','English – Reading Comprehension','(RC-1) In which domains is the lack of interpretability of deep networks particularly concerning, according to the passage?',['Gaming and entertainment','Weather forecasting only','High-stakes domains such as healthcare and criminal justice','Basic arithmetic and sorting tasks'],2],
-  # ---- SECTION A : Reading Comprehension — Passage 2 (Q39-Q41): Cloud vs Edge Computing ----
   ['A','English – Reading Comprehension','Read the following passage:\n\nCloud computing centralises processing in remote data centres, giving organisations virtually unlimited capacity on demand. However, sending data from devices to the cloud introduces latency — unacceptable for applications requiring real-time responses, such as autonomous vehicles, industrial robots, and augmented reality. Edge computing addresses this by moving computation to devices at the network edge, close to the data source. This slashes latency and also reduces bandwidth usage, since raw data need not travel to the cloud. The two approaches are increasingly viewed as complementary: edge handles time-sensitive processing locally while the cloud aggregates data for large-scale analytics and model training.\n\n(RC-2) What is the main limitation of cloud computing highlighted in the passage?',['High cost','Limited storage capacity','Latency caused by sending data to remote data centres','Frequent security breaches'],2],
   ['A','English – Reading Comprehension','(RC-2) Which of the following is NOT cited as a real-time application in the passage?',['Autonomous vehicles','Industrial robots','Email processing','Augmented reality'],2],
   ['A','English – Reading Comprehension','(RC-2) How does the passage describe the relationship between cloud and edge computing?',['Edge computing is replacing cloud computing','They are competing technologies with no overlap','They are complementary — edge for real-time, cloud for large-scale analytics','Cloud computing is a subset of edge computing'],2],
-  # ---- SECTION A : English – Vocabulary & Grammar (Q42-Q50) ----
   ['A','English – Vocabulary','Choose the meaning of RECALCITRANT.',['Enthusiastic','Obedient','Stubbornly resistant to authority','Forgetful'],2],
   ['A','English – Vocabulary','Choose the word most OPPOSITE in meaning to LOQUACIOUS.',['Talkative','Verbose','Taciturn','Eloquent'],2],
   ['A','English – Grammar','Fill in the blank: "Each of the students ______ required to submit an assignment."',['are','were','is','have been'],2],
   ['A','English – Idioms','What does "the ball is in your court" mean?',['You are playing tennis','It is now your responsibility to take action','You have won the game','The situation is hopeless'],1],
-  ['A','English – Spelling','Pick the correctly spelled word.',['Recieve','Reseive','Receive','Recievve'],2],
   ['A','English – One-word Substitution','One who studies the origin and history of words.',['Philatelist','Lexicologist','Etymologist','Bibliophile'],2],
-  ['A','English – Grammar','Which of the following sentences is grammatically correct?',['Either of the two routes lead to the station','The jury have reached their verdict','Everyone must carry their own luggage','The crowd is dispersing slowly'],3],
   ['A','English – Figures of Speech','Identify the figure of speech in: "The wind whispered through the trees."',['Simile','Metaphor','Personification','Hyperbole'],2],
   ['A','Computer Fundamentals','What does BIOS stand for?',['Basic Input/Output System','Binary Input/Output Storage','Base Internal Operating Software','Basic Integrated Operating System'],0],
-  # ---- SECTION B : C Programming (Q1-Q16) ----
+  ['A','Computer Fundamentals & Concepts of Programming','How many gigabytes are there in 1 terabyte?',['1024','1000','512','2048'],0],  # new CF: storage units
+  ['A','Computer Fundamentals & Concepts of Programming','How many outputs does a 3-to-8 decoder have?',['8','3','6','16'],0],  # new CF: decoder
+  ['A','Computer Fundamentals & Concepts of Programming','What does SOP stand for in Boolean algebra?',['Sum of Products','Set of Primitives','Sequence of Operations','Sum of Parities'],0],  # new CF: SOP form
+  ['A','Computer Fundamentals & Concepts of Programming','What is the function of the ALU in a CPU?',['It performs arithmetic and logical operations','It stores the program permanently','It decodes and sequences instructions','It connects peripherals to the processor'],0],  # new CF: ALU
+  ['A','Computer Fundamentals & Concepts of Programming','In which unit is a processor’s clock speed measured?',['Hertz','Bytes','Bits per second','Watts'],0],  # new CF: clock speed
+  ['A','Computer Fundamentals & Concepts of Programming','What does a compiler produce as its output?',['Object code','A flowchart','Pseudocode','A truth table'],0],  # new CF: compiler output
+  ['A','Computer Fundamentals & Concepts of Programming','What is the main advantage of a solid-state drive over a hard disk drive?',['It has no moving parts, so access is faster and it is more shock-resistant','It stores data without needing any power at all for the first year','It can hold an unlimited number of files','It never suffers from data corruption'],0],  # new CF: SSD versus HDD
+  ['A','Computer Fundamentals & Concepts of Programming','What is the purpose of Unicode?',['To give every character of every writing system a unique code','To compress text files before storage','To encrypt text so it cannot be read','To check the spelling of text automatically'],0],  # new CF: Unicode
+  ['A','Computer Fundamentals & Concepts of Programming','What is pseudocode used for?',['Describing an algorithm in structured English before it is coded','Running a program without compiling it','Encrypting source code against copying','Testing a program automatically for errors'],0],  # new CF: pseudocode
+  ['A','Computer Fundamentals & Concepts of Programming','Which statement about a function declared as void is correct?',['It returns no value to its caller','It takes no arguments','It cannot contain any loops','It must be the first function in the file'],0],  # new CF: void functions
+  ['A','Computer Fundamentals & Concepts of Programming','What is an IDE?',['A single program combining an editor, compiler and debugger','A standard that defines how integers are stored','A type of processor instruction set','A device that connects two networks'],0],  # new CF: IDE
   ['B','C Programming','What is the output?\n#include <stdio.h>\n#define SQUARE(x) x*x\nint main() {\n    int a = 3;\n    printf("%d\\n", SQUARE(a+1));\n    return 0;\n}',['16','7','8','4'],1],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint add(int a, int b) { return a+b; }\nint mul(int a, int b) { return a*b; }\nint main() {\n    int (*op)(int,int) = mul;\n    printf("%d\\n", op(3,4) + add(2,3));\n    return 0;\n}',['12','17','20','14'],1],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nstruct Point { int x, y; };\nint main() {\n    struct Point p = {3,4};\n    struct Point *q = &p;\n    q->x = q->x + q->y;\n    printf("%d %d\\n", p.x, p.y);\n    return 0;\n}',['3 4','7 7','7 4','4 7'],2],
@@ -999,7 +959,6 @@ s7_data = [
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int x = 1;\n    printf("%d\\n", x<<3 | x<<1);\n    return 0;\n}',['6','9','10','16'],2],
   ['B','C Programming','What is the result of the expression int a=10, b=20; a^=b^=a^=b; in C?',['a=20, b=10 (XOR swap)','a=10, b=20 (no change)','a=0, b=0','This expression has undefined behaviour in C'],3],
   ['B','C Programming','Given the structure below (no packing, 4-byte int, 1-byte char), what is sizeof(s)?\nstruct s { char a; int b; char c; };',['6 bytes','9 bytes','12 bytes','8 bytes'],2],
-  # ---- SECTION B : Data Structures (Q17-Q27) ----
   ['B','Data Structures','What is the worst-case time complexity of searching for a key in a balanced Binary Search Tree with n nodes?',['O(1)','O(log n)','O(n)','O(n log n)'],1],
   ['B','Data Structures','What is the time complexity of the Floyd-Warshall all-pairs shortest paths algorithm on a graph with V vertices?',['O(V²)','O(V² log V)','O(V³)','O(VE)'],2],
   ['B','Data Structures','The principle of "optimal substructure" in dynamic programming means:',['The problem can be divided into equal-sized halves','The optimal solution to the whole problem contains optimal solutions to its subproblems','All subproblems must be solved before any result is used','The problem always has exactly two subproblems'],1],
@@ -1011,7 +970,6 @@ s7_data = [
   ['B','Data Structures','A connected undirected graph with exactly n vertices and n−1 edges is called a:',['Complete graph','Tree','Bipartite graph','Planar graph'],1],
   ['B','Data Structures','What is the space complexity of Depth-First Search on a graph with V vertices?',['O(V+E)','O(V²)','O(V)','O(E)'],2],
   ['B','Data Structures','The 0/1 Knapsack problem cannot be solved optimally by a greedy approach; the correct technique is:',['Greedy selection by value-to-weight ratio','Dynamic Programming','Divide and Conquer with merge','Linear programming'],1],
-  # ---- SECTION B : OOP in C++ (Q28-Q34) ----
   ['B','OOP in C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass A {\npublic:\n    A() { cout<<"A"; }\n    virtual ~A() { cout<<"~A"; }\n};\nclass B : public A {\npublic:\n    B() { cout<<"B"; }\n    ~B() { cout<<"~B"; }\n};\nint main() { A *p=new B(); delete p; return 0; }',['AB~A','AB~B~A','AB~A~B','B~B'],1],
   ['B','OOP in C++','A virtual function declared as "virtual void f() = 0;" is called a pure virtual function. What does this make the containing class?',['A static class','An abstract class that cannot be instantiated directly','A final class that cannot be inherited','A singleton class'],1],
   ['B','OOP in C++','What does the "explicit" keyword on a single-argument constructor prevent?',['Function overloading','Implicit (automatic) type conversion of a single argument to the class type','Inheritance from the class','Calling the constructor from a derived class'],1],
@@ -1019,20 +977,17 @@ s7_data = [
   ['B','OOP in C++','What is the output?\n#include <iostream>\nusing namespace std;\ntemplate<typename T>\nT square(T x) { return x*x; }\nint main() {\n    cout << square(3) << " " << square(2.5);\n    return 0;\n}',['9 6','9 6.25','3 2.5','9.0 6.25'],1],
   ['B','OOP in C++','Which of the following correctly catches ALL exceptions in C++?',['catch(Exception e)','catch(error)','catch(...)','catch(all)'],2],
   ['B','OOP in C++','What is the output of the Singleton pattern code below?\nclass Singleton {\n    static Singleton* inst; Singleton(){}\npublic:\n    static Singleton* getInstance(){\n        if(!inst) inst=new Singleton(); return inst; }\n    void show(){ cout<<"Singleton"; }\n};\nSingleton* Singleton::inst=nullptr;\nint main(){ Singleton::getInstance()->show(); }',['NULL','Singleton','Compilation error','Runtime error'],1],
-  # ---- SECTION B : Operating Systems (Q35-Q40) ----
   ['B','Operating Systems','What is internal fragmentation in memory management?',['Wasted memory outside allocated blocks (gaps between allocations)','Wasted memory inside allocated blocks due to fixed-size allocation being larger than needed','Memory shared between processes','Memory that is allocated but never freed'],1],
   ['B','Operating Systems','Which page is replaced by the LRU (Least Recently Used) page replacement algorithm?',['The page used most recently','The page in memory the longest','The page not used for the longest time in the future','The page that was used least recently'],3],
   ['B','Operating Systems','In the semaphore-based producer-consumer solution with a buffer of size N, which semaphore tracks the number of FULL buffer slots?',['mutex','full','empty','block'],1],
   ['B','Operating Systems','Which of the following is a defining characteristic of a Real-Time Operating System (RTOS)?',['Maximises throughput for batch jobs','Provides a GUI for user interaction','Guarantees a response to events within a predetermined bounded time','Runs only on single-core processors'],2],
   ['B','Operating Systems','What is the key difference between a process and a thread?',['Threads have separate memory; processes share memory','A thread is a unit of execution within a process; threads in the same process share memory and resources','Processes run faster than threads','A process can only contain one thread'],1],
   ['B','Operating Systems','Which scheduling algorithm minimises average waiting time for a known set of processes?',['FCFS','Round Robin','SJF (Shortest Job First)','Priority Scheduling'],2],
-  # ---- SECTION B : Networking (Q41-Q45) ----
   ['B','Networking','What is the primary purpose of NAT (Network Address Translation)?',['Encrypting all outgoing traffic','Translating private IP addresses to a public IP for internet access, thereby conserving IPv4 address space','Dynamically assigning MAC addresses','Routing packets between network topologies'],1],
   ['B','Networking','What is the size of an IPv6 address?',['32 bits','64 bits','128 bits','256 bits'],2],
   ['B','Networking','What is the role of the TTL (Time to Live) field in an IP packet?',['Sets a timer for connection establishment','Specifies the maximum lifetime of a packet in seconds','Is decremented by each router; when it reaches zero the packet is discarded, preventing infinite routing loops','Determines the QoS priority of the packet'],2],
   ['B','Networking','Which routing protocol uses the Bellman-Ford algorithm for distance-vector routing?',['OSPF','BGP','RIP','EIGRP'],2],
   ['B','Networking','What is the purpose of TCP\'s sliding window protocol?',['Data encryption','Flow control — allowing multiple packets to be sent before waiting for acknowledgement','Error detection using checksums only','Packet fragmentation at the IP layer'],1],
-  # ---- SECTION B : Big Data & AI Basics (Q46-Q50) ----
   ['B','Big Data & AI Basics','What distinguishes supervised learning from reinforcement learning?',['Supervised uses rewards; reinforcement uses labels','Supervised learning trains on labelled input-output pairs; reinforcement learning uses trial-and-error with a reward signal','They are identical approaches','Reinforcement learning requires labelled data only'],1],
   ['B','Big Data & AI Basics','In a neural network, what does a dropout layer do?',['Removes the network\'s final output','Randomly deactivates a fraction of neurons during training to act as a regulariser and prevent overfitting','Compresses intermediate feature maps','Performs max-pooling on spatial features'],1],
   ['B','Big Data & AI Basics','The CAP theorem states that a distributed data store can simultaneously guarantee at most how many of Consistency, Availability, and Partition tolerance?',['All three simultaneously','Two out of three — it cannot guarantee all three at once','Only one, chosen at design time','None — it is a theoretical impossibility'],0],
@@ -1118,24 +1073,24 @@ s9_data = [
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int x = 15, y = 4;\n    printf("%d %d", x / y, x % y);\n    return 0;\n}',['3 3','3 4','4 3','3.75 3'],0],
   ['B','C Programming','Which storage class restricts the visibility of a global variable to the file in which it is declared?',['static','extern','auto','register'],0],
   ['B','C Programming','What is the output?\n#include <stdio.h>\n#include <string.h>\nint main() {\n    char s[] = "C-CAT";\n    printf("%d", (int)strlen(s));\n    return 0;\n}',['5','6','4','7'],0],
-  ['B','C Programming','What does the declaration int (*p)[10]; mean?',['p is a pointer to an array of 10 integers','p is an array of 10 pointers to int','p is a pointer to a function returning int','p is an array of 10 integers'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a[2][5] = {{1,2,3,4,5},{6,7,8,9,10}};\n    int (*p)[5] = a;\n    printf("%d", *(*(p+1)+2));\n    return 0;\n}',['8','3','7','Compilation error'],0],  # code: pointer to array of 5 ints
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a[] = {1,2,3,4,5};\n    printf("%d", *(a+3) - *(a+1));\n    return 0;\n}',['2','3','4','1'],0],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint f(int n) { return n ? n + f(n-1) : 0; }\nint main() {\n    printf("%d", f(4));\n    return 0;\n}',['10','16','24','4'],0],
   ['B','C Programming','Which header file declares malloc() and free()?',['stdlib.h','stdio.h','string.h','memory.h'],0],
   ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int x = 0;\n    if (x = 5) printf("A");\n    else printf("B");\n    return 0;\n}',['A','B','AB','Nothing is printed'],0],
-  ['B','C Programming','What is the value of the expression 10 > 5 && 3 > 7 || 2 < 4 in C?',['1','0','2','Undefined'],0],
-  ['B','C Programming','Which statement about a union in C is TRUE?',['All members share the same memory location','Each member gets its own separate storage','A union cannot contain an array','A union is always larger than an equivalent struct'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main() {\n    int a = 5, b = 0;\n    int r = a++ || ++b;\n    printf("%d %d %d", r, a, b);\n    return 0;\n}',['1 6 0','1 6 1','1 5 1','0 6 0'],0],  # code: || short-circuits, ++b never runs
+  ['B','C Programming','On a typical 64-bit system where int is 4 bytes and double is 8 bytes, what is the output?\n#include <stdio.h>\nunion U { int i; char c; double d; };\nstruct S { int i; char c; double d; };\nint main() {\n    printf("%d %d", (int)sizeof(union U), (int)sizeof(struct S));\n    return 0;\n}',['8 16','13 13','8 13','16 16'],0],  # code: union sized by largest member, struct padded
   ['B','C Programming','What is the output?\n#include <stdio.h>\n#define CUBE(x) ((x)*(x)*(x))\nint main() {\n    printf("%d", CUBE(2+1));\n    return 0;\n}',['27','7','9','12'],0],
   ['B','C Programming','A dangling pointer is one that:',['Points to memory that has already been freed','Has never been declared','Points to the first element of an array','Holds the value NULL'],0],
   # ---- Data Structures (Q13-23) ----
   ['B','Data Structures','The maximum number of nodes at level k of a binary tree (root at level 0) is:',['2^k','2^(k-1)','2k','k^2'],0],
-  ['B','Data Structures','What is the time complexity of inserting an element into a max-heap containing n elements?',['O(log n)','O(1)','O(n)','O(n log n)'],0],
+  ['B','Data Structures','An array-based stack is used as follows. What is the output?\n#include <stdio.h>\nint main() {\n    int s[5], top = -1;\n    s[++top] = 10; s[++top] = 20; s[++top] = 30;\n    printf("%d ", s[top--]);\n    s[++top] = 40;\n    printf("%d", s[top]);\n    return 0;\n}',['30 40','30 30','20 40','10 40'],0],  # code: stack pop then push overwrites
   ['B','Data Structures','Which data structure does a compiler use to implement recursive function calls?',['Stack','Queue','Linked list','Hash table'],0],
   ['B','Data Structures','What is the postfix form of the infix expression A * (B + C) / D?',['A B C + * D /','A B + C * D /','A B C * + D /','A B C D + * /'],0],
-  ['B','Data Structures','In a doubly linked list, deleting a node when a pointer to that node is given takes:',['O(1)','O(n)','O(log n)','O(n^2)'],0],
+  ['B','Data Structures','A circular queue of capacity 5 is used as follows. What is the output?\n#include <stdio.h>\n#define N 5\nint main() {\n    int q[N], f = 0, r = 0, count = 0;\n    int in[] = {10, 20, 30, 40};\n    for (int k = 0; k < 4; k++) { q[r] = in[k]; r = (r + 1) % N; count++; }\n    f = (f + 1) % N; count--;              /* dequeue */\n    f = (f + 1) % N; count--;              /* dequeue */\n    q[r] = 50; r = (r + 1) % N; count++;   /* enqueue 50 */\n    printf("%d %d", q[f], count);\n    return 0;\n}',['30 3','10 3','30 2','50 3'],0],  # code: circular queue front and count
   ['B','Data Structures','What is the minimum number of edges in a connected undirected graph with n vertices?',['n - 1','n','n + 1','n(n-1)/2'],0],
   ['B','Data Structures','Which sorting algorithm runs in O(n) time in its best case?',['Insertion sort','Selection sort','Heap sort','Merge sort'],0],
-  ['B','Data Structures','In a hash table using separate chaining with load factor a, the average time for an unsuccessful search is:',['O(1 + a)','O(a^2)','O(n)','O(log a)'],0],
+  ['B','Data Structures','Keys are inserted into a hash table of size 7 using h(k) = k % 7 with linear probing.\nWhat is the output?\n#include <stdio.h>\nint main() {\n    int t[7], keys[] = {15, 11, 27, 8}, i, h;\n    for (i = 0; i < 7; i++) t[i] = -1;\n    for (i = 0; i < 4; i++) {\n        h = keys[i] % 7;\n        while (t[h] != -1) h = (h + 1) % 7;\n        t[h] = keys[i];\n    }\n    for (i = 0; i < 7; i++) printf("%d ", t[i]);\n    return 0;\n}',['-1 15 8 -1 11 -1 27','-1 15 -1 -1 11 8 27','8 15 -1 -1 11 -1 27','-1 15 27 -1 11 -1 8'],0],  # code: linear probing, 8 collides with 15 and lands at index 2
   ['B','Data Structures','Which of the following is NOT a self-balancing search tree?',['Binary search tree','AVL tree','Red-Black tree','B-tree'],0],
   ['B','Data Structures','The maximum number of nodes in a binary tree of height h (root at height 0) is:',['2^(h+1) - 1','2^h - 1','2^(h+1)','2h + 1'],0],
   ['B','Data Structures','A queue is implemented in a circular array of size n, keeping one slot empty to distinguish full from empty. How many elements can it hold at most?',['n - 1','n','n + 1','n / 2'],0],
@@ -1143,11 +1098,11 @@ s9_data = [
   ['B','OOP Concepts using C++','Which OOP principle hides implementation detail and exposes only the essential interface?',['Abstraction','Inheritance','Polymorphism','Overloading'],0],
   ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass A { public: A(){ cout<<1; } };\nclass B : public A { public: B(){ cout<<2; } };\nint main() { B b; return 0; }',['12','21','2','1'],0],
   ['B','OOP Concepts using C++','Which of the following is NOT inherited by a derived class in C++?',['Constructors','Public member functions','Protected data members','Public data members'],0],
-  ['B','OOP Concepts using C++','Function overriding in C++ means:',['A derived class redefines a virtual function of its base class','Two functions in one class share a name but differ in parameters','A function is declared but never defined','A function calls itself recursively'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass Base {\npublic:\n    void show()         { cout << "B"; }\n    virtual void draw() { cout << "b"; }\n};\nclass Derived : public Base {\npublic:\n    void show()          { cout << "D"; }\n    void draw() override { cout << "d"; }\n};\nint main() {\n    Base *p = new Derived();\n    p->show();\n    p->draw();\n    return 0;\n}',['Bd','Dd','Bb','Db'],0],  # code: non-virtual binds statically, virtual dynamically
   ['B','OOP Concepts using C++','How does a C++ reference differ from a pointer?',['A reference must be initialised when declared and cannot later refer to another object','A reference can be null while a pointer cannot','A reference occupies more memory than a pointer','A reference can be reassigned but a pointer cannot'],0],
-  ['B','OOP Concepts using C++','Which access specifier makes a member accessible inside derived classes but not from outside the class?',['protected','private','public','friend'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass A {\nprotected:\n    int v = 7;\n};\nclass B : public A {\npublic:\n    int reveal() { return v * 2; }\n};\nint main() {\n    B b;\n    cout << b.reveal();\n    return 0;\n}',['14','7','0','Compilation error: v is not accessible'],0],  # code: protected member reachable from a derived class
   ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nint main() {\n    int x = 5;\n    int &r = x;\n    r = 10;\n    cout << x;\n    return 0;\n}',['10','5','0','Compilation error'],0],
-  ['B','OOP Concepts using C++','A static data member of a C++ class:',['Is shared by every object of the class','Gets a separate copy in each object','Cannot be accessed by member functions','Must be initialised inside the constructor'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass Counter {\n    static int count;\n    int id;\npublic:\n    Counter() { id = ++count; }\n    int getId() const { return id; }\n    static int total() { return count; }\n};\nint Counter::count = 0;\nint main() {\n    Counter a, b, c;\n    cout << a.getId() << b.getId() << c.getId() << Counter::total();\n    return 0;\n}',['1233','1231','3333','1232'],0],  # code: static member shared across objects
   ['B','OOP Concepts using C++','Which of these operators MUST be overloaded as a non-static member function?',['=','+','<<','=='],0],
   # ---- Operating Systems & Networking (Q33-42) ----
   ['B','Operating Systems & Networking','Which of the following is NOT a function of an operating system?',['Compiling source code into machine code','Process scheduling','Memory management','Device management'],0],
@@ -1172,12 +1127,72 @@ s9_data = [
 ]
 
 # ================================================================
+#  SET 10 — Section C only (50 questions)
+#  Computer Architecture, Digital Electronics, Microprocessors:
+#  the three topics C-DAC lists for Section C.
+# ================================================================
+s10_data = [
+  ['C','Computer Architecture','How many address lines are needed to address 1 KB of memory?',['10','8','12','1024'],0],
+  ['C','Computer Architecture','A processor has 16 address lines and an 8-bit word. What is its maximum memory capacity?',['64 KB','16 KB','128 KB','1 MB'],0],
+  ['C','Computer Architecture','A cache has a 10 ns access time and main memory 100 ns. With a hit ratio of 0.9, what is the average access time?',['19 ns','10 ns','55 ns','100 ns'],0],
+  ['C','Computer Architecture','What is the ideal speedup of a k-stage instruction pipeline over a non-pipelined design?',['k','k - 1','2k','log k'],0],
+  ['C','Computer Architecture','A branch instruction whose outcome is not yet known causes which kind of pipeline hazard?',['Control hazard','Data hazard','Structural hazard','Nothing: branches do not stall a pipeline'],0],
+  ['C','Computer Architecture','In a write-through cache policy, when is main memory updated?',['On every write to the cache','Only when the cache line is evicted','Only when the program ends','Main memory is never updated'],0],
+  ['C','Computer Architecture','What does the TLB in a paged memory system hold?',['Recently used page-table entries','The most recently executed instructions','A copy of the whole page table','The free-frame list'],0],
+  ['C','Computer Architecture','Which addressing mode holds the operand value inside the instruction itself?',['Immediate addressing','Direct addressing','Indirect addressing','Indexed addressing'],0],
+  ['C','Computer Architecture','Which statement about RISC compared with CISC is correct?',['RISC has a smaller instruction set with mostly fixed-length instructions','RISC instructions are longer and more varied than CISC instructions','RISC requires microcode for every instruction','RISC cannot be pipelined'],0],
+  ['C','Computer Architecture','In the Harvard architecture, instructions and data are:',['Held in separate memories with separate buses','Held in the same memory with one bus','Both stored only in CPU registers','Stored only on secondary storage'],0],
+  ['C','Computer Architecture','On a little-endian machine, where is the least significant byte of a multi-byte value stored?',['At the lowest address','At the highest address','In a CPU register only','It is split evenly across both ends'],0],
+  ['C','Computer Architecture','What is the purpose of memory interleaving?',['To allow several memory banks to be accessed in parallel','To compress data before it is stored','To protect memory against unauthorised access','To convert virtual addresses into physical ones'],0],
+  ['C','Computer Architecture','Which unit decodes an instruction and generates the control signals for it?',['Control unit','Arithmetic and logic unit','Accumulator','Memory address register'],0],
+  ['C','Computer Architecture','In a direct-mapped cache with 128 lines, which cache line does main-memory block 260 map to?',['4','2','128','260'],0],
+  ['C','Computer Architecture','According to Amdahl’s law, what limits the speedup from parallelising a program?',['The fraction of the work that must remain sequential','The clock speed of a single processor','The size of the cache','The width of the data bus'],0],
+  ['C','Computer Architecture','What does DMA allow a peripheral to do?',['Transfer data to or from memory without the CPU moving each byte','Execute instructions on behalf of the CPU','Increase the processor clock rate','Translate virtual addresses to physical addresses'],0],
+  ['C','Computer Architecture','Which sequence correctly describes an instruction cycle?',['Fetch, decode, execute','Decode, fetch, execute','Execute, fetch, decode','Fetch, execute, decode'],0],
+  ['C','Digital Electronics','How many flip-flops are required to build a divide-by-16 counter?',['4','8','16','2'],0],
+  ['C','Digital Electronics','A JK flip-flop with J = K = 1 does what on the next clock edge?',['It toggles its output','It holds its output','It sets the output to 1','It enters an invalid state'],0],
+  ['C','Digital Electronics','Which input combination is invalid for an SR latch built from NOR gates?',['S = 1, R = 1','S = 0, R = 0','S = 1, R = 0','S = 0, R = 1'],0],
+  ['C','Digital Electronics','How many flip-flops are needed for a MOD-10 (decade) counter?',['4','3','10','5'],0],
+  ['C','Digital Electronics','What is the value of the Boolean expression A XOR A?',['0','1','A','A\''],0],
+  ['C','Digital Electronics','What is the borrow output of a half subtractor computing A - B?',['A\'.B','A.B','A.B\'','A + B'],0],
+  ['C','Digital Electronics','What is the carry-out expression of a full adder with inputs A, B and Cin?',['A.B + B.Cin + A.Cin','A.B.Cin','A XOR B XOR Cin','A + B + Cin'],0],
+  ['C','Digital Electronics','What is the main difference between a combinational and a sequential circuit?',['A sequential circuit’s output depends on past inputs as well as present ones','A combinational circuit needs a clock but a sequential one does not','A sequential circuit cannot contain logic gates','A combinational circuit can store data'],0],
+  ['C','Digital Electronics','What does an encoder do?',['It converts an active input line into a coded binary output','It converts a coded binary input into one active output line','It selects one of several inputs to pass to a single output','It stores one bit of data'],0],
+  ['C','Digital Electronics','What is the purpose of a Karnaugh map?',['To simplify a Boolean expression by grouping adjacent minterms','To measure the propagation delay of a gate','To convert decimal numbers to binary','To test a flip-flop for correct operation'],0],
+  ['C','Digital Electronics','What does a tri-state buffer add beyond a normal buffer?',['A high-impedance state that disconnects its output','The ability to invert its input','The ability to store a bit','A built-in clock input'],0],
+  ['C','Digital Electronics','A demultiplexer does what?',['Routes a single input to one of several outputs','Selects one of several inputs to pass to one output','Adds two binary numbers','Converts analogue signals into digital ones'],0],
+  ['C','Digital Electronics','How many flip-flops does a 4-bit shift register contain?',['4','2','8','16'],0],
+  ['C','Digital Electronics','Compared with TTL, CMOS logic is known for:',['Much lower static power consumption','Much higher static power consumption','Being unable to work above 1 MHz','Requiring no supply voltage at all'],0],
+  ['C','Digital Electronics','In a ripple counter, why does the maximum counting speed fall as stages are added?',['Each stage is clocked by the previous one, so delays accumulate','The flip-flops need more supply voltage','The count sequence becomes non-binary','The counter switches to decimal counting'],0],
+  ['C','Digital Electronics','Subtraction in digital systems is usually performed by:',['Adding the two’s complement of the subtrahend','Using a dedicated subtract-only circuit with no adder','Converting both numbers to decimal first','Shifting both operands right'],0],
+  ['C','Digital Electronics','The output of a two-input NAND gate is 0 only when:',['Both inputs are 1','Both inputs are 0','Exactly one input is 1','The inputs are different'],0],
+  ['C','Microprocessors','What is the width of the 8085 data bus?',['8 bits','16 bits','20 bits','4 bits'],0],
+  ['C','Microprocessors','How much memory can the 8085 address directly?',['64 KB','1 MB','16 KB','4 GB'],0],
+  ['C','Microprocessors','How many flags does the 8085 flag register hold?',['5','4','8','6'],0],
+  ['C','Microprocessors','What is the width of the 8085 program counter?',['16 bits','8 bits','20 bits','4 bits'],0],
+  ['C','Microprocessors','Which 8085 interrupt is non-maskable?',['TRAP','RST 7.5','RST 6.5','INTR'],0],
+  ['C','Microprocessors','What does the 8085 instruction NOP do?',['Nothing, apart from consuming one machine cycle','Halts the processor until a reset','Clears the accumulator','Disables all interrupts'],0],
+  ['C','Microprocessors','What does the 8085 HLT instruction do?',['Stops execution and leaves the buses in a high-impedance state','Skips the next instruction','Resets the program counter to zero','Saves all registers on the stack'],0],
+  ['C','Microprocessors','What is the width of the 8086 data bus?',['16 bits','8 bits','20 bits','32 bits'],0],
+  ['C','Microprocessors','How much memory can the 8086 address?',['1 MB','64 KB','16 MB','4 GB'],0],
+  ['C','Microprocessors','How does the 8086 compute a physical address?',['Segment value shifted left by 4 bits, plus the offset','Segment value plus the offset, with no shift','Segment value multiplied by the offset','Offset shifted left by 4 bits, plus the segment value'],0],
+  ['C','Microprocessors','How many segment registers does the 8086 have?',['4','2','6','8'],0],
+  ['C','Microprocessors','In the 8086, which unit fetches instructions ahead of time into a queue?',['The bus interface unit','The execution unit','The arithmetic and logic unit','The segment register file'],0],
+  ['C','Microprocessors','What is a T-state in 8085 terminology?',['One clock period, the smallest unit of processor timing','The time taken by a complete instruction','The time taken to fetch one full instruction','The delay before an interrupt is recognised'],0],
+  ['C','Microprocessors','In the 8085, what is the ALE signal used for?',['To latch the lower address byte from the multiplexed bus','To signal that an interrupt has been accepted','To select between memory and I/O','To reset the processor'],0],
+  ['C','Microprocessors','Which 8085 register pair is used by default as the memory pointer for instructions such as MOV A, M?',['HL','BC','DE','SP'],0],
+  ['C','Microprocessors','What does the 8085 stack pointer do during a PUSH operation?',['It is decremented before each byte is stored','It is incremented before each byte is stored','It stays fixed while the data is written','It is reset to zero'],0],
+]
+
+# ================================================================
 #  PREPARE SETS — validate, apply key fixes, balance option order
 # ================================================================
 EXPECTED = {1: 100, 2: 100, 3: 150, 4: 100, 5: 100, 6: 100, 7: 100,
+            10: 50,
             8: 50, 9: 50}
 RAW = {1: s1_data, 2: s2_data, 3: s3_data, 4: s4_data,
-       5: s5_data, 6: s6_data, 7: s7_data, 8: s8_data, 9: s9_data}
+       5: s5_data, 6: s6_data, 7: s7_data, 8: s8_data, 9: s9_data,
+       10: s10_data}
 
 _prepared = {n: prepare(n, RAW[n], EXPECTED[n]) for n in sorted(RAW)}
 SET_DATA = {n: d for n, (d, _) in _prepared.items()}
@@ -1340,6 +1355,13 @@ NEW_WAITING = """<div id="waiting-screen">
       <div class="sc-meta">50 Questions &nbsp;&middot;&nbsp; 1 Hour</div>
       <div class="sc-meta" style="font-size:0.7rem;opacity:0.65;margin-top:3px;">English, Quant, Reasoning, Computer Fundamentals</div>
     </div>
+    <div class="set-card" id="card-10" onclick="selectSet('10')">
+      <div class="sc-badge" style="background:#ad1457;">Section C</div>
+      <div class="sc-num">Section C Paper</div>
+      <div class="sc-name">Section C only</div>
+      <div class="sc-meta">50 Questions &nbsp;&middot;&nbsp; 1 Hour</div>
+      <div class="sc-meta" style="font-size:0.7rem;opacity:0.65;margin-top:3px;">Computer Architecture, Digital Electronics, Microprocessors</div>
+    </div>
     <div class="set-card" id="card-9" onclick="selectSet('9')">
       <div class="sc-badge" style="background:#4527a0;">Section B</div>
       <div class="sc-num">Section B Paper</div>
@@ -1409,6 +1431,10 @@ const SETS = {
   '9': { name:'Section B Paper', level:'Section B only', totalQ:50, sections:['B'], maxScore:150,
          ak:'__S9_AK__', questions:[
   __S9_Q__
+  ]},
+  '10': { name:'Section C Paper', level:'Section C only', totalQ:50, sections:['C'], maxScore:150,
+          ak:'__S10_AK__', questions:[
+  __S10_Q__
   ]}
 };
 

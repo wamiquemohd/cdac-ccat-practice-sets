@@ -26,7 +26,7 @@ The **C-CAT (C-DAC Common Admission Test)** is a national-level entrance exam fo
 
 ## Practice Sets
 
-Nine sets: seven full-length papers, progressively harder, plus two
+Ten sets: seven full-length papers, progressively harder, plus three
 section-only papers for practising one section at a time.
 
 | # | Set | Difficulty | Sections | Questions | Time |
@@ -40,15 +40,24 @@ section-only papers for practising one section at a time.
 | 7 | Practice Set 7 | 🔥 Advanced Pro Max | A + B | 100 | 2 hrs |
 | 8 | Section A Paper | 🎯 Section A only | A | 50 | 1 hr |
 | 9 | Section B Paper | 🎯 Section B only | B | 50 | 1 hr |
+| 10 | Section C Paper | 🎯 Section C only | C | 50 | 1 hr |
 
-Sets 8 and 9 follow the official C-CAT pattern for a single section: 50
+Sets 8, 9 and 10 follow the official C-CAT pattern for a single section: 50
 questions, one hour, +3 for a correct answer and −1 for a wrong one, 150 marks.
-Their topic mix follows the syllabus in CDAC's admission booklet — Section A is
-English, Quantitative Aptitude, Reasoning and Computer Fundamentals & Concepts
-of Programming; Section B is C Programming, Data Structures, OOP Concepts using
-C++, Operating Systems & Networking, and Basics of Big Data & AI. CDAC publishes
-no sample papers and no per-topic weightage, so the split within each section is
-an informed estimate, not an official one.
+The section contents come from CDAC's own admission booklet and website:
+
+- **Section A** — English, Quantitative Aptitude, Reasoning, *Computer
+  Fundamentals & Concepts of Programming*
+- **Section B** — C Programming, Data Structures, OOP Concepts using C++,
+  Operating Systems & Networking, Basics of Big Data & AI
+- **Section C** — Computer Architecture, Digital Electronics, Microprocessors
+
+Note that Computer Fundamentals belongs to **Section A**, not Section B — several
+widely copied prep sites get this wrong. Every set here puts 12 of its 50 Section
+A questions on that topic, matching the official list.
+
+CDAC publishes no sample papers and no per-topic weightage, so the split within
+each section is an informed estimate, not an official one.
 
 Every question in every set carries a written explanation of why the answer
 is right, shown on the results page alongside your attempt.
@@ -85,9 +94,9 @@ All sets include:
 
 1. Go to **[wamiquemohd.github.io/cdac-ccat-practice-sets](https://wamiquemohd.github.io/cdac-ccat-practice-sets/)**
 2. Pick a Practice Set (start with Set 1 if you're new, jump to Set 6–7 to
-   stress-test yourself, or use Set 8 / Set 9 to drill one section)
+   stress-test yourself, or use Sets 8–10 to drill a single section)
 3. Enter your nickname
-4. Attempt Section A → Section B (→ Section C for Set 3; Sets 8 and 9 are a
+4. Attempt Section A → Section B (→ Section C for Set 3; Sets 8–10 are a
    single section and go straight to the results)
 5. View your detailed results and download the PDF
 
@@ -109,8 +118,8 @@ answers, stays in your browser's local storage.
 - Questions encoded and bundled by `generate.py` (Python 3)
 
 ```
-├── index.html        ← The complete exam (all 9 sets, all logic, ~338 KB) — generated
-├── generate.py       ← Question data for all 9 sets + the build script
+├── index.html        ← The complete exam (all 10 sets, all logic, ~367 KB) — generated
+├── generate.py       ← Question data for all 10 sets + the build script
 ├── explanations.py   ← Per-question explanations and reviewed answer-key corrections
 └── README.md
 ```
