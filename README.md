@@ -26,7 +26,7 @@ The **C-CAT (C-DAC Common Admission Test)** is a national-level entrance exam fo
 
 ## Practice Sets
 
-Ten sets: seven full-length papers, progressively harder, plus three
+Eleven sets: eight full-length papers, progressively harder, plus three
 section-only papers for practising one section at a time.
 
 | # | Set | Difficulty | Sections | Questions | Time |
@@ -41,6 +41,7 @@ section-only papers for practising one section at a time.
 | 8 | Section A Paper | 🎯 Section A only | A | 50 | 1 hr |
 | 9 | Section B Paper | 🎯 Section B only | B | 50 | 1 hr |
 | 10 | Section C Paper | 🎯 Section C only | C | 50 | 1 hr |
+| 11 | Practice Set 11 | 🔵 Full mock | A + B | 100 | 2 hrs |
 
 Sets 8, 9 and 10 follow the official C-CAT pattern for a single section: 50
 questions, one hour, +3 for a correct answer and −1 for a wrong one, 150 marks.
@@ -58,6 +59,12 @@ A questions on that topic, matching the official list.
 
 CDAC publishes no sample papers and no per-topic weightage, so the split within
 each section is an informed estimate, not an official one.
+
+**Set 11** follows the section blueprint used by a widely circulated third-party
+2027 practice paper — Section A as 12 English, 13 Quantitative Aptitude, 13
+Reasoning and 12 Computer Fundamentals; Section B as 13 C, 10 Data Structures,
+10 OOP, 11 Operating Systems & Networking and 6 Big Data & AI. Only the layout
+is borrowed; every question is original to this repository.
 
 Every question in every set carries a written explanation of why the answer
 is right, shown on the results page alongside your attempt.
@@ -118,8 +125,8 @@ answers, stays in your browser's local storage.
 - Questions encoded and bundled by `generate.py` (Python 3)
 
 ```
-├── index.html        ← The complete exam (all 10 sets, all logic, ~367 KB) — generated
-├── generate.py       ← Question data for all 10 sets + the build script
+├── index.html        ← The complete exam (all 11 sets, all logic, ~405 KB) — generated
+├── generate.py       ← Question data for all 11 sets + the build script
 ├── explanations.py   ← Per-question explanations and reviewed answer-key corrections
 └── README.md
 ```

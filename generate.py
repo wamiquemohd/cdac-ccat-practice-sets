@@ -1185,14 +1185,124 @@ s10_data = [
 ]
 
 # ================================================================
+#  SET 11 — Sections A + B (100 questions)
+#  Laid out to the blueprint of a third-party 2027 practice paper:
+#  Section A  English 12, Quant 13, Reasoning 13, Comp Fundamentals 12
+#  Section B  C 13, DS 10, OOP 10, OS & Networking 11, Big Data & AI 6
+#  The questions themselves are our own.
+# ================================================================
+s11_data = [
+  ['A','English','Read the following passage and answer the questions that follow.\n\nWhen a team ships software in a hurry, it often takes shortcuts: a function is copied instead\nof being generalised, a test is skipped, a configuration value is hard-coded. Each shortcut buys\ntime now and charges for it later, because the next change to that part of the system costs more\nthan it should have. Developers call this technical debt. The analogy is deliberate: like a\nfinancial debt, it carries interest, and the interest is paid in the slower delivery of every\nsubsequent feature. What makes the metaphor imperfect is that the lender is invisible. No one\nsends a statement, so a team can accumulate debt for years without noticing, until the day a\nroutine change takes a fortnight. The prudent response is neither to refuse all shortcuts nor to\ntake them freely, but to record each one and repay it before the interest compounds.\n\nWhat is the central point of the passage?',['Shortcuts taken to save time make later changes more expensive, so they should be tracked and repaid','Software teams should never take shortcuts under any circumstances','Technical debt is identical in every respect to a financial debt','Hard-coding configuration values is the main cause of project failure'],0],
+  ['A','English','(Passage above) As used in the passage, "interest" most nearly means:',['The extra cost paid over time','Curiosity about a subject','A share in ownership','An advantage gained'],0],
+  ['A','English','(Passage above) Why does the author call the metaphor "imperfect"?',['Because no lender sends a statement, so the debt can go unnoticed','Because software teams never actually borrow money','Because interest rates on real loans change over time','Because the debt can always be repaid instantly'],0],
+  ['A','English','(Passage above) The word "prudent" in the last sentence is closest in meaning to:',['Sensible','Reluctant','Generous','Hasty'],0],
+  ['A','English','Choose the SYNONYM of CANDID.',['Frank','Secretive','Hesitant','Elaborate'],0],
+  ['A','English','Choose the SYNONYM of CURTAIL.',['Reduce','Extend','Complicate','Postpone'],0],
+  ['A','English','Choose the ANTONYM of SCARCE.',['Abundant','Rare','Limited','Sparse'],0],
+  ['A','English','Fill in the blank: The server crashed during the demonstration; ______, the audience was understanding.',['nevertheless','therefore','because','hence'],0],
+  ['A','English','Fill in the blank: She has worked here ______ 2019.',['since','for','from','during'],0],
+  ['A','English','Identify the part that contains the error: "Neither the manager (A) / nor the engineers (B) / was aware (C) / of the change. (D)"',['C','A','B','D'],0],
+  ['A','English','What does the idiom "to move the goalposts" mean?',['To change the rules or targets after work has begun','To make rapid progress towards a target','To abandon a project entirely','To share a task between two teams'],0],
+  ['A','English','Choose the grammatically correct sentence.',['If he had tested the code, he would have found the bug.','If he would have tested the code, he would have found the bug.','If he has tested the code, he would have found the bug.','If he tested the code, he would have found the bug.'],0],
+  ['A','Quantitative Aptitude','A’s salary is 25% less than B’s. By what percent is B’s salary more than A’s?',['33 1/3%','25%','20%','30%'],0],
+  ['A','Quantitative Aptitude','A can finish a task in 12 days and B in 24 days. Working together, how long will they take?',['8 days','6 days','18 days','36 days'],0],
+  ['A','Quantitative Aptitude','A train 150 m long crosses a platform 350 m long in 20 seconds. Find its speed in km/h.',['90 km/h','72 km/h','100 km/h','80 km/h'],0],
+  ['A','Quantitative Aptitude','Find the compound interest on Rs.10,000 at 12% per annum for 2 years.',['Rs.2,544','Rs.2,400','Rs.2,520','Rs.2,644'],0],
+  ['A','Quantitative Aptitude','An article is marked 25% above cost and then sold at a 12% discount. What is the profit percent?',['10%','13%','12%','15%'],0],
+  ['A','Quantitative Aptitude','The average of five consecutive even numbers is 36. What is the largest of them?',['40','38','42','44'],0],
+  ['A','Quantitative Aptitude','A fair coin is tossed three times. What is the probability of getting at least two heads?',['1/2','3/8','1/4','5/8'],0],
+  ['A','Quantitative Aptitude','In how many ways can a team of 4 be chosen from 9 players?',['126','36','3024','84'],0],
+  ['A','Quantitative Aptitude','The HCF of two numbers is 15 and their LCM is 450. If one number is 90, find the other.',['75','60','100','45'],0],
+  ['A','Quantitative Aptitude','What is the remainder when 3^20 is divided by 5?',['1','2','3','4'],0],
+  ['A','Quantitative Aptitude','60 litres of a mixture contains milk and water in the ratio 5:1. How much water must be added to make the ratio 5:2?',['10 litres','12 litres','6 litres','15 litres'],0],
+  ['A','Quantitative Aptitude','A pipe fills a tank in 10 hours while a leak at the bottom empties it in 15 hours. With both acting, how long does the tank take to fill?',['30 hours','25 hours','6 hours','12 hours'],0],
+  ['A','Quantitative Aptitude','The present ages of A and B are in the ratio 4:5. After 8 years the ratio becomes 6:7. What is A’s present age?',['16 years','12 years','20 years','24 years'],0],
+  ['A','Reasoning','Find the next term in the series: 3, 7, 15, 31, 63, ?',['127','95','115','125'],0],
+  ['A','Reasoning','Find the next term in the series: 5, 8, 14, 26, 50, ?',['98','86','100','94'],0],
+  ['A','Reasoning','Find the next term in the series: C, E, H, L, Q, ?',['W','V','X','U'],0],
+  ['A','Reasoning','In a code each letter is replaced by its opposite in the alphabet (A becomes Z, B becomes Y, and so on). How is WARM written in that code?',['DZIN','DZRN','CZIM','DYIN'],0],
+  ['A','Reasoning','Pointing to a girl, Raj said, "She is the only daughter of my mother’s brother." How is the girl related to Raj?',['Cousin','Sister','Niece','Aunt'],0],
+  ['A','Reasoning','A man walks 6 km east, turns left and walks 8 km, then turns left again and walks 6 km. Where is he with respect to his starting point?',['8 km north','8 km south','6 km east','14 km north'],0],
+  ['A','Reasoning','Statements: All compilers are tools. Some tools are expensive.\nConclusions:\n  I.  Some compilers are expensive.\n  II. Some tools are compilers.\nWhich conclusion(s) follow?',['Only II follows','Only I follows','Both I and II follow','Neither follows'],0],
+  ['A','Reasoning','Find the odd one out: Linux, Windows, Oracle, macOS',['Oracle','Linux','Windows','macOS'],0],
+  ['A','Reasoning','Nibble : 4 :: Byte : ?',['8','16','2','32'],0],
+  ['A','Reasoning','If 1 January 2027 is a Friday, what day of the week is 26 January 2027?',['Tuesday','Monday','Wednesday','Sunday'],0],
+  ['A','Reasoning','What is the angle between the hour and minute hands of a clock at 4:20?',['10 degrees','20 degrees','0 degrees','30 degrees'],0],
+  ['A','Reasoning','Five friends P, Q, R, S and T sit in a row facing north.\nR sits at the extreme right. P sits third from the left.\nQ sits immediately to the left of P. T is not at either end.\nWho sits at the extreme left?',['S','Q','T','P'],0],
+  ['A','Reasoning','In a class of 45 students, Mohan ranks 18th from the top. What is his rank from the bottom?',['28th','27th','29th','26th'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','What is the binary equivalent of the decimal number 58?',['111010','110110','111100','101110'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','What is the decimal value of the hexadecimal number 2C?',['44','42','46','28'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','What is the 8-bit two’s complement representation of -34?',['11011110','11011101','00100010','10100010'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following memories retains its contents when power is switched off?',['ROM','RAM','Cache','CPU register'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','What is the main purpose of cache memory?',['To hold recently used data so the CPU waits less often for main memory','To store files permanently when the machine is switched off','To increase the total addressable memory of the system','To hold the operating system kernel for the whole session'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Which statement describes an interpreter correctly?',['It translates and executes the program one statement at a time','It translates the whole program into an executable file before running it','It converts assembly mnemonics into machine code','It combines object files into a single executable'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','In a flowchart, what does an oval represent?',['The start or the end of the flow','A decision','A process step','Input or output'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','What is the worst-case time complexity of linear search over n elements?',['O(n)','O(log n)','O(1)','O(n^2)'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','Which of the following is application software?',['A spreadsheet package','A device driver','An assembler','A disk defragmenter'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','According to De Morgan’s law, NOT (A OR B) is equivalent to:',['(NOT A) AND (NOT B)','(NOT A) OR (NOT B)','A AND B','NOT (A AND B)'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','What does the following pseudocode print?\n\nSET s = 0\nFOR i = 1 TO 5 DO\n    IF i MOD 2 = 1 THEN\n        SET s = s + i\n    END IF\nEND FOR\nPRINT s',['9','15','6','25'],0],
+  ['A','Computer Fundamentals & Concepts of Programming','What does the following pseudocode print when n = 407?\n\nSET rev = 0\nWHILE n > 0 DO\n    SET rev = rev * 10 + (n MOD 10)\n    SET n = n DIV 10\nEND WHILE\nPRINT rev',['704','407','74','11'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int a=23,b=4; printf("%d %d", a/b, a%b); return 0; }',['5 3','5 4','4 3','5.75 3'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\n#include <string.h>\nint main(){ char s[]="DATA"; printf("%d %d",(int)sizeof(s),(int)strlen(s)); return 0; }',['5 4','4 4','5 5','4 5'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int a[]={10,20,30,40,50}; int *p=a+1; printf("%d", *(p+2)+*p); return 0; }',['60','50','70','40'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint f(void){ static int c = 10; c += 5; return c; }\nint main(){\n    printf("%d ", f());\n    printf("%d ", f());\n    printf("%d", f());\n    return 0;\n}',['15 20 25','15 15 15','10 15 20','25 25 25'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int s=0; for(int i=1;i<=12;i++) if(i%4) s+=i; printf("%d",s); return 0; }',['54','78','42','66'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){\n    int n=2;\n    switch(n){\n        case 1: printf("P");\n        case 2: printf("Q");\n        case 3: printf("R"); break;\n        case 4: printf("S");\n    }\n    return 0;\n}',['QR','Q','QRS','PQR'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int x=12, y=10; printf("%d", x & y | 3); return 0; }',['11','8','15','3'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint f(int n){ return n<=1 ? 1 : n*f(n-2); }\nint main(){ printf("%d", f(6)); return 0; }',['48','720','36','120'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int i=0; while(i++<4); printf("%d", i); return 0; }',['5','4','6','0'],0],
+  ['B','C Programming','Which standard library function allocates memory and clears it to zero?',['calloc()','malloc()','realloc()','memset()'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ char c=\'P\'; c += 5; printf("%c %d", c, c); return 0; }',['U 85','P 85','U 80','V 85'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\n#define SQ(x) x*x\nint main(){ printf("%d", SQ(3+2)); return 0; }',['11','25','13','10'],0],
+  ['B','C Programming','What is the output?\n#include <stdio.h>\nint main(){ int a=0,b=7; if(a && ++b) ; printf("%d %d", a, b); return 0; }',['0 7','0 8','1 8','0 0'],0],
+  ['B','Data Structures','Evaluate the postfix expression: 6 2 / 5 3 - *',['6','9','4','12'],0],
+  ['B','Data Structures','What is the postfix form of the infix expression A + B * C - D?',['A B C * + D -','A B + C * D -','A B C + * D -','A B C D * + -'],0],
+  ['B','Data Structures','In a circular queue of capacity n implemented with front and rear indices and one slot left empty, what indicates that the queue is full?',['(rear + 1) % n == front','rear == front','rear == n - 1','front == 0'],0],
+  ['B','Data Structures','How many edges does a tree with n nodes have?',['n - 1','n','n + 1','2n'],0],
+  ['B','Data Structures','The values 40, 20, 60, 10, 30 are inserted in that order into an empty binary search tree. What does a postorder traversal print?',['10 30 20 60 40','10 20 30 40 60','40 20 10 30 60','10 20 30 60 40'],0],
+  ['B','Data Structures','Which of the following sorting algorithms is stable?',['Merge sort','Quicksort','Heap sort','Selection sort'],0],
+  ['B','Data Structures','Keys 18, 25, 11 and 32 are inserted in that order into a hash table of size 7 using h(k) = k % 7 with linear probing. At which index does 32 end up?',['0','6','5','3'],0],
+  ['B','Data Structures','What is the time complexity of inserting a node at the head of a singly linked list?',['O(1)','O(n)','O(log n)','O(n log n)'],0],
+  ['B','Data Structures','Which data structure does breadth-first traversal of a graph use?',['Queue','Stack','Priority queue','Hash table'],0],
+  ['B','Data Structures','What is the maximum number of comparisons a binary search makes on a sorted array of 2000 elements?',['11','10','12','2000'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass X { public: X(){cout<<"1";} ~X(){cout<<"2";} };\nclass Y : public X { public: Y(){cout<<"3";} ~Y(){cout<<"4";} };\nint main(){ { Y y; } cout<<"."; return 0; }',['1342.','1324.','3142.','1234.'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass B { public: virtual void f(){cout<<"Bf";} void g(){cout<<"Bg";} };\nclass D : public B { public: void f() override {cout<<"Df";} void g(){cout<<"Dg";} };\nint main(){ B* p = new D(); p->f(); p->g(); return 0; }',['DfBg','BfBg','DfDg','BfDg'],0],
+  ['B','OOP Concepts using C++','A C++ class containing at least one pure virtual function is called:',['An abstract class','A friend class','A static class','A template class'],0],
+  ['B','OOP Concepts using C++','Which of the following is an example of compile-time polymorphism?',['Function overloading','Virtual functions','Function overriding','Dynamic binding'],0],
+  ['B','OOP Concepts using C++','In C++, what is the default access specifier for members of a class declared with the keyword class?',['private','public','protected','There is no default'],0],
+  ['B','OOP Concepts using C++','Why must a copy constructor take its parameter by reference?',['Passing by value would require a copy, which would call the copy constructor endlessly','Because references use less memory than values','Because a copy constructor cannot have any parameters','Because the compiler forbids value parameters in constructors'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nclass C { public: static int n; C(){ n++; } };\nint C::n = 0;\nint main(){ C a,b,c,d; cout << C::n; return 0; }',['4','1','0','3'],0],
+  ['B','OOP Concepts using C++','Which of the following operators CANNOT be overloaded in C++?',['::','+','[]','<<'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nint area(int l, int b = 5) { return l * b; }\nint main(){ cout << area(4) << " " << area(4, 3); return 0; }',['20 12','20 20','12 12','9 12'],0],
+  ['B','OOP Concepts using C++','What is the output?\n#include <iostream>\nusing namespace std;\nvoid f(int &a, int b) { a = a + b; b = a + b; }\nint main(){ int x = 3, y = 4; f(x, y); cout << x << " " << y; return 0; }',['7 4','7 11','3 4','3 11'],0],
+  ['B','Operating Systems & Networking','Which of the following is NOT one of the four necessary conditions for deadlock?',['Starvation','Mutual exclusion','Hold and wait','Circular wait'],0],
+  ['B','Operating Systems & Networking','What is the purpose of the Banker’s algorithm?',['To avoid deadlock by granting a request only if the system stays in a safe state','To detect deadlock after it has already occurred','To schedule processes by shortest remaining time','To decide which page to replace on a page fault'],0],
+  ['B','Operating Systems & Networking','Four processes arrive together with CPU bursts of 12, 4, 8 and 16 ms. Under non-preemptive shortest-job-first scheduling, what is the average waiting time?',['10 ms','12 ms','8 ms','15 ms'],0],
+  ['B','Operating Systems & Networking','A process references pages 1, 2, 3, 4, 1, 2, 5, 1, 2, 3 with three frames and FIFO replacement. How many page faults occur?',['8','7','9','10'],0],
+  ['B','Operating Systems & Networking','When does thrashing occur in a virtual memory system?',['When processes spend more time paging than executing','When two processes write to the same page at once','When the page table grows larger than one frame','When a process exceeds its CPU time quantum'],0],
+  ['B','Operating Systems & Networking','How many times is "hi" printed by the following program?\n#include <stdio.h>\n#include <unistd.h>\nint main() {\n    fork(); fork(); fork();\n    printf("hi\\n");\n    return 0;\n}',['8','3','6','4'],0],
+  ['B','Operating Systems & Networking','Which OSI layer is responsible for routing packets between networks?',['Network layer','Data link layer','Transport layer','Session layer'],0],
+  ['B','Operating Systems & Networking','Which port does HTTPS use by default?',['443','80','22','8080'],0],
+  ['B','Operating Systems & Networking','How many usable host addresses does a /26 subnet provide?',['62','64','30','126'],0],
+  ['B','Operating Systems & Networking','Which protocol maps an IPv4 address to a MAC address on the local network?',['ARP','DNS','DHCP','ICMP'],0],
+  ['B','Operating Systems & Networking','What is the correct order of segments in the TCP three-way handshake?',['SYN, SYN-ACK, ACK','SYN, ACK, SYN-ACK','ACK, SYN, SYN-ACK','SYN, FIN, ACK'],0],
+  ['B','Basics of Big Data & AI','In the three Vs of Big Data, what does "velocity" refer to?',['The speed at which new data arrives and must be processed','The total volume of stored data','The variety of formats the data arrives in','The trustworthiness of the data'],0],
+  ['B','Basics of Big Data & AI','What is the default HDFS block size in Hadoop 2 and later?',['128 MB','64 MB','256 MB','512 MB'],0],
+  ['B','Basics of Big Data & AI','In MapReduce, which step groups all values belonging to the same key before reduce runs?',['Shuffle and sort','Map','Split','Commit'],0],
+  ['B','Basics of Big Data & AI','Which of the following is a supervised learning task?',['Predicting tomorrow’s temperature from past labelled records','Grouping customers into segments without any labels','Reducing a data set from 50 features to 2','Learning to play a game from rewards and penalties'],0],
+  ['B','Basics of Big Data & AI','A model that performs well on its training data but poorly on unseen data is said to be:',['Overfitted','Underfitted','Normalised','Regularised'],0],
+  ['B','Basics of Big Data & AI','MongoDB is an example of which kind of NoSQL database?',['Document store','Key-value store','Column-family store','Graph database'],0],
+]
+
+# ================================================================
 #  PREPARE SETS — validate, apply key fixes, balance option order
 # ================================================================
 EXPECTED = {1: 100, 2: 100, 3: 150, 4: 100, 5: 100, 6: 100, 7: 100,
-            10: 50,
+            10: 50, 11: 100,
             8: 50, 9: 50}
 RAW = {1: s1_data, 2: s2_data, 3: s3_data, 4: s4_data,
        5: s5_data, 6: s6_data, 7: s7_data, 8: s8_data, 9: s9_data,
-       10: s10_data}
+       10: s10_data, 11: s11_data}
 
 _prepared = {n: prepare(n, RAW[n], EXPECTED[n]) for n in sorted(RAW)}
 SET_DATA = {n: d for n, (d, _) in _prepared.items()}
@@ -1355,6 +1465,13 @@ NEW_WAITING = """<div id="waiting-screen">
       <div class="sc-meta">50 Questions &nbsp;&middot;&nbsp; 1 Hour</div>
       <div class="sc-meta" style="font-size:0.7rem;opacity:0.65;margin-top:3px;">English, Quant, Reasoning, Computer Fundamentals</div>
     </div>
+    <div class="set-card" id="card-11" onclick="selectSet('11')">
+      <div class="sc-badge" style="background:#0277bd;">Full Mock</div>
+      <div class="sc-num">Practice Set 11</div>
+      <div class="sc-name">Section A + B</div>
+      <div class="sc-meta">100 Questions &nbsp;&middot;&nbsp; 2 Hours</div>
+      <div class="sc-meta" style="font-size:0.7rem;opacity:0.65;margin-top:3px;">Built to the official section blueprint</div>
+    </div>
     <div class="set-card" id="card-10" onclick="selectSet('10')">
       <div class="sc-badge" style="background:#ad1457;">Section C</div>
       <div class="sc-num">Section C Paper</div>
@@ -1435,6 +1552,10 @@ const SETS = {
   '10': { name:'Section C Paper', level:'Section C only', totalQ:50, sections:['C'], maxScore:150,
           ak:'__S10_AK__', questions:[
   __S10_Q__
+  ]},
+  '11': { name:'Practice Set 11', level:'Full mock, official blueprint', totalQ:100, sections:['A','B'], maxScore:300,
+          ak:'__S11_AK__', questions:[
+  __S11_Q__
   ]}
 };
 
